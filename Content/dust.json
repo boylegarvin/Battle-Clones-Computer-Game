@@ -1,0 +1,22 @@
+{
+ "title":"Colony Dust","lp":120,"rocketCost":2,"rocketLimit":1,"supportCost":5,"cacheReward":3,
+ "cache":[12,16],"formations":[[14,20,17,21,19,21,22,20,16,22,20,22],[11,19,13,20,22,20,24,19,12,22,23,22]],
+ "roster":[
+ {"id":"jensen","first":"Ralph","last":"Jensen","role":"Assault","stats":[3,2,3],"donor":"Dock rigger, Callisto","token":"A brass key to a demolished flat","whisper":"Leave the hall light on."},
+ {"id":"park","first":"Hana","last":"Park","role":"Medic","stats":[3,3,2],"donor":"Ice rescue diver, Europa","token":"One small red mitten","whisper":"Count to ten. I’ll come up."},
+ {"id":"vega","first":"Ivo","last":"Vega","role":"Tech","stats":[3,3,2],"donor":"Lift mechanic, Mars","token":"A watch that loses four minutes a day","whisper":"I can hear the motor turning."},
+ {"id":"ross","first":"Ada","last":"Ross","role":"Heavy","stats":[3,2,3],"donor":"Foundry worker, Ceres","token":"A glass bead from the first pour","whisper":"Tell my sister it held."},
+ {"id":"quinn","first":"Mara","last":"Quinn","role":"Sniper","stats":[4,2,2],"donor":"Weather observer, Titan","token":"A rain gauge etched with initials","whisper":"Those clouds mean snow."},
+ {"id":"okoye","first":"Sol","last":"Okoye","role":"Assault","stats":[3,3,2],"sprite":"scout","donor":"Fire warden, Luna","token":"A bent silver whistle","whisper":"Everyone through the door?"}
+ ],
+ "prefix":["Silent","Crimson","Obsidian","Dread","Shadow","Radiant"],"suffix":["Warden","Beacon","Vigil","Requiem","Whisper","Aegis"],
+ "mentors":["Calder","Voss","Marlow","Sibyl","Nova","Iris"],
+ "voices":["Paternal Protector","Hardline Commander","Dark Humorist","Cryptic Oracle","Cheerful Optimist","Detached Analyst"],
+ "quirks":["Calls the ship home","Leaves a long pause before every order","Insists on tea at sixteen hundred","Plays chess against the crew","Awards imaginary medals","Keeps the lights on in empty rooms"],
+ "hello":["Listen, kids. Keep close to each other. I want every one of you back home.","Stand by. … Take the core. Put every last Remade down. Bring my people back.","Your tea is booked for sixteen hundred. Please arrange any traumatic injuries around it.","Their last signal repeats every sixty-four seconds. A board with no pieces is still a board.","First drop! There’s a medal for coming back with all your fingers. I made it myself.","Colony telemetry ceased six hours ago. Power draw is steady. Someone has left the lights on."],
+ "win":["You brought the core home. Come inside. I’ve got the door.","Core verified. Remade cleared. … Stand down.","A whole colony’s secrets in one little box. Kettle’s on.","The core is warm. Something on the other side has just made its move.","Signal received! I’m putting a gold star beside this drop.","All mission parameters satisfied. Initiating quarantine of the data core."],
+ "retreat":["I have you. That’s enough for tonight.","Primary objectives incomplete. … Regroup aboard ship.","Better a bad report than another empty chair at tea.","We surrendered the square. The game goes on.","We have a live signal. Let’s start with that.","Withdrawal recorded. Partial recovery has been logged."],
+ "wipe":["I’m leaving the door open a little longer.","No signals. … End recovery sweep.","I made too much tea again.","All the pieces are still there. None of them move.","I’ll keep calling. Just in case.","No viable signal. Lighting retained in occupied quarters."],
+ "drop":"The pod wall ticks as it cools. Red dust slips past the hatch seal. Beyond the hauler, something with a dog’s silhouette unfolds a second jaw.",
+ "breakthrough":"Got it. Wait. The rails are moving. Get clear of the tunnel mouth and keep that core on its feet."
+}

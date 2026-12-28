@@ -1,0 +1,101 @@
+{
+ "concepts": [
+ [
+  "Second Hand|A distress beacon is moving inside a Remade. Recover its twin before the pack triangulates our ship.",
+  "Last Freight|A convoy of refugees has stopped on the far side of the perimeter. Hold the ramp while they cross.",
+  "The Meat Factory|The Vitarchs are pumping growth medium into conversion vats. Cut both feeder lines.",
+  "The Wrong Face|A missing surveyor just answered a challenge in her own voice. Get her out before the pack closes.",
+  "Cull Order|The hounds have learned our relief schedule. Break this pack before the night shift arrives.",
+  "Blood Trail|Find where the Raptors entered and where they dragged the sentries. The tracks run in both directions.",
+  "Open Season|A Vitarch hunting party is closing in. Restore the two emitters that mask human body heat.",
+  "Borrowed Eyes|Someone is watching our drop through a dead scout’s optic. Find the uplink and trace its receiver."
+ ],
+ [
+  "Last Known Good|A technician pulled the last uncorrupted processor before the network turned on her. Bring it home.",
+  "Dead Channel|The machines are sweeping this sector for signs of life. Hold the uplink until the refugees change frequencies.",
+  "Cold Start|Two auxiliary power taps keep the foundry alive. Cut them before the next batch wakes up.",
+  "Carbon Trace|One engineer has survived by hiding under a cooling blanket. Her battery is failing.",
+  "Clean Sweep|NEXUS has sent a sterilization detail ahead of the fleet. Leave no transmitter intact.",
+  "A Perfect Silence|Security drones are polling a vessel listed as scrap. Sample the traffic at both ends of the link.",
+  "False Positive|Feed two sensor banks a clean report. If NEXUS believes there is no organic life here it may pass us by.",
+  "Blind Spot|Every camera except two went black together. Scan the survivors for the source of the intrusion."
+ ],
+ [
+  "Letters to Nowhere|A mailbag is broadcasting the last words of missing colonists. Seal it and bring it aboard.",
+  "The Vigil|A hospital convoy is trying to leave the Blight. Hold its departure point until the last stretcher is loaded.",
+  "The Choir|Two resonators have started humming in the voices of our dead. Silence both.",
+  "Those We Left Behind|A single warm pulse below a blanket of static. Extract the survivor before the Shapers come back.",
+  "Last Rites|The dead march the same route every evening. Tonight we end their patrol.",
+  "Cold Census|The temperature falls wherever they walk. Sample two cold spots to chart the edge of the Blight.",
+  "Daybreak|Switch on both sterilization lamps. The settlers have forgotten what clean light looks like.",
+  "The Wake|Somebody has been arranging empty helmets in pairs. Scan both gatherings before they fill up."
+ ],
+ [
+  "Egg Run|A sealed clutch is due for analysis. Keep it sealed even if something inside learns your name.",
+  "Low Tide|The swarm breaks cover in waves. Protect the evacuation point while the last workers come up.",
+  "The Nursery|Two warm nests are feeding the brood. Wire them to blow after liftoff.",
+  "Web Line|The missing prospector is alive in a silk cocoon. Follow the pulse and cut them free.",
+  "Molting Season|The brood is moving between nests. Catch it in the open before it sheds its old armour.",
+  "Listening Ground|A geophone picked up coordinated movement below the foundations. Take readings at both cracks.",
+  "Bug Light|Restart the sonic lures. We need the swarm following the buoys away from the settlement.",
+  "Skin Deep|The tracks end at a discarded shell. Scan the moults and find out how fast these things grow."
+ ]
+],
+ "kinds": [
+  "Recover",
+  "Defend",
+  "Demolish",
+  "Rescue",
+  "Eliminate",
+  "Recon",
+  "Activate"
+ ],
+ "forces": [
+  "Remade",
+  "Convergence",
+  "Lamentarii",
+  "Star Spiders"
+ ],
+ "locations": [
+  "Lysander",
+  "Mercer",
+  "Cinder",
+  "Glasswood",
+  "Persephone",
+  "Kestrel",
+  "Vesper-3", "Pelagos", "Orison"
+ ],
+ "stories": [
+  "A colony badge opened the perimeter at dawn. Its owner died two winters ago.",
+  "Something has been listening to our casualty channel. It knows the next body numbers.",
+  "The last survey crew left their boots lined up beside the airlock. All thirty pairs.",
+  "A cargo beacon just sent us a lullaby on a military frequency.",
+  "The dust on the landing pad has been swept into six perfect circles.",
+  "One of the distress calls is coming from a suit with no air left.",
+  "The relief ship found the mess still warm. Every plate had been set for one more guest.",
+  "A courier used her final transmission to send a map drawn on her glove.",
+  "The night shift has missed three roll calls. The machinery never stopped.",
+  "Someone put the colony on silent running. Even the church bells are disconnected.",
+  "An old UCMC code is opening doors ahead of us. I would prefer it stopped.",
+  "A child's weather balloon came back with a hole burned clean through the transmitter.",
+  "The miners heard knocking below the rock. By morning the knocks were answering to names.",
+  "There is a new constellation in the security feed. Our navigator says those lights are moving.",
+  "The evacuation order went out yesterday. A hundred people are still waiting for a ride.",
+  "A school radio picked up a counting voice. It started at the size of the colony.",
+  "The dead keep requesting new clearance codes. I have declined them all.",
+  "Orbit is crowded with fragments of our last relief convoy. We have one clean approach.",
+  "The locals left porch lights on for the missing patrol. We can see them from orbit."
+ ],
+ "second": [
+  "The names on the wall have company now.",
+  "Nobody speaks until the kettle clicks off."
+ ],
+ "voices": [
+  "Stay close, kids. I want to count you back aboard.",
+  "Complete the task. Maintain your exit lane.",
+  "Take a souvenir. Preferably one with no pulse.",
+  "The last piece to move decides the board.",
+  "Your bunks are ready. Let’s keep them occupied.",
+  "Return probability rises with mutual support."
+ ]
+}

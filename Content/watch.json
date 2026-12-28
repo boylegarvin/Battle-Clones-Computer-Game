@@ -1,0 +1,11 @@
+{
+ "spares":18,"production":2,"projectCost":6,"milestones":[3,7,12],
+ "relay":[[5,11],[27,12]],"wave":[3,5],
+ "contacts":[[9,17],[11,14],[24,13],[26,15],[10,10],[24,9],[13,16],[22,15]],
+ "voice":["I know that voice too, kid. It came from the west relay. Do not answer it.","The broadcast contains our challenge codes. … Cut the signal.","My voice, my clearance code, and no sense of timing. It called during tea.","It has learned the opening move. Take both rooks off the board.","Good news! We found the signal. Bad news. It knows your names.","A second instance of my voice is issuing orders. Its source is on the surface."],
+ "newFirst":["Kit","Rue","Lio","Mae","Elin","Jon","Nia","Lin","Cal","Sal","Mika","Nico","Ari","Kim","Rae","Sonny","Hal","Dee","Finn","Lee","Tala","Wes","Alix","Jo"],
+ "newLast":["Bennett","Kaur","Ahn","Soto","Vale","Lowe","Osei","Malik","Singh","Xu","Mills","Costa","Chen","Bailey","Reyes","Tan","Meyer","Hill","Baker","Cole","Young","Basu","Finch","Grant"],
+ "donors":["An orbital tug pilot","A mountain rescue volunteer","A station cook","A hydroponics engineer","An ice miner","A survey pilot"],
+ "tokens":["A folded transit map","An old climbing pin","A spoon marked with a star","A packet of sunflower seeds","An enamel shift badge","A tiny compass"],
+ "whispers":["Swing wide of the rings.","You can let go now.","Save me a place.","I saw something grow.","End of shift. Going up.","Which way is home?"]
+}

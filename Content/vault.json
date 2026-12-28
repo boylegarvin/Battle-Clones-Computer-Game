@@ -1,0 +1,17 @@
+{
+ "id":"vesper3-vault","width":32,"height":20,"floor":"vault.png","name":"Raptors in the Ruins",
+ "transmission":"Five Raptors. Two good links will pull the core. Finish by the end of round three or two more will get through.",
+ "objective":"Download the data core",
+ "zones":[[2,15,6,18],[3,19,6,19]],
+ "formations":[[3,15,4,16,6,15,5,16,2,16,6,17],[2,15,2,17,6,15,6,17,4,16,4,18]],
+ "hostiles":[5,8,10,11,10,15,16,10,8,6],"entries":[[15,2],[28,8],[27,16]],"doors":[[15,1]],
+ "interactions":[[11,8]],"hazards":[],"exits":[[4,18]],"coverEdges":[],
+ "terrain":[
+ ["wall",0,0,31,1,"Bulkhead"],["wall",0,2,0,19,"Cavern"],["wall",31,2,31,19,"Cavern"],
+ ["wall",1,15,1,19,"Lift rail"],["wall",7,15,7,19,"Lift rail"],["wall",8,18,10,19,"Ridge"],
+ ["wall",8,19,31,19,"Ridge"],["wall",27,18,30,18,"Ridge"],["wall",30,2,30,17,"Mine wall"],
+ ["wall",4,4,7,5,"Server bank"],["wall",12,13,15,14,"Server bank"],
+ ["wall",10,7,12,8,"Vault terminal"],["wall",21,2,24,3,"Broken generator"],
+ ["low",4,10,4,10,"Cargo"],["low",23,15,24,15,"Cargo"],["slow",21,4,23,4,"Debris"],
+ ["slow",16,2,17,2,"Debris"],["slow",27,7,28,7,"Infestation"],["slow",28,11,29,12,"Infestation"]]
+}

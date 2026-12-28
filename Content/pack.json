@@ -1,0 +1,34 @@
+{
+ "id":"vesper3-yard", "width":36, "height":27, "floor":"vesper.png",
+ "name":"The Pack", "objective":"Eliminate the Remade Canines",
+ "transmission":"Twelve heat signatures in the drilling yard. They’re circling the rig. Keep a lane open for your Medic, clones. I’d like to use these bodies again.",
+ "zones":[[11,19,24,22],[14,23,21,24]],
+ "formations":[[14,20,17,21,19,21,22,20],[11,19,13,20,22,20,24,19]],
+ "hostiles":[9,17,11,14,12,11,24,9,25,16,26,14,4,12,8,18,15,15,19,15,27,12,30,14],
+ "doors":[[17,2]], "interactions":[], "hazards":[], "exits":[[18,23]], "entries":[[8,3],[29,3]], "coverEdges":[],
+ "terrain":[
+ ["wall",0,0,35,2,"North perimeter"],["wall",14,0,21,2,"Vault gate"],
+ ["wall",0,3,1,26,"West ridge"],["wall",34,3,35,26,"East ridge"],
+ ["wall",2,3,2,4,"West ridge"],["wall",33,23,33,26,"East ridge"],
+ ["wall",5,4,7,6,"Ore compressor"],["low",4,5,4,6,"Cargo"],["low",8,5,8,5,"Cargo"],
+ ["wall",28,4,30,6,"Pump station"],["low",31,4,31,6,"Cargo"],["low",27,5,27,5,"Cargo"],
+ ["wall",14,7,21,14,"Drill platform"],["wall",13,8,22,12,"Drill housing"],["wall",16,6,19,6,"Bore head"],["wall",16,14,18,14,"Catwalk"],
+ ["wall",6,9,9,13,"Disabled hauler"],["wall",7,8,8,14,"Hauler"],["slow",6,15,8,15,"Wreckage"],
+ ["wall",26,7,28,9,"Containers"],["fence",25,7,25,8,"Broken fence"],["fence",29,8,31,8,"Broken fence"],["fence",32,9,32,10,"Broken fence"],["fence",33,11,33,13,"Broken fence"],["fence",32,14,32,14,"Broken fence"],["fence",31,15,31,15,"Broken fence"],
+ ["wall",30,10,31,12,"Fuel tanks"],["low",28,11,29,12,"Pump"],["wall",27,14,28,15,"Container"],["low",29,15,29,15,"Cargo"],["wall",28,16,30,17,"Container"],
+ ["wall",10,15,11,17,"Stacked crates"],["low",12,16,13,16,"Winch"],["low",21,16,22,16,"Barrels"],["wall",23,15,24,17,"Stacked crates"],
+ ["slow",2,13,3,17,"Scree"],["slow",3,20,4,21,"Scree"],["slow",30,19,32,20,"Scree"],["slow",32,22,32,24,"Scree"],["slow",2,25,32,26,"Loose sand"]
+ ],
+ "squad":[
+ {"id":"jensen","first":"Ralph","last":"Jensen","role":"Assault","stats":[3,2,3]},
+ {"id":"park","first":"Hana","last":"Park","role":"Medic","stats":[3,3,2]},
+ {"id":"vega","first":"Ivo","last":"Vega","role":"Tech","stats":[3,3,2]},
+ {"id":"ross","first":"Ada","last":"Ross","role":"Heavy","stats":[3,2,3]}]
+}
+
+
+
+
+
+
+

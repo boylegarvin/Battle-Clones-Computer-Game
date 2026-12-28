@@ -1,0 +1,32 @@
+BATTLE CLONES 2   /   STAGE 5.0
+Fight. Die. Repeat.
+
+Battle Clones by David Boyle. Written in 2026.
+Published by Eldritch Tides Games. Original art by DALL-E.
+
+The tabletop rules use a modified version of High5 by Jonathan Hicks
+of Farsight Games. High5 is licensed under Creative Commons Attribution
+4.0 International. https://creativecommons.org/licenses/by/4.0/
+No endorsement by Jonathan Hicks or Farsight Games is implied.
+
+The Battle Clones 2 book and adapted game material retain the Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International terms.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Digital adaptation prepared with Codex for David Boyle.
+Changes include the original Vesper-3 overhead yard illustration made
+with OpenAI image generation, digital cuts from the supplied miniature
+sheet, squad identities, Mentor dialogue, encounter placement, digital
+rules in RULES.md, audiovisual interface, seeded AI and save system.
+Mentor illustration from the supplied briefingwithamentor.jpg.
+All trademarks and attribution remain with their respective creators.
+Colony Dust adds original generated vault terrain, adapted Raptor and Rhino standees, shipboard scenes from the supplied archive and authored mission dialogue.
+The Next Drop adds Dead Air, ship and crew systems, a relay cut from the supplied sheet and additional artwork from battlecloneaction2.jpg, mentorclasscruiser.jpg and memorywall2.jpg.
+Stage 3.5 adds the supplied ballistic autoturret standee, automated sentry orders, larger enemy groups and checkpoint saving. See RULES.md for digital rulings.
+Frontier Patrol • Atlas edition. Eight full-board paintings and additional token illustrations were generated with OpenAI image generation using the supplied Battle Clones material as reference. The original standee sheet supplies the Star Spider and the Giant Centipede used for the Arachnopede. Each terrain layout and the campaign text were authored for the digital edition.
+Frontier Patrol 4.4 adds sixteen standees generated with OpenAI image generation using the supplied game artwork as reference. The full production sheet is Production/contacts.png.
+
+
+Fire and Steel adds original game sound effects generated with OpenAI Sound and edited for the offline Windows mixer. Weapon and creature rules adapted from David Boyle’s Battle Clones 2 Complete Edition.
+
+Heavy Contact adapts the vehicle and damage tier rules of the Complete Edition. The UCMC Combat APC and NEXUS Shock Tank standees were created with OpenAI image generation for this build. The existing campaign battlefields and sound library are reused.

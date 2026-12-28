@@ -1,0 +1,175 @@
+# Battle Clones 2 · Frontier Patrol rules
+
+## Stage 5.0 · Heavy Contact
+
+The optional Heavy Contact opener puts a tank, a Purifier and two drones at Kestrel Terminal. The rest of the same 20-mission patrol continues normally. Ordinary watches can roll a single Shock Tank and an APC on suitable outdoor Convergence maps from missions 6 to 19. At least three other assignments separate these encounters. Each patrol, alarm and distress wave still draws from the infantry roster. The two vehicles never repeat in a wave.
+
+### Scale and weapons
+
+The Complete Edition’s anti-materiel rifle, scale rules and Heavy Asset Operations inform this release. All worn suits count as infantry. Vehicles and their main guns are Tier 2. A T1 attack against a vehicle halves raw damage, rounded down, before armour, even with a piercing weapon. A T2 attack against infantry loses one die, doubles damage and ignores armour. Equal tiers use ordinary damage. A roll at or above the second armour number cancels the hit. Otherwise subtract the first number.
+
+- Anti-materiel rifle, T2. Range 40, five rounds, d6+2 plus successes, Aim only for 2 AP. Non-Heavy users lose one die. One is issued free on armoured drops. Additional rifles and regular issue cost 2 LP each.
+- LATW, T2. One rocket per squad, 2 AP, range 20, radius two, no scatter. The aimed square sets the attack penalty. Each blast victim uses its own damage tier. The rocket is free on armoured maps. This temporary issue leaves ordinary research unchanged.
+- UCMC Combat APC. Six squares, 10 Hull, armour 2/6. T2 autocannon, range 20, 72 rounds, d6 plus successes. Salvo uses six rounds for one extra die. Each attack costs the gunner one action.
+- NEXUS Shock Tank. Eight squares, 18 Hull, armour 3/5, Combat 3. Its T2 cannon fires up to once per round at range 30 for 2d6 plus successes. It has 18 charges. A hit forces Control against stun, including the driver and gunner on a struck APC. The T1 coaxial machine gun carries 100 rounds with range 16. It can react once per round when movement ends in sight within twelve squares. Hover the tank to see its remaining reaction area.
+- Remade Canine. Two base Combat dice plus one with Pack Hunter. The other published baseline profiles retain their existing combat values.
+
+### Field adaptations
+
+Movement uses the existing board. The APC moves eight per driver action and the tank moves five. Neither rotates. Every square must fit, including both sides of diagonal moves. Difficult ground costs double. The driver rolls Control on a rough route. Failure consumes the action. Driving and autocannon fire trigger alarms.
+
+Two clones start aboard. Select a clone and click Drive or Gun at deployment to assign either seat. An adjacent, standing, unengaged clone can Board for 1 AP unless burning or in a Grunt-X4. Fill the driver, gunner and passenger spaces in that order. Change to a vacant station or Exit for 1 AP. Riders cannot use personal weapons or work sites. A blast hits the vehicle once and leaves riders protected.
+
+A Tech beside or in an operating APC can spend 2 AP on one repair attempt per drop. Roll Control with technical and kit bonuses, restoring d6 Hull per success. At zero Hull a wreck blocks movement. The game resolves a single explosion check on immediate evacuation in place of tracking later attacks on a disabled vehicle. On a 1, each rider takes d6 damage and tests Control with one extra die against burning. Any hull square inside EVAC counts for everyone still on board when the lift departs. Disabled vehicles stay behind.
+
+## Fire and Steel
+
+### Close combat weapons
+
+The digital profiles follow the Complete Edition, pp. 56, 64, 75–76 and 90. The 12-square Jet, deployment prices, fire suppression of acid blood and extra suit fuel are digital adaptations.
+
+- Combat shotgun. Free primary for all roles, 8 shells, range 6. Fire and Aim strike one target. Spread spends 1 AP and one shell. A shared attack roll covers a cone three squares across at its widest. Each hit deals d6 plus successes. Failed Control pushes a survivor back one clear square.
+- Flamer. Primary for 1 LP or integrated Grunt-X4 secondary, 10 fuel units, range 6. Fire spends 1 AP and one unit. Roll once across the cone, ignoring cover penalties. Each hit deals d6 plus successes against normal armour. No Aim, Burst or suppressor. Direct flame and resulting burns prevent Star Spider acid blood. Arachnopedes retain their death burst.
+- Both cones reach their full six squares even when aimed closer. Orange tiles show affected ground. Red rings flag allies. Walls stop the cone. Each target is checked once, including large targets. Neither weapon has a grenade tube.
+- Psycho Incendiary Auto Shotgun. Range 12, 18 shells, d6+1 plus successes. Double total raw damage at one square. Burst consumes three shells for one extra die. This weapon fires at one target and does not cauterize.
+- Both incendiary weapons test Control on hit. Failure starts Burning. Repeated hits do not stack. At the beginning of its side’s turn a burning unit takes d3 damage through armour. Fire blocks regeneration. Extinguish costs 1 AP and needs one Control success. Enemies weighing a nearby attack against putting the fire out may keep attacking. Fire kills count for the shooter.
+- Jet costs 1 AP once per deployment, reaches 12 squares, passes over intervening cover and requires an open landing. Jet and both cones can raise alarms.
+- Ordinary salvage has weights of 20, 20, 15, 15, 10, 10, 5 and 5 percent for values 3 through 10 respectively. Priority salvage pays 8 through 10. Values are rolled when the watch is created.
+- Contact Files aggregate identified contacts after each map. A vague motion ping, unrevealed deployment or unidentified sound does not discover a profile. Each new tour starts empty. The debrief distinguishes the independent reinforcement sources and flags new records.
+
+Use the squad editor to divide eight dice among Combat, Control and Command. Each pool starts at 2–4 dice. Changing role resets the preset. An ordinary replacement retains training and stats. A fresh line after terminal decay can redistribute eight dice. The campaign charges one LP per deployed Wraith or Tortoise. The Colony Dust tutorial retains its original gear and scripted detection.
+
+### Arrival and first contact
+
+Each watch assigns ten Covert, six Contested and four Hot openings, including the Hot finale. Follow-on boards in major operations are Hot. Contested guards investigate a site. Hot opposition knows the insertion area and spots visible arrivals. Both begin with opposed Command.
+
+A Covert team gets up to three squad and patrol cycles before the ten-round clock. Sentries wait. Successful site work, a cache pickup, a broken link, a sighting, a loud alarm or the third patrol ends infiltration. An attack begins combat immediately and takes initiative unless a living foe has Heightened Senses. In that case resolve Command. If the enemy wins, acknowledge the turn and choose the shot again later. An executed opening attack spends its cost from combat round one.
+
+### Individual visibility
+
+Unaware enemies wait or patrol. Suspicious enemies investigate. Alerted enemies pursue sightings and search the last known area when sight breaks. Drones relay the area to other drones within 20 squares. A Vitarch or Shaper warns nearby allies within 15. Other local warnings carry six squares. Each observer must acquire a target for itself. A clone starts Hidden, becomes Exposed when spotted, and shows Concealed after breaking contact. The board remembers old locations with a question mark. A hidden blocker stops movement on contact.
+
+Sneak costs 1 AP and allows three movement points. A single step adds a die. Roll opposed Control when crossing sight, with ties favouring stealth. Snipers, Wraith suits, concealment, darkness at the applicable sites, cover and stealth training can add dice. Close open ground penalizes stealth. Normal movement in view and adjacent contact give away the mover. Hide for 1 AP outside clear observation or use cover to contest detection. Search costs 1 AP and opposes concealed units within eight visible squares.
+
+Stealth Specialist (Control 3) adds a stealth die. Stealth Master (Control 4 or Sniper) adds a stealth die and permits Sneak 4. Alertness (Control 2) adds a detection die. Enhanced Detection (Control 3) adds a tracker die.
+
+### Equipment and noise
+
+Each auxiliary choice below costs 1 LP and occupies one slot.
+
+- Motion tracker. Scan replaces Search. Scan for 1 AP within 12, rolling detection plus one die. One success reports presence, two count concealed signatures, three locate them through the next enemy phase. Smoke allows a ping but still blocks the shot. Solid walls block scans.
+- Silencer. Suppress the primary rifle. Only Snipers retain success-based damage. Laser carbines are already quiet. Sight can still betray the shooter.
+- Two smoke grenades. Throw for 1 AP at open ground within 16. Radius three blocks nonadjacent vision for 1d3+1 rounds. Smoke counts toward grenade expense. It cannot stop physical blast damage.
+
+Press N for an amber preview of ordinary hearing. It shows the proposed route or firing location and the intended blast before scatter. A solid obstruction costs five range. Canines and Bone Hounds hear two squares farther. Sneak is silent. Normal steps carry five, Tortoise seven, pistol shots eight, rifle shots twelve, bursts sixteen, heavy fire twenty and explosions twenty-four. A loud action (eight or more) or confirmed sighting trips the alarm. Quiet sounds can cause investigation. A deployed sentry can be set to Hold or Release at no AP cost while its owner is active.
+
+### Response
+
+Each pre-finale battlefield rolls independently for the following sources, including the second battlefield of a major operation. Each enabled source can send one full wave. Waves arriving together retain separate members and arrival records.
+
+| Missions | Patrol | Alarm | SOS |
+| --- | ---: | ---: | ---: |
+| 1–5 | 65% | 35% | 15% |
+| 6–10 | 75% | 45% | 25% |
+| 11–15 | 80% | 55% | 35% |
+| 16–19 | 90% | 65% | 45% |
+
+The marked interception cache affects only the patrol. A sighting or loud noise starts any available alarm and distress responses independently. Alarm calls one wave two rounds after detection or loud noise. Distress sends an SOS caller to a faction-specific link. The caller must reach it and survive until the end of the following round at the earliest. The squad can eliminate the caller, shoot or blast the six-HP link, or use Cut link for two AP with technical Control. A transmission calls a wave two rounds later. Quiet completion avoids these conditional waves. No arrival past round ten extends the lift clock.
+
+## Personnel and equipment
+
+
+The career XP total equals twice the number of complete groups of three successful deployments returned alive, plus twice the number of complete groups of four kills, plus objectives scored. Cumulative thresholds of 4, 8 and 12 XP grant levels 2, 3 and 4. Each deployment unlocks at most one level. Two-map operations count once. Extra XP remains on the line through reserve duty and body replacement.
+
+Primary site interactions grant one objective point to the operator on success. A qualifying defense credits the conscious defender with the highest Command when the final hold round is scored. A successful elimination credits the final killer, including the operator of a sentry. Orbital kills are unassigned. A returned technology plan and successful salvage each credit their operator at settlement. Credit for both supply caches in a major operation is tracked separately.
+
+Rescue and Recon are Command tasks. The Recon action is Survey. Other marked work uses technical Control. From assignment 11 a single roll must produce two successes. A Tech and its kit each add a die. Site checks resolve without Assault rerolls. Failed actions spend AP and may be retried. The scripted tutorial retains its original technical checks.
+
+The opening force varies with faction and stage. Ordinary waves match its headcount and use the same family. Large foes, bosses and commanders are replaced by a regular specialist in the wave. The final evacuation uses its own scripted waves.
+
+Seven slots are scheduled before the finale. The first six plans are distinct. The last offers a missing project if any remain. Every plans site is separate from the LP cache by at least seven squares. Marked LP salvage can cancel a scheduled wave. Every three thrown or launched grenades, including smoke, in an assignment cost 1 LP at settlement. This charge is capped at available LP. Unbilled remainders expire. LATW rockets are separate.
+
+Pages 62–67 inform the manifest. The laser carbine has 30 charges, range 20 and an extra aimed die. The beam cannon has 10 charges, range 30, 2d6 and bypasses worn armour. A zero-success roll requires 1 AP to cool. The auto pistol holds 20 rounds with a three-round burst. Wraith armour adds one movement and reduces damage by one only on a six. Tracker and awareness rules appear above.
+
+Pages 76, 84–85, 110 and 116 provide the basis for mission authorization, surgery, salvage and black projects. LP costs, field pickups and research sequence are digital adaptations. Plans and LP may both be secured. Win and extract the original carrier to unlock the project. On a major operation that includes the second map. A lost carrier's plans cannot be transferred. Unrecovered plans rotate through future caches before the finale. Research survives body loss and resets on a new tour.
+
+| Project | Research LP | Issue LP |
+| --- | ---: | ---: |
+| LATW | 6 | 2 |
+| Grunt-X4 | 12 | 4 |
+| Beam weapons | 8 | 2 |
+| Machine pistols | 5 | 1 |
+| Surgery | 10 | 3 per installation |
+| Psycho Incendiary Auto Shotgun | 8 | 2 |
+
+One implant per body, two at level 3, no duplicates. The adrenal booster requires Control 3. A free activation once per assignment adds one action for 1d3 turns including this one. The crash penalizes action rolls by one die for 1d3 turns. Subdermal armour absorbs one point after worn armour and costs one movement. The clinic installs between assignments. Losing the body destroys its implants.
+
+## Stage 4 campaign rulings
+
+Each tour stores its route when commissioned. A generated tour draws from nine sites and seven objectives. Colony Dust runs separately as a tutorial with its own checkpoint.
+
+Eight full-board paintings join the Vesper yard in the mission pool. The vault remains part of Colony Dust. Six frames of the transport indicator correspond to the six launches. Earlier results can shift the scheduled wave within rounds 4 to 6. Optional incidents on the ship let the crew recover 2 HP and one Stress per active body, or salvage 4 LP.
+
+A successful tour needs 14 wins including Last Flight Out. Seven failures, a failed finale or insufficient bodies to field four ends the watch. Kestrel launches one transport per qualifying defense round. Hold for six and extract. There is no fabrication after tour end.
+
+The fifth soldier adds 1 LP and the sixth adds 2 more. The surcharge applies once per deployment in all modes. The two Colony Dust boards share one manifest. Tagging an amber cache costs one action and pays only on success. Grunt-X4 research costs 12 LP and each outdoor issue costs 4 LP. One pilot gains armour, 3 HP, two extra frags, a gel, a jump and a flamer. A pod refills ready clones’ active weapons and supplies gel.
+
+## Patrol operations
+
+Every generated map allows ten complete rounds. Both sides act before the cutoff. Automated departure recovers all living personnel on the pad, including downed clones. A conscious survivor and any required carrier must make it for a win. When enabled, scheduled reinforcements arrive at the start of round 4, 5 or 6 even after objective completion. Tagging an interception cache cancels the patrol before arrival. Cutting the SOS link only stops the distress response. Eliminate permits extraction as soon as all present hostiles are gone. A wave that arrives before departure must also be cleared. Last Flight Out uses its own waves after rounds 1, 3 and 5. Standalone missions and the Colony Dust opening retain their own clocks.
+
+Four nonconsecutive major operations have separate maps, ten-round clocks and initiative rolls but a shared manifest, support budget, once-only resupply, and result. A downed clone transferred on the pad is stabilized at 1 HP and starts prone and stunned. Paid extras are charged once. Successful completion adds 6 LP and pays both tagged caches.
+
+## Hostile contact rulings
+
+The book’s pages 90–97 inform the original profiles. The digital adaptations below include new variants and streamlined special abilities. Every deployment uses one family throughout.
+
+- Star Spiders, Arachnopedes and Tank Bugs are joined by Spitters, Stalkers and the Brood Mother. The tank occupies four cells, shields nearby smaller units and attacks in a cone. Concealed units stay off the board until detected. Area effects can reach cloaked targets. Buried Arachnopedes must surface before taking damage. Burning persists until extinguished.
+- Remade Canines, Raptors and Behemoths are joined by Brutes, Marksmen and the Vitarch Overseer. Mind Lash is a single digital psychic attack. The full psychic system remains outside this pass.
+- Convergence Security Drones, Purifier Soldiers and Assassins are joined by Fabricators, Suppressors, NEXUS Exterminators and Shock Tanks. Drones relay new sightings to nearby drones. Drone stun is nonlethal. Only the Assassins use concealment.
+- Lamentarii Wights fight alongside Thralls, Bone Hounds, Blightbearers, Fleshweavers and Shapers. Blight is a nearby Command penalty and a weakening attack. Shapers can call Thralls and cause Stress.
+
+Contact Files tally direct downings separately from kills. Poison, fire, acid splash and indirect injuries are not always attributable to a particular attacker. Each role's numerical profile is editable in Content/kit.json.
+
+
+## Implemented from the book
+
+- Pages 50–52. Eight stat points. The digital campaign uses pools of 2–4 at level one. Level-one Assault, Medic, Tech and Heavy as specified. Each 5 or 6 succeeds. Highest level then highest Command leads. Opposed successes, then sum of dice, then reroll. One initiative roll, two actions, free squad ordering.
+- Pages 53–55. Cover, aimed fire, damage plus surviving successes, Dodge, disengage, forceful breakaway and assistance. Standard armour reduces damage by one on 4–5 and cancels it on 6. Zero Health means prone, unconscious and bleeding. Further damage kills. Bleed saves require 4+. Stimgel heals d6+3. A Medic needs one action to heal. Stabilization always needs two actions, adjacency, a pack and Control with +1 for a Medic. Success leaves 1 HP, prone and stunned.
+- Pages 56–57. Knockdown, stun, stress on critical injury or witnessing death, Command checks when above threshold and all six stress outcomes.
+- Pages 62–66. Pistols, assault rifles, assault cannon, knives, ammunition, two-action reload and switch. Bursts spend six rounds and add a die. Rifles have two loaded grenades. Throw range 12 with −1 past six, launch range 20. Scatter directions in die order are N, NE, E, S, SW and W. Distance d6 thrown or d3 launched. Blast radius three, damage d6 plus successes only on target.
+- Pages 93 and 120–121. The digital yard fields twelve Remade Canines in place of the book’s six to eight. Combat 2, Control 2, Command 1, 3 Health, two actions. Bite and Claw Swipe deal d3 plus successes. Pack Hunter is recalculated within three cells each attack. Heightened Senses prevents an ambush.
+
+## Digital rulings
+
+- Board coordinates are zero-based in JSON and one-based on screen. The 36 × 27 art includes perimeter and rock margins around the approximately 32 × 24 playable yard. Eight directions, greater-axis range, six movement points, three for Sneak and four with Stealth Master. Rubble and fencing cost two. No diagonal squeezing. A sight ray touching an opaque corner stops. Low obstacles and fence concealment each cost one die, capped at two. Units block movement but allow shots past them. Point-blank is adjacent. Aimed fire adds one die, offsetting a cover die first.
+- Primary magazine counts include the loaded magazine. A pistol has two spares. The Medic carries ten gel packs total. Assault carries four frags and every other role carries two. A rifle starts with two of that allowance in the launcher. Only loose rounds can be thrown. Choosing a primary without a launcher leaves the full allocation loose. When the tube is empty, Load tube transfers up to two loose frags for 2 AP. Loading costs no LP. A Grunt-X4 adds two loose frags at issue. The second battlefield of a major operation carries forward the same ammunition. Each clone carries a field knife. No extra armour. The Tech chooses a Tech Kit or ballistic sentry. The Assault automatically rerolls one failed personal task per level each encounter, including saves, excluding initiative. A miss never rolls direct damage.
+- Grenades require a visible landing square. Low cover does not penalize the arc. Scatter stops before solid objects and can leave the board. One damage roll per blast, applied once to each exposed actor including allies. Full cover from the actual impact shields a cell. Individual armour saves apply. Dodge applies to the next direct attack before the next squad activation.
+- Canines know the deployed squad, pursue the cheapest legal melee position, use seeded ties and re-evaluate every action. They prioritize conscious prey. Swipe rolls separately against two targets for one AP. A successful bite prompts Control even if armour negates damage. Standing is the single knockdown cost. Prone clones may shoot and give aid but must stand before moving.
+- End Turn gives each still-bleeding body its slot, after every possible rescue. If nobody is conscious, resolve all remaining checks. Temporary incapacity alone never ends a battle. Yard clearance unlocks the vault after pending bleeds resolve.
+- Critical injury first triggers at a quarter of starting HP or lower. Witness requires clear sight. Panic checks Command at activation and costs one AP until passed. Shell shock penalizes tasks for d3 rounds. Frozen and failed irrational-action checks skip the next turn. Trauma costs one die until rested. Mental break incapacitates for d3 rounds with an adjacent Rally check to recover. Stun consumes one AP next activation.
+
+
+## Colony Dust
+
+Pages 94–95 and 120–121. Vault and tunnel share a board. Five Raptors move eight, pounce three straight and use armour-piercing Talons. Two reinforcements enter from separate marked points after vault round three unless two successful two-action links are complete. A Tech kit adds one die in addition to training. The download spawns one 2×2 Behemoth with Thick Hide, Stomp and four-to-six-square Gore. Rush movement and attack share an action. The alarm preserves initiative. Core recovery costs one AP. Extraction requires a live clone on the lift and takes everyone in the zone. Success requires the core and no remaining active enemies.
+
+Pages 62–69. One optional LATW at 2 LP, extra gel at 1 LP. Tortoise costs 1 LP for a Heavy on patrol. Targeted Strike outdoors only, costs 5 LP and 5 SP even on failure. Impact after one or two enemy turns. Hover shows the selected enemy’s immediate melee threat and rush lanes for free. Tutorial salvage pays 3 LP once on return. Pages 106–108 inspire ship names and six authored Mentor profiles.
+
+## Sentry and checkpoint rulings
+
+The Tech rules on pp. 50–51, 62 and 67 give a free choice of one turret or a kit. A second gun uses the auxiliary slot at 2 LP. Losing the kit subtracts one die from technical tasks. The Tech keeps the role bonus. Setup and packing each take two actions, including one restricted bonus action if still available. The action refreshes each round. Equipment jams and repairs remain outside this build.
+
+A standing owner can place a gun beside them on a vacant traversable square with clear access. Entrances and marked data objectives must stay clear. A gun blocks movement and can be attacked, loses HP to incoming damage after standard armour, and never counts toward squad size, extraction or survival. Its owner receives credit for its kills. Only the owner may pack it. The first gun packed is the first available from that point in the carrying queue. A destroyed gun cannot be recovered. An abandoned gun stays on the old map.
+
+Each sentry fires once at the end of the full round before new reinforcements enter. It picks the nearest visible hostile within 12 spaces. Ties favour less cover, then board order. Its base three Combat dice use normal burst, point-blank and cover modifiers. Damage is d6 + 1 plus successes. It spends six of its 60 rounds per burst. A partial magazine below six rounds allows single shots. Sentries have 5 HP and standard armour. They do not roll for bleeding, Stress or knockdown.
+
+A single rolling watch replaces tactical saves. Checkpoints occur before the drop, between boards and after resolution. Save and Load work only at checkpoints. Closing the game forfeits progress since map entry. A completed outcome and every paid ship decision are committed before the player can make another choice. Repeating the same map from its entry remains possible. The hidden mirror contains the latest committed state for corruption recovery.
+
+## Personnel and continuity
+
+A deployed clone who returns with positive Stress and gained none during the assignment rolls 1d6 at debrief. On 4–6, remove one Stress. On 1–3, keep it. A two-map operation gives one roll after the second map.
+
+Reserve duty fully heals living bodies, reduces Stress by one and clears temporary effects. Every lost body needs a spare. Replacement keeps the line, its XP and its training until decay ends the line. A fresh line starts in the same role at level one. Maximum HP increases by two per level. A stat die and feat are chosen at levels two and four. Each stat can be raised once.
+
+The campaign starts with six active lines, eighteen spares and 120 LP. Between assignments, ship production adds two LP. The separate Colony Dust tutorial includes its trial rocket and uses its original mission script.

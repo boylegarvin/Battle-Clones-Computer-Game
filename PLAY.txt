@@ -1,0 +1,59 @@
+BATTLE CLONES 2    /    FRONTIER PATROL    5.0
+
+Extract the Windows release ZIP, open the extracted folder and run Frontier Patrol.exe. Requires Windows x64 with .NET Framework 4.8. Keep Assets and Content beside the executable.
+
+HEAVY CONTACT    /    FAST START
+
+Choose New Campaign. Keep the six original clones or edit them. On the squad builder, press HEAVY CONTACT, then Begin Tour. Continue to the briefing and the manifest. This starts a real twenty-assignment Frontier Patrol with a Convergence tank at Kestrel Terminal. A normal start through Use My Squad or Quick Start keeps the procedural first mission. Armoured missions can occur from assignment six.
+
+The recommended four carry a free anti-materiel rifle and LATW on this assignment. A full six cost 3 LP to deploy. For extra firepower, assign the Sniper and choose an additional anti-materiel rifle from the primary weapon list for 2 LP.
+
+Select a clone before deploying and click DRIVE or GUN to change the APC crew. The defaults are Jensen driving and Park gunning on the four-clone team. Each uses their own AP. The APC has 10 Hull and 72 rounds. Use Salvo against the tank, Aim with the rifle and fire the LATW at a clear part of the hull. Rockets can hit allies.
+
+Drive selects the upper left of the entire 3 × 2 vehicle. Exit to a highlighted square. Board beside the hull. A Tech can Patch a damaged APC once. Hover the Shock Tank to see its machine gun reaction area. Get a corner of the APC into the mint zone to extract everyone riding inside. The crew has to get clear on foot if the APC goes down.
+
+Clear all hostiles and extract. A three-unit patrol arrives in round five if you are still fighting. The last lift leaves at the end of round ten. Open Field Guide > Heavy Contact for crew and damage rules.
+
+START
+New Campaign opens six personnel files. Select a clone, click a name to replace it and type. Tab switches fields. Roll Name randomizes the selected name. Roll All Names preserves roles. Pick a role for each soldier. Roles may repeat. Use minus to free a die, then plus to spend it. Assign exactly eight dice with 2–4 per stat. Choosing another role resets the preset. Use My Squad opens the review. Quick Start uses the original preset. Begin Tour commits the campaign.
+This build starts with a clean 5.0 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
+
+FIRE AND STEEL
+Choose an assigned clone in the manifest and click the primary weapon on the right. Every role can take a Combat Shotgun for free or a Flamer for 1 LP. Recover the Psycho plans and spend 8 LP on research to issue an incendiary auto shotgun for 2 LP per deployment.
+Spread and flamer Fire project a cone out to six squares. Pick a direction, check the whole orange area and confirm. Red rings warn of friendly fire. A short aim point still projects to full range. Spread pushes targets one square on failed Control. Flame ignores cover penalties, stops at walls and prevents Star Spider acid blood. Arachnopedes still burst.
+Burning causes 1d3 damage at the start of each turn. Spend 1 AP on Extinguish for a Control check. Fire suppresses regeneration. The X4 pilot can Jet up to 12 squares once for 1 AP and carries a ten-unit flamer in the sidearm slot.
+Read the cache value in the briefing. Amber salvage pays 3–10 LP on victory. Priority salvage is worth 8–10. Technology plans remain separate.
+Newly identified hostiles appear in Contact Files on the crew screen after the mission. Each watch has its own records. Look for Ship Incident over the ship illustration during assignments 5, 10, 15 and 19.
+
+PROGRESSION
+Each line earns 2 XP per three successful deployments returned alive, 2 XP per four career kills, and 1 XP per scored objective. The counters combine. The targets are 4, 8 and 12 total XP. One level per assignment, even on two maps. Additional XP stays banked until the next deployment. Levels 2 and 4 require a stat and feat choice in Crew. Level 3 is automatic. A replacement inherits service and training unless the line ends.
+A deployed clone who returns with positive Stress and gained none during the assignment rolls 1d6 at debrief. On 4–6, remove one Stress. On 1–3, keep it. A two-map operation gives one roll after the second map.
+Reserve duty heals all HP, removes one Stress and clears temporary effects. Replace a lost body from Crew. Memory Wall records earlier bodies.
+
+EQUIPMENT
+Four clones deploy free, a fifth costs 1 LP and a sixth adds 2 LP. Choose an assigned soldier, click weapon and armour options at right, and cycle the auxiliary slot in the roster. A Tech can bring a free turret or a Tech kit. Two Techs can make different choices. Pack guns before transfer. Assault carries four frags and every other role carries two. A rifle starts with two of that allowance in the launcher. Only loose rounds can be thrown. Choosing a primary without a launcher leaves the full allocation loose. When the tube is empty, Load tube transfers up to two loose frags for 2 AP. Loading costs no LP. A Grunt-X4 adds two loose frags at issue. The second battlefield of a major operation carries forward the same ammunition. After each assignment the ship charges 1 LP for each complete set of three grenades used, including launched rounds and misses. Rockets do not count.
+Under Technology, all six projects need field plans. A violet data case holds the plans. An amber crate holds supplies. Select a clone beside the case, choose TAKE PLANS in the squad panel, confirm the 2 AP cost and win with that carrier aboard. Salvage separately for 1 AP and win to collect LP. A marked signal-cut cache cancels a scheduled wave. Recovered plans let you fund research for the rest of the tour. Outdoor Grunt-X4 issue replaces the sidearm and armour. The clinic installs implants between missions. Body loss destroys them.
+
+INFILTRATION
+Read the landing type and reinforcement condition at briefing. Covert offers up to three approach rounds before the usual ten combat rounds. Contested and Hot start with opposed Command. Press N or click Noise to preview sound. Sneak spends 1 AP for three movement points, or four with Stealth Master. One step adds a die. Move normally in clear view and the observer spots you. Hide in cover. Break sight and relocate before pursuers investigate your last position.
+
+Attack to open combat. Heightened Senses can deny an ambush. A successful opening shot uses combat AP. An enemy initiative win holds the shot and waits for acknowledgement. Taking an objective or being spotted starts the combat clock.
+
+A dot marks an unaware guard, ? a suspicious guard and ! an alerted one. A separate ? marks old intel. Use Search to reveal hidden threats within eight. With a tracker, Scan replaces Search and reaches twelve. Recon sites use Survey. A high roll can locate a buried enemy, which must surface before it can be hit.
+
+The tracker, rifle silencer and pack of two smoke grenades each cost 1 LP in the auxiliary slot. Silencers remove success damage bonuses except on Snipers. Smoke costs 1 AP, blocks sight and counts toward grenade resupply. A Sniper's Wraith suit and a Heavy's Tortoise cost 1 LP each. Covert sentries default to Hold. Select the Tech and choose Release to allow automatic fire during combat.
+
+Read PATROL, ALARM and SOS independently at the top of the map. Click the indicators to open mission orders. A dash means that source is absent. Each can send one full wave. All three can arrive during the same mission. R numbers are arrival rounds. RUNNER means an SOS caller is moving to the link and AT LINK means it can transmit once the minimum delay expires. CUT means prevented, IN means arrived and LATE means after evacuation. A scheduled wave has a fixed arrival round. An alarm brings reinforcements two rounds after detection or loud fire. On distress missions stop the SOS caller before transmission. The SOS response arrives two rounds after transmission. Kill the caller before it sends, shoot its link with Sabotage, use explosives, or move adjacent and use Cut link for 2 AP. Open Field Guide and choose Stealth & Signals for a quick reference.
+
+ORDERS
+Select a clone or press 1–6. Choose an action and square, then confirm with Enter or another click. Right-click or Esc cancels. Drag to pan, wheel to zoom, C to center, O for overview, G for grid, L for log. Tab cycles clones. Orders shows tasks and orbital support. P pauses enemy movement and Space toggles fast playback. Acknowledge enemy initiative before hostiles can act.
+Hover a visible hostile for its immediate melee reach and rush lanes, free of charge.
+Rescue and Recon use Command. Recover, Activate, Demolish and boss interactions use technical Control. A trained Tech gets one extra die and a Tech kit adds another. The required successes must be rolled together. Need one on drops 1–10 and two on 11–20. Failed attempts spend the action cost and may be retried. Work at A first, then B where present.
+On defense keep a conscious clone in the evacuation zone and enemies off it. On elimination clear all hostiles, including any wave arriving before you leave. Incoming waves match opening numbers. The finale has its own three waves.
+
+EXTRACTION
+Ten full rounds per generated battlefield. Leave early if ready. At the deadline all living clones on the mint pad are recovered. Anyone outside is lost. Required cargo needs a conscious carrier. A mission needs a conscious returnee to succeed. A major operation shares one manifest across two battlefields. Each has its own clock and initiative. Ammunition and wounds carry over.
+Win at least 14 of 20 including the last evacuation. Seven failures or insufficient bodies ends the patrol.
+
+SAVE
+F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.0. Prior versions keep their saves separately.

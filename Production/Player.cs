@@ -1,0 +1,179 @@
+// Interface-only runner. Build separately with playcheck.cmd.
+// All player actions below use rendered controls or square taps. No edits to combat state.
+using System;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Media;
+namespace BattleClones {
+ class InterfaceRun {
+  [STAThread] public static int Main(string[] args){
+   string folder=Path.GetFullPath(args[0]);Directory.CreateDirectory(folder);
+   Files.Profile=Path.Combine(folder,"profile-"+Guid.NewGuid().ToString("N"));
+   var app=new Application();int status=1;
+   var table=new Table(true);var w=new Window{Content=table,Width=1366,Height=768,Title="Battle Clones • UI replay",ShowActivated=false};
+   w.ContentRendered+=(o,e)=>{
+    using(var log=new StreamWriter(Path.Combine(folder,"play.txt"))){
+     try{table.Play(folder,log,int.Parse(args[1]),args[2]);status=0;}
+     catch(Exception ex){log.WriteLine(ex);table.CaptureEnd(folder);}
+    }
+    w.Close();
+   };
+   app.Run(w);return status;
+  }
+ }
+ public partial class Table {
+  string runFolder;
+  StreamWriter report;
+  int clicks;
+  void Paint(){
+   flash=null;pointer=new Point(-10,-10);
+   using(var canvas=new DrawingVisual().RenderOpen())Draw(canvas,1366,768);
+  }
+  public void CaptureEnd(string dir){Capture(Path.Combine(dir,"Last"));}
+  void Snap(string name){Paint();Capture(Path.Combine(runFolder,name));}
+  void Press(double x,double y){
+   Paint();ClickAt(x,y);clicks++;
+  }
+  void BoardPress(int p){
+   Paint();var at=Center(p);
+   Require(OnBoard(at)&&!buttons.Any(a=>a.Item1.Contains(at))&&Square(at)==p,"Obscured square "+B.Label(p));
+   Tap(Square(at));clicks++;
+  }
+  void AcknowledgeAndWait(){
+   int limit=0;
+   while(!Scene&&S.phase=="pack"&&limit++<300){
+    if(modal=="initiative"){Snap("Initiative");Press(W/2,H/2+80);continue;}
+    Require(modal=="","blocked "+modal);
+    // Elapse the animation delay only. Use the desktop enemy-turn timer.
+    Paint();next=DateTime.MinValue;Tick();
+   }
+   Require(limit<300,"Enemy phase stalled");
+  }
+  void Pick(int i){
+   Press(bw+100,118+(i-1)*(game.Squad.Count()>4?55:82));Require(S.selected==i-1,"portrait "+i);
+  }
+  void OrderClick(string key,int target=-1){
+   var menu=game.Menu(U);int k=Array.IndexOf(menu,key);
+   if(key=="Work"||key=="Salvage")Press(bw+80,H-95);
+   else if(key=="Plans")Press(bw+140,595);
+   else{
+    Require(k>=0,"No control "+key+" for "+U.name);
+    int columns=(menu.Length+1)/2;
+    double width=(bw-222)/columns;if(U.Mounted)width=Math.Min(width,209);
+    Press(208+(k%columns+.5)*width,H-95+(k/columns)*54);
+   }
+   if(target>=0)BoardPress(target);
+   Require(pending!=null&&pending.key==key,key+" not pending "+notice+" "+mode);
+   report.WriteLine("  "+U.name+"  "+key+" "+(target<0?"":B.Label(target)));
+   if((key=="Drive"||key=="Salvo"||key=="LATW"||key=="Exit"||key=="Aim")&&S.round<=2)Snap(key);
+   int logs=S.events.Count;Press(bw-64,H-141);Require(S.events.Count>logs&&pending==null,"Still pending");
+   AcknowledgeAndWait();
+  }
+  void EndPlayerTurn(){
+   Press(W-144,H-38);
+   if(modal=="end")Press(W/2+162,H/2+77);
+   AcknowledgeAndWait();
+  }
+  void Depart(){
+   Press(W-78,H-95);Require(modal=="lift","no lift");Snap("Lift");Press(W/2+210,H/2+126);
+  }
+  void Describe(){
+   report.WriteLine("  "+O.screen+" "+modal+" "+S.phase+" R"+S.round+"  "+game.ProgressText+"   "+game.WaveSummary());
+   report.WriteLine("  "+string.Join(" | ",game.Squad.Select(v=>v.role+" "+B.Label(v.pos)+" "+v.hp+"hp "+v.ap+"ap "+v.Status)));
+   report.WriteLine("  Contacts in view "+string.Join(", ",game.Visible.Select(v=>v.name+" "+B.Label(v.pos)+" "+v.hp)));
+   if(game.FindPlans()>=0)report.WriteLine("  Plans "+B.Label(game.J.data));
+  }
+  void Go(int goal,bool stealth=false,bool exact=false){
+   var routes=B.Paths(U,B.N*2,true);
+   var dest=Enumerable.Range(0,B.N).Where(p=>routes.cost[p]<int.MaxValue&&B.D(p,goal)<=(exact?0:1)&&B.Sight(p,goal)>=0)
+    .OrderBy(p=>routes.cost[p]).ThenBy(p=>B.D(p,goal)).DefaultIfEmpty(-1).First();
+   if(dest<0||dest==U.pos)return;
+   var path=routes.Path(dest);int end=path.TakeWhile(p=>routes.cost[p]<=(stealth?game.SneakRange(U):game.Stride(U))).DefaultIfEmpty(-1).Last();
+   Require(end>=0,"no movement");OrderClick(stealth?"Sneak":"Move",end);
+  }
+  void Fight(){
+   foreach(var v in game.Squad.ToList()){
+    if(!ours||Scene||!v.Ready||v.ap==0)continue;
+    Pick(S.units.IndexOf(v)+1);
+    for(int i=0;i<4&&ours&&!Scene&&U==v&&v.ap>0;i++){
+     if(v.prone){OrderClick("Stand");continue;}
+     var attacks=from z in game.Visible.OrderByDescending(z=>z.Vehicle&&(v.Gun.id=="amr"||v.Mounted)).ThenBy(z=>game.Distance(v,z)).ThenBy(z=>z.hp)
+      from key in new[]{"Salvo","Spread","Burst","Fire","Aim","Knife"}
+      let intent=game.Preview(v,key,z.pos) where intent.Valid&&!intent.cone.Any(p=>game.Squad.Any(f=>f.pos==p)) select new{z,key};
+     var attack=attacks.FirstOrDefault();
+     if(attack!=null){OrderClick(attack.key,attack.z.pos);continue;}
+     if(v.Gun.rounds==0&&game.Preview(v,"Reload",v.pos).Valid){OrderClick("Reload");continue;}
+     if(v.burn>0){OrderClick("Extinguish");continue;}
+     if(i==0&&game.Menu(v).Contains("Scan"))OrderClick("Scan");
+     else if(i==0&&game.Menu(v).Contains("Search"))OrderClick("Search");
+     else break;
+    }
+   }
+  }
+  public void Play(string dir,StreamWriter log,int seed,string script){
+   runFolder=dir;report=log;New(seed);Paint();
+   bool heavy=script.StartsWith("heavy,");if(heavy)script=script.Substring(6);
+   Press(132,H-82);if(heavy)Snap("Builder");Press(heavy?466:W-440,H-55);Press(W-450,H-55);Press(W-161,H-57);
+   Require(O.screen=="brief","briefing");Snap("Briefing");report.WriteLine("Watch "+S.seed+" • "+game.Assignment+" • "+game.m.name);
+   Press(W-445,H-60);Require(O.screen=="kit","manifest");
+   if(heavy){Require(game.J.tank>=0&&game.Primary(3)=="amr"&&O.extra[2]==3,"mission issue");Press(124,425);Press(W-320,480);Snap("Armoury");Press(W/2+304,H/2-260);}else{
+   for(int i=0;i<8&&O.extra[2]!=5;i++)Press(W-736,363);
+   Require(O.extra[2]==5,"tracker");}
+   if(heavy&&script.StartsWith("six,")){
+    script=script.Substring(4);
+    Press(W-550,510);Press(W-550,585);
+    Require(O.chosen.All(z=>z),"six selected");
+    Press(124,510);Press(W-320,480);Press(W/2,H/2+161);
+    Require(game.Primary(4)=="amr"&&game.Price==5,"second AMR and full team cost");
+   }
+   if(script.StartsWith("steel,")){
+    script=script.Substring(6);
+    Press(124,210);
+    Press(W-320,480);Snap("Armoury");Press(W/2,H/2+77);
+    Require(game.Primary(0)=="flamer","flamer primary");
+    Press(124,285);
+    Press(W-320,480);Press(W/2,H/2+1);
+    Require(game.Primary(1)=="shotgun","shotgun primary");
+   }
+   Snap("Manifest");
+   Press(W-165,H-55);if(heavy)Snap("Drop");Press(W-438,H-55);Require(deploy&&!Scene,"deployment");
+   if(heavy)Snap("Deploy");Press(W-162,H-46);AcknowledgeAndWait();Snap("Landing");Describe();
+   foreach(string token in script.Split(',')){
+    if(token=="")continue;
+    report.WriteLine(">"+token);
+    if(token[0]=='#'){Snap(token.Substring(1));continue;}
+    if(Scene)break;
+    if(token=="fight")Fight();
+    else if(token=="end")EndPlayerTurn();
+    else if(token=="depart")Depart();
+    else{
+     var args=token.Split('-');Pick(int.Parse(args[0]));
+     if(args[1]=="goal")Go(game.J.points[game.J.progress]);
+     else if(args[1]=="sneak")Go(game.J.data,true);
+     else if(args[1]=="plans")Go(game.J.data);
+     else if(args[1]=="cache")Go(game.J.cache);
+     else if(args[1]=="home"){
+      var cost=B.Paths(U,B.N*2,true).cost;
+      Go(Enumerable.Range(0,B.N).Where(p=>B.zone[p]&&game.SeenAt(p)==null).OrderBy(p=>cost[p]).First(),false,true);
+     }
+     else OrderClick(args[1],args.Length==4?B.P(int.Parse(args[2])-1,int.Parse(args[3])-1):-1);
+    }
+    Describe();
+   }
+   if(O.screen=="report"){
+    Snap("Debrief");report.WriteLine(O.result+" / "+O.evac.Count+" extracted / "+O.remaining+" enemies left");
+    Press(W-402,H-60);Require(O.screen=="bay","return to ship");Snap("Crew");
+    if(T.archive.Count>0){
+     Press(552,H-65);Require(O.screen=="contacts","contact file");Snap("Intel");
+     var seen=Game.Families.SelectMany(f=>f).Where(T.archive.ContainsKey).ToList();int n=seen.IndexOf("ShockTank");if(n>=0){Press(98+n/13*236,113+n%13*43);Require(contact==n,"tank dossier");Snap("ShockTank");}
+     Press(124,H-51);Require(O.screen=="bay","return to crew");
+    }
+    Press(W-176,32);Require(modal=="load","resume");Press(W/2+161,H/2+77);
+    Require(modal==""&&O.screen=="bay"&&O.number==2,"checkpoint");report.WriteLine("Post-mission load returned to assignment 2.");
+   }
+   CaptureEnd(dir);report.WriteLine(clicks+" interface clicks");
+   File.WriteAllLines(Path.Combine(dir,"log.txt"),T.journal.Any()?T.journal.First().log:S.events);
+  }
+ }
+}
