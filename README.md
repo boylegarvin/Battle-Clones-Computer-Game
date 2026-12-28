@@ -4,19 +4,23 @@
 
 Command six clone lines on a twenty-mission patrol of human space. Choose who drops, what they carry and when to call the lift. A veteran can earn another body. A squad caught outside the evacuation zone when the clock runs out stays behind.
 
-**[Download Heavy Contact for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.0/Battle-Clones-5.0-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.0) · [Player guide](PLAY.txt)
+**[Download Applied Research for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.1/Battle-Clones-5.1-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.1) · [Player guide](PLAY.txt)
 
-![A clone gunner lines up an APC salvo against a NEXUS Shock Tank at Kestrel Terminal.](Documentation/Kestrel-Terminal.png)
+![Applied Research with five projects online and incendiary weapons selected.](Documentation/Applied-Research.png)
 
-## Play Stage 5.0
+## Play Stage 5.1
 
 Extract the entire Windows ZIP and run **Frontier Patrol.exe**. Keep `Assets` and `Content` beside it. The game runs offline on 64-bit Windows with .NET Framework 4.8.
+
+This release uses a separate 5.1 checkpoint. Start a new watch and open **Technology** in Ship’s company. Look for the violet data case on a briefing. Win with its carrier aboard to unlock the next project, with a 15% chance of a second. Research costs no LP. The manifest shows issue costs, launcher ammunition and each clone’s grenade choice.
 
 - **New Campaign → Heavy Contact** starts a full patrol with an armoured engagement at Kestrel Terminal. Choose the Heavy Contact button on the squad builder, then Begin Tour.
 - **New Campaign → Quick Start** takes the default squad on a procedural patrol. Use My Squad lets you name and configure the team yourself.
 - **Colony Dust** teaches the basics over two battlefields and has its own checkpoint.
 
 At Kestrel, the APC driver and gunner spend their own actions. Try the gunner’s Salvo and the Heavy’s aimed anti-materiel rifle against the tank. A patrol arrives in round five. Get the APC and everyone on foot back to the mint evacuation zone before the last lift.
+
+![A clone gunner lines up an APC salvo against a NEXUS Shock Tank at Kestrel Terminal.](Documentation/Kestrel-Terminal.png)
 
 ## Build and test
 

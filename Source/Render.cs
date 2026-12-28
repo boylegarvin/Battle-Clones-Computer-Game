@@ -126,7 +126,7 @@ namespace BattleClones {
     if(o.key=="Smoke")for(int j=0;j<B.N;j++)if(B.D(j,o.cell)<=3&&B.Physical(o.cell,j)>=0)Tile(j,"71A3BBCF","87CBD6E2");
     if(Game.Explosive(o.key)){
      int rad=game.kit.weapons[o.weapon].blast;
-     for(int j=0;j<B.N;j++)if(B.D(j,o.cell)<=rad&&B.Physical(o.cell,j)>=0)Tile(j,"69ED3726","96FFBB86");
+     for(int j=0;j<B.N;j++)if(B.D(j,o.cell)<=rad&&B.Physical(o.cell,j)>=0)Tile(j,o.weapon=="incendiary"?"A8F07616":"69ED3726","96FFBB86");
      if(o.key!="LATW")for(int j=1;j<=6;j++)for(int r=1;r<=(o.key=="Launch"?3:6);r++){
       int q=game.Scatter(o.cell,j,r);if(q<0)break;var t=Center(q);Oval(t.X,t.Y,3,3,amber,ink);
      }

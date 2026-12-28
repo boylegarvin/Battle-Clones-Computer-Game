@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.1 · Applied Research](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.1)
+
+- Recover generic data and win with the carrier aboard to unlock seven projects in sequence. Research is free. Each recovery has a 15% chance of a second project.
+- Schedule three sites per four missions through mission 16. Missions 17–19 each have a 50% chance while research remains incomplete.
+- Review the illustrated Technology programme, individual loadout slots, ammunition split and breakthrough report.
+- Issue grenade pistols and incendiary grenades. Choose frag or incendiary for each clone’s entire offensive supply. Smoke stays separate. Fire on the ground affects friend and foe.
+- Preserve Sniper auto pistols and temporary anti-armour issue on armoured assignments. Keep the 5.0 checkpoint separate.
+
 ## [5.0 · Heavy Contact](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.0)
 
 First GitHub baseline for the Windows edition of Battle Clones 2.

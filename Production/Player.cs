@@ -82,7 +82,7 @@ namespace BattleClones {
    report.WriteLine("  "+O.screen+" "+modal+" "+S.phase+" R"+S.round+"  "+game.ProgressText+"   "+game.WaveSummary());
    report.WriteLine("  "+string.Join(" | ",game.Squad.Select(v=>v.role+" "+B.Label(v.pos)+" "+v.hp+"hp "+v.ap+"ap "+v.Status)));
    report.WriteLine("  Contacts in view "+string.Join(", ",game.Visible.Select(v=>v.name+" "+B.Label(v.pos)+" "+v.hp)));
-   if(game.FindPlans()>=0)report.WriteLine("  Plans "+B.Label(game.J.data));
+   if(game.FindPlans()>=0)report.WriteLine("  Data "+B.Label(game.J.data));
   }
   void Go(int goal,bool stealth=false,bool exact=false){
    var routes=B.Paths(U,B.N*2,true);
@@ -113,27 +113,28 @@ namespace BattleClones {
   }
   public void Play(string dir,StreamWriter log,int seed,string script){
    runFolder=dir;report=log;New(seed);Paint();
+   bool recover=script.Contains(",3-Plans,");
    bool heavy=script.StartsWith("heavy,");if(heavy)script=script.Substring(6);
    Press(132,H-82);if(heavy)Snap("Builder");Press(heavy?466:W-440,H-55);Press(W-450,H-55);Press(W-161,H-57);
    Require(O.screen=="brief","briefing");Snap("Briefing");report.WriteLine("Watch "+S.seed+" • "+game.Assignment+" • "+game.m.name);
    Press(W-445,H-60);Require(O.screen=="kit","manifest");
-   if(heavy){Require(game.J.tank>=0&&game.Primary(3)=="amr"&&O.extra[2]==3,"mission issue");Press(124,425);Press(W-320,480);Snap("Armoury");Press(W/2+304,H/2-260);}else{
-   for(int i=0;i<8&&O.extra[2]!=5;i++)Press(W-736,363);
+   if(heavy){Require(game.J.tank>=0&&game.Primary(3)=="amr"&&O.extra[2]==3,"mission issue");Press(124,425);Press(W-320,283);Snap("Armoury");Press(W/2+304,H/2-260);}else{
+   Press(W-736,363);Press(W/2,H/2+104);
    Require(O.extra[2]==5,"tracker");}
    if(heavy&&script.StartsWith("six,")){
     script=script.Substring(4);
     Press(W-550,510);Press(W-550,585);
     Require(O.chosen.All(z=>z),"six selected");
-    Press(124,510);Press(W-320,480);Press(W/2,H/2+161);
+    Press(124,510);Press(W-320,283);Press(W/2,H/2+161);
     Require(game.Primary(4)=="amr"&&game.Price==5,"second AMR and full team cost");
    }
    if(script.StartsWith("steel,")){
     script=script.Substring(6);
     Press(124,210);
-    Press(W-320,480);Snap("Armoury");Press(W/2,H/2+77);
+    Press(W-320,283);Snap("Armoury");Press(W/2,H/2+77);
     Require(game.Primary(0)=="flamer","flamer primary");
     Press(124,285);
-    Press(W-320,480);Press(W/2,H/2+1);
+    Press(W-320,283);Press(W/2,H/2+1);
     Require(game.Primary(1)=="shotgun","shotgun primary");
    }
    Snap("Manifest");
@@ -161,7 +162,9 @@ namespace BattleClones {
     }
     Describe();
    }
+   if(recover&&script.EndsWith(",depart"))Require(O.screen=="report"&&O.delivered&&T.research==(seed==2?2:O.discoveriesMade),"research recovery");
    if(O.screen=="report"){
+    int research=T.research;report.WriteLine("Research projects online "+research+" / gained "+O.discoveriesMade);
     Snap("Debrief");report.WriteLine(O.result+" / "+O.evac.Count+" extracted / "+O.remaining+" enemies left");
     Press(W-402,H-60);Require(O.screen=="bay","return to ship");Snap("Crew");
     if(T.archive.Count>0){
@@ -169,8 +172,9 @@ namespace BattleClones {
      var seen=Game.Families.SelectMany(f=>f).Where(T.archive.ContainsKey).ToList();int n=seen.IndexOf("ShockTank");if(n>=0){Press(98+n/13*236,113+n%13*43);Require(contact==n,"tank dossier");Snap("ShockTank");}
      Press(124,H-51);Require(O.screen=="bay","return to crew");
     }
+    Press(340,H-57);Require(O.screen=="technology","technology page");Snap("Research");Press(99,H-58);
     Press(W-176,32);Require(modal=="load","resume");Press(W/2+161,H/2+77);
-    Require(modal==""&&O.screen=="bay"&&O.number==2,"checkpoint");report.WriteLine("Post-mission load returned to assignment 2.");
+    Require(modal==""&&O.screen=="bay"&&O.number==2&&T.research==research,"checkpoint");report.WriteLine("Post-mission load returned to assignment 2.");
    }
    CaptureEnd(dir);report.WriteLine(clicks+" interface clicks");
    File.WriteAllLines(Path.Combine(dir,"log.txt"),T.journal.Any()?T.journal.First().log:S.events);

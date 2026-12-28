@@ -1,6 +1,24 @@
-BATTLE CLONES 2    /    FRONTIER PATROL    5.0
+BATTLE CLONES 2    /    FRONTIER PATROL    5.1
 
 Extract the Windows release ZIP, open the extracted folder and run Frontier Patrol.exe. Requires Windows x64 with .NET Framework 4.8. Keep Assets and Content beside the executable.
+
+APPLIED RESEARCH    /    FIELD GUIDE
+
+Open TECHNOLOGY on the crew screen to see your seven projects. Find the violet data case on a mission marked RESEARCH DATA. Stand on or beside it, choose TAKE DATA and confirm for 2 AP. Win with that carrier aboard the final lift. Amber supplies are a separate pickup. You can bring both home.
+
+The next project comes online automatically for the whole tour. Each successful recovery has a 15% chance of unlocking two consecutive projects. Research itself costs no LP. There are three opportunities in each block of four missions through mission 16. Missions 17, 18 and 19 each have a 50% chance of offering one more. Sites disappear once you have all seven projects.
+
+Choose an assigned clone in the drop manifest. Select PRIMARY, SIDEARM, ARMOUR, AUXILIARY or GRENADES to compare options and see their costs. You can keep your starting weapons, flamer, combat shotgun, sentry or Tech kit, motion tracker, silencer, extra gel and smoke from the first drop. Snipers have a standard auto pistol.
+
+01   Advanced Sidearms        Auto pistol or grenade pistol
+02   Specialist Ordnance      LATW and anti-materiel rifle
+03   Directed Energy Weapons  Laser carbine and heavy beam laser
+04   Advanced Armour          Wraith suit and Tortoise armour
+05   Incendiary Weapons       Psycho shotgun and incendiary grenades
+06   Cybernetic Surgery       Adrenal booster and subdermal armour
+07   Battleframe Fabrication  Grunt-X4 infantry suit
+
+After project 05, switch any clone's entire frag supply to incendiary for 1 LP at issue. Throws, both launchers and the two extra grenades in the Grunt all use the chosen type. Other clones can keep frags. Smoke is separate. Fire can hurt your own squad as it crosses burning tiles, so keep a path back to the lift.
 
 HEAVY CONTACT    /    FAST START
 
@@ -16,13 +34,13 @@ Clear all hostiles and extract. A three-unit patrol arrives in round five if you
 
 START
 New Campaign opens six personnel files. Select a clone, click a name to replace it and type. Tab switches fields. Roll Name randomizes the selected name. Roll All Names preserves roles. Pick a role for each soldier. Roles may repeat. Use minus to free a die, then plus to spend it. Assign exactly eight dice with 2–4 per stat. Choosing another role resets the preset. Use My Squad opens the review. Quick Start uses the original preset. Begin Tour commits the campaign.
-This build starts with a clean 5.0 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
+This build starts with a clean 5.1 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
 
 FIRE AND STEEL
-Choose an assigned clone in the manifest and click the primary weapon on the right. Every role can take a Combat Shotgun for free or a Flamer for 1 LP. Recover the Psycho plans and spend 8 LP on research to issue an incendiary auto shotgun for 2 LP per deployment.
+Choose an assigned clone in the manifest and click the primary weapon on the right. Every role can take a Combat Shotgun for free or a Flamer for 1 LP. After project 05, issue the Psycho incendiary auto shotgun for 2 LP per deployment.
 Spread and flamer Fire project a cone out to six squares. Pick a direction, check the whole orange area and confirm. Red rings warn of friendly fire. A short aim point still projects to full range. Spread pushes targets one square on failed Control. Flame ignores cover penalties, stops at walls and prevents Star Spider acid blood. Arachnopedes still burst.
 Burning causes 1d3 damage at the start of each turn. Spend 1 AP on Extinguish for a Control check. Fire suppresses regeneration. The X4 pilot can Jet up to 12 squares once for 1 AP and carries a ten-unit flamer in the sidearm slot.
-Read the cache value in the briefing. Amber salvage pays 3–10 LP on victory. Priority salvage is worth 8–10. Technology plans remain separate.
+Read the cache value in the briefing. Amber salvage pays 3–10 LP on victory. Priority salvage is worth 8–10. Research data is separate.
 Newly identified hostiles appear in Contact Files on the crew screen after the mission. Each watch has its own records. Look for Ship Incident over the ship illustration during assignments 5, 10, 15 and 19.
 
 PROGRESSION
@@ -31,8 +49,8 @@ A deployed clone who returns with positive Stress and gained none during the ass
 Reserve duty heals all HP, removes one Stress and clears temporary effects. Replace a lost body from Crew. Memory Wall records earlier bodies.
 
 EQUIPMENT
-Four clones deploy free, a fifth costs 1 LP and a sixth adds 2 LP. Choose an assigned soldier, click weapon and armour options at right, and cycle the auxiliary slot in the roster. A Tech can bring a free turret or a Tech kit. Two Techs can make different choices. Pack guns before transfer. Assault carries four frags and every other role carries two. A rifle starts with two of that allowance in the launcher. Only loose rounds can be thrown. Choosing a primary without a launcher leaves the full allocation loose. When the tube is empty, Load tube transfers up to two loose frags for 2 AP. Loading costs no LP. A Grunt-X4 adds two loose frags at issue. The second battlefield of a major operation carries forward the same ammunition. After each assignment the ship charges 1 LP for each complete set of three grenades used, including launched rounds and misses. Rockets do not count.
-Under Technology, all six projects need field plans. A violet data case holds the plans. An amber crate holds supplies. Select a clone beside the case, choose TAKE PLANS in the squad panel, confirm the 2 AP cost and win with that carrier aboard. Salvage separately for 1 AP and win to collect LP. A marked signal-cut cache cancels a scheduled wave. Recovered plans let you fund research for the rest of the tour. Outdoor Grunt-X4 issue replaces the sidearm and armour. The clinic installs implants between missions. Body loss destroys them.
+Four clones deploy free, a fifth costs 1 LP and a sixth adds 2 LP. Choose an assigned soldier, then use the equipment slots on the right. A Tech can bring a free turret or a Tech kit. Two Techs can make different choices. Pack guns before transfer. Assault carries four offensive grenades and other roles carry two. A Grunt-X4 adds two. The grenade pistol takes one first, then the assault rifle takes up to two. Only loose grenades can be thrown. Reload an empty pistol with one loose grenade or an empty rifle tube with up to two for 2 AP. The second battlefield carries forward the same ammunition. After each assignment the ship charges 1 LP for each complete set of three grenades used, including launched rounds and misses. Rockets do not count.
+Salvage for 1 AP and win to collect LP. A marked signal-cut cache cancels a scheduled wave. Outdoor Grunt-X4 issue replaces the sidearm and armour. The clinic installs implants between missions. Body loss destroys them.
 
 INFILTRATION
 Read the landing type and reinforcement condition at briefing. Covert offers up to three approach rounds before the usual ten combat rounds. Contested and Hot start with opposed Command. Press N or click Noise to preview sound. Sneak spends 1 AP for three movement points, or four with Stealth Master. One step adds a die. Move normally in clear view and the observer spots you. Hide in cover. Break sight and relocate before pursuers investigate your last position.
@@ -56,4 +74,4 @@ Ten full rounds per generated battlefield. Leave early if ready. At the deadline
 Win at least 14 of 20 including the last evacuation. Seven failures or insufficient bodies ends the patrol.
 
 SAVE
-F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.0. Prior versions keep their saves separately.
+F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.1. Prior versions keep their saves separately.

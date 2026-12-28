@@ -32,7 +32,7 @@ partial class Functional {
  static void Infiltration(){
   Check(Game.ValidStats(new[]{4,2,2})&&Game.ValidStats(new[]{2,3,3})&&!Game.ValidStats(new[]{1,3,4})&&!Game.ValidStats(new[]{3,3,3})&&!Game.ValidStats(new[]{5,2,1}),"Eight dice, limits 2 to 4");
   var g=Create();g.SetRole(0,"Sniper");g.SetRole(1,"Heavy");int before=g.Price;
-  g.Op.wraith[0]=true;g.Op.shells[1]=true;
+  g.T.research=4;g.Op.wraith[0]=true;g.Op.shells[1]=true;
   Check(g.Price==before+2,"One LP for each specialist suit");
   g.Op.extra[0]=6;g.Op.extra[1]=7;g.Op.extra[2]=5;
   var u=Landing(g);var h=g.s.units[1];var tech=g.s.units[2];
@@ -119,11 +119,11 @@ partial class Functional {
   Check(g.Squad.Sum(a=>a.kit.frags+a.kit.loaded)==10&&u.kit.frags==2&&u.kit.loaded==2,"Default fireteam carries ten frags including launcher loads");
   Check(medic.kit.frags==0&&medic.kit.loaded==2&&!g.Menu(medic).Contains("Throw")&&!g.Preview(medic,"Throw",medic.pos).Valid,"Medic cannot throw a chambered frag");
   Check(heavy.kit.frags==2&&heavy.kit.loaded==0&&g.Menu(heavy).Contains("Throw")&&!g.Menu(heavy).Contains("Launch"),"Non-launcher weapon leaves both grenades loose");
-  g=Create();g.Op.alt[0]=g.Op.alt[1]=true;u=Landing(g);
+  g=Create();g.T.research=3;g.Op.alt[0]=g.Op.alt[1]=true;u=Landing(g);
   Check(u.kit.frags==4&&u.kit.loaded==0&&g.s.units[1].kit.frags==2&&g.s.units[1].kit.loaded==0,"Carbine swap preserves both class allowances");
   g=Create();g.Op.extra[0]=2;Check(!g.Prepare(),"Retired extra frag cannot be requisitioned");
   g=Create();g.T.route[0]=Game.Copy(g.T.route.First(j=>j.site!=0&&j.site!=4));g.T.route[0].visited=0;g.Assign();
-  g.T.frames=true;g.J.pilot=0;u=Landing(g);
+  g.T.research=7;g.J.pilot=0;u=Landing(g);
   Check(u.frame&&u.kit.frags==4&&u.kit.loaded==2&&g.Squad.Sum(a=>a.kit.frags+a.kit.loaded)==12,"Grunt-X4 adds two loose grenades once");
   g=Lane();g.StartContact(true);u=g.Selected;int aim=u.pos+10;
   Check(g.Preview(u,"Sneak",u.pos+3).Valid&&!g.Preview(u,"Sneak",u.pos+4).Valid,"Sneak range three");
@@ -170,7 +170,7 @@ partial class Functional {
   g.Act(g.Preview(a,"Move",a.pos+1));
   Check(g.Pack.All(e=>e.spotted.Contains(a.id))&&g.s.events.Count(m=>m.Contains("unknown observer"))==1,"One hidden sighting message preserves individual detection");
   g=Create();a=Landing(g);g.J.kind="Rescue";g.Op.carrier=a.id;g.Op.courier=a.id;
-  Check(g.CarrierStatus(a).Contains("ESCORT + PLANS")&&g.CargoName=="survivor","Dual carrier shows both escort and plans");
+  Check(g.CarrierStatus(a).Contains("ESCORT + DATA")&&g.CargoName=="survivor","Dual carrier shows both escort and plans");
   g.J.kind="Recover";Check(g.CargoName=="pod"&&g.CarrierStatus(a).Contains("POD"),"Pod carrier on recovery jobs");
   int outcomes=0;
   foreach(int i in new[]{1,2,48,49,97,98}){
@@ -202,8 +202,8 @@ partial class Functional {
   }
   Check(true,"All five classes can take shotgun or flamer");
   g=Create();g.Op.special[1]="psycho";Check(!g.Prepare(),"Incendiary shotgun requires research");
-  g.Op.screen="technology";g.T.blueprints.Add(5);int balance=g.Op.lp;
-  Check(g.Develop(5)&&!g.Develop(5)&&g.Op.lp==balance-8&&g.CostOf(1)==2,"Psycho research and issue priced once");
+  g.T.research=5;g.Op.screen="technology";int balance=g.Op.lp;
+  Check(g.Online(Game.Incendiaries)&&g.Op.lp==balance&&g.CostOf(1)==2,"Psycho research and issue priced once");
   g.Op.special[0]="flamer";g.Op.special[2]="shotgun";g.Op.extra[0]=6;
   Check(!g.Prepare(),"Silencer incompatible with flamer");g.Op.extra[0]=0;
   var a=Landing(g);
@@ -264,7 +264,7 @@ partial class Functional {
   line.wins++;line.kills++;
   Check(line.XP==5,"Third win, fourth kill and one objective give five XP");
   g.SetRole(0,"Tech");g.SetRole(1,"Heavy");g.T.seats[0].line.first="Terra";
-  g.Op.sentries[0]=true;g.Op.shells[1]=true;
+  g.T.research=4;g.Op.sentries[0]=true;g.Op.shells[1]=true;
   var u=Landing(g);
   Check(u.name.StartsWith("Terra")&&u.kit.packed.Count==1&&g.s.units[2].kit.gear=="Tech kit"&&g.s.units[1].kit.armour=="tortoise"&&g.s.units[3].kit.armour=="standard","Custom names, duplicate roles, individual gear");
   g.T.seats[4].hp=1;g.T.seats[4].trauma=true;g.T.seats[4].line.stress=2;
@@ -279,44 +279,47 @@ partial class Functional {
   g.Op.chosen=new[]{true,true,true,true,false,false};Landing(g);Return(g);g.Dock();
   Check(g.Promote(0,1,"Rapid Reload")&&g.T.seats[0].line.level==4&&!g.Eligible(g.T.seats[0]),"Final promotion on third assignment, cap four");
   g=Create();g.Op.screen="technology";
-  Check(!g.Project()&&!g.Research()&&Enumerable.Range(0,5).All(i=>!g.Develop(i)),"All five projects require plans");
-  int layouts=0;var mixes=new bool[8];
+  Check(!g.Research()&&Enumerable.Range(0,7).All(i=>!g.Online(i)),"All seven projects require data, no LP shortcut");
+  int layouts=0;var late=new int[3];var mixes=new bool[8];
   for(int seed=1;seed<=100;seed++){
-   var route=Create(seed).T.route;var offers=route.Where(j=>j.design>=0).ToArray();
+   var route=Create(seed).T.route;var offers=route.Where(j=>j.data>=0).ToArray();
    if(route.Count(j=>j.landing=="Covert")!=10||route.Count(j=>j.landing=="Contested")!=6||route.Count(j=>j.landing=="Hot")!=4)throw new Exception("Mission mix");
    foreach(var j in route.Take(19).SelectMany(j=>j.next==null?new[]{j}:new[]{j,j.next})){
     if(j.salvage<3||j.salvage>10||j.forecast==6&&j.salvage<8)throw new Exception("Supply schedule");
     mixes[(j.patrol.enabled?1:0)+(j.response.enabled?2:0)+(j.distress.enabled?4:0)]=true;
     if(j.patrol.enabled?(j.patrol.round<4||j.patrol.round>6):j.patrol.round!=0||j.jammer)throw new Exception("Patrol timing");
     var sites=j.points.Concat(new[]{j.cache}).ToList();
-    if(j.design>=0)sites.Add(j.data);
+    if(j.data>=0)sites.Add(j.data);
     if(j.distress.enabled)sites.Add(j.relay);
     if(sites.Distinct().Count()!=sites.Count)throw new Exception("Marker collision on watch "+seed+" at "+j.title);
     if(!j.distress.enabled)continue;
     var map=new Board(g.maps[j.site]);
     if(map.Solid(j.relay)||j.distress.round!=0||j.starts.Contains(j.relay)||j.points.Contains(j.relay)||!j.enemies.Any(r=>r!="Pede"&&g.kit.roles[r].size==1))throw new Exception("Distress schedule");
    }
-   if(offers.Length!=7||offers.Take(6).Select(j=>j.design).Distinct().Count()!=6||route.Last().design!=-1)throw new Exception("Schedule");
+   if(route.Take(16).Count(j=>j.data>=0)!=12||offers.Length>15||route.Last().data!=-1)throw new Exception("Schedule");
+   for(int i=0;i<4;i++)if(route.Skip(4*i).Take(4).Count(j=>j.data>=0)!=3)throw new Exception("Uneven research schedule");
+   for(int i=0;i<3;i++)if(route[16+i].data>=0)late[i]++;
    foreach(var j in offers){
     var b=new Board(g.maps[j.site]);
     if(b.Solid(j.data)||b.D(j.data,j.cache)<7||j.points.Contains(j.data)||j.starts.Contains(j.data))throw new Exception("Bad tech site");
-    layouts++;
+    if(route.IndexOf(j)<16)layouts++;
    }
   }
   Check(mixes.All(v=>v),"All eight combinations of independent wave sources generated");
-  Check(layouts==700,"Distinct pickups at 700 scheduled sites across 100 route layouts");
-  g=Create();u=Landing(g);g.J.design=0;g.J.data=u.pos;g.J.jammer=true;
-  Check(g.Act(g.Preview(u,"Plans",u.pos))&&!g.Op.cache&&!g.J.patrol.cut,"LATW plans spend two AP without consuming LP cache or cutting wave");
+  Check(late.All(total=>total>0&&total<100),"All three late missions can roll both outcomes");
+  Check(layouts==1200,"Distinct pickups at 1200 scheduled sites across 100 route layouts");
+  g=Create();u=Landing(g);g.J.data=u.pos;g.J.jammer=true;
+  Check(g.Act(g.Preview(u,"Plans",u.pos))&&!g.Op.cache&&!g.J.patrol.cut,"Generic data spends two AP without consuming LP cache or cutting wave");
   var other=g.s.units[1];g.J.cache=other.pos;
   Check(g.Act(g.Preview(other,"Salvage",other.pos))&&g.J.patrol.cut,"Salvage remains available and cuts the signal");
   Return(g);
   Check(g.Op.delivered&&g.Op.earned>=3&&g.T.seats[0].line.XP==1&&g.T.seats[1].line.XP==1,"Independent plans and salvage rewards with individual XP");
   g.Dock();g.Op.screen="technology";
-  Check(g.Develop(0)&&!g.Develop(0)&&g.CanRocket,"Recovered LATW unlocks once");
-  g.J.site=2;g.T.blueprints.Add(1);
-  Check(g.Develop(1)&&!g.Develop(1)&&g.T.frames,"Recovered Grunt project authorizes outdoor issue");
-  g=Create();u=Landing(g);g.J.design=1;g.J.data=u.pos;g.Act(g.Preview(u,"Plans",u.pos));u.pos=g.J.starts[0];Return(g);
-  Check(!g.Op.delivered&&!g.T.blueprints.Any(),"Lost plans carrier grants no research");
+  Check(g.Online(0)&&g.T.research<=2,"Automatic research survives docking");
+  g.T.research=7;g.J.site=2;g.J.pilot=0;
+  Check(g.Online(Game.Frames)&&g.Prepare()&&g.Squad.First().frame,"Fabrication authorizes outdoor issue");
+  g=Create();u=Landing(g);g.J.data=u.pos;g.Act(g.Preview(u,"Plans",u.pos));u.pos=g.J.starts[0];Return(g);
+  Check(!g.Op.delivered&&g.T.research==0,"Lost plans carrier grants no research");
   g=Create();u=Landing(g);g.J.kind="Activate";g.J.points=new[]{u.pos};g.Op.number=11;var tech=g.s.units[2];
   Check(g.Need==2&&g.WorkDice(tech)==5&&g.WorkDice(u)==2,"Late technical work favors Tech with kit");
   g.J.kind="Rescue";Check(g.WorkDice(tech)==2&&g.WorkDice(u)==3,"Command uses operator Command without Tech bonuses");
@@ -337,7 +340,7 @@ partial class Functional {
   Check(g.BossStage&&g.Op.grenades==2&&g.T.journal.Count==0,"No mid-operation billing or promotion");
   g.Op.screen="";g.Deploy();g.s.phase="squad";g.Op.grenades++;u.kills=4;Return(g);
   Check(g.Op.grenadeCost==1&&g.T.seats[0].line.XP==4&&g.Eligible(g.T.seats[0]),"Two maps combine grenade use, objective XP and kills");
-  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();
+  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();
   Console.WriteLine("Functional checks complete");
  }
 }

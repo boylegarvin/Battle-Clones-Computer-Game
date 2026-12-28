@@ -1,7 +1,7 @@
-# Frontier Patrol 5.0
+# Frontier Patrol 5.1
 
-Heavy Contact adds two armoured units to the existing campaign. Use the Heavy Contact button during squad creation to start on Kestrel. Use Quick Start or Use My Squad for the normal mission rotation.
+Applied Research adds seven sequenced projects to the existing 20-mission patrol. Each recovery is independent of LP salvage. The crew can use a new project at the next manifest. Cybernetic Surgery opens the clinic. Battleframe Fabrication authorizes the existing Grunt-X4.
 
-The shared rules live in Heavy.cs, Orders.cs, Combat.cs and Board.cs. See RULES.md for digital decisions, BUILD.md for a source build, and TESTING.md for player replays. Read FINDINGS.md for the limits of this test pass.
+The five equipment categories are primary weapon, sidearm, armour, auxiliary and grenades. See [the rules](../RULES.md) for costs and allocation. [BUILD.md](BUILD.md) describes the implementation. [TESTING.md](TESTING.md) reproduces the interface checks.
 
-The larger research, equipment and map expansion is still future work. This release holds battlefield dimensions, tutorial structure, the 20-mission tour and checkpoint-only saving constant.
+Heavy Contact remains available as an optional opener. The APC and tank retain their mission rules. Further battleframes, vehicle research, battlemechs and expanded maps are outside this release. Campaign balance remains open for player testing.

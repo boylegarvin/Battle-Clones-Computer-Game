@@ -48,19 +48,21 @@ namespace BattleClones {
    J.salvage=J.forecast==6?6:3;
    var current=T.route[Op.number-1];
    if(J.next!=null&&current.next!=null)J.next.salvage=current.next.salvage;
-   var offer=T.route.Skip(Op.number).LastOrDefault(j=>j.design>=0);
-   if(offer!=null)offer.design=5;
   }
   public void PlanDrops(){
-   var random=new Random(s.seed^834511);
-   // Keep the original location stream independent of research catalogue size.
-   var order=Enumerable.Range(0,5).OrderBy(i=>random.Next()).ToList();
-   order.Insert(3,5);
-   for(int i=0;i<7;i++){
-    // One opportunity in each band. Later opportunities can replace missed projects.
-    int start=i*19/7,end=(i+1)*19/7;
-    var job=T.route[random.Next(start,end)];
-    job.design=order[i%order.Count];
+   // Each four-mission section has three data sites. Keep terrain selection
+   // independent of the three late rolls and of the combat RNG.
+   var schedule=new Random(s.seed^834511);
+   var opportunities=new bool[19];
+   for(int block=0;block<16;block+=4){
+    int skip=block+schedule.Next(4);
+    for(int i=block;i<block+4;i++)opportunities[i]=i!=skip;
+   }
+   for(int i=16;i<19;i++)opportunities[i]=schedule.Next(2)==0;
+   var random=new Random(s.seed^834512);
+   for(int i=0;i<19;i++){
+    if(!opportunities[i])continue;
+    var job=T.route[i];
     var map=maps[job.site];var board=new Board(map);
     var form=job.site==6?spec.formations[0]:map.formations[0];
     var paths=board.Paths(new Unit{pos=board.P(form[0],form[1])},board.N*2);

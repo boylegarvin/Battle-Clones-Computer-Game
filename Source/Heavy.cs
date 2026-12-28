@@ -155,7 +155,7 @@ namespace BattleClones {
    }
   }
   void Leave(Unit u,int p){
-   u.pos=p;u.station=u.vehicleId=null;b.Index(s);Log(u.name+" dismounted at "+b.Label(p));
+   u.pos=p;u.station=u.vehicleId=null;b.Index(s);Log(u.name+" dismounted at "+b.Label(p));BurnGround(u,BurningTile(u,p));
   }
   void HullHit(Unit h,int dmg,Unit source){
    h.hp=Math.Max(0,h.hp-dmg);Log(h.name+" • "+h.hp+" Hull");

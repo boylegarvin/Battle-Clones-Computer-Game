@@ -63,7 +63,16 @@ namespace BattleClones {
     Marker(game.Inside?B.P(4,18):mark,"EVAC",mint);
    }
    if(game.Field){
-    for(int p=0;p<B.N;p++)if(B.smoke[p]>0){Tile(p,"91A0AEBB");var t=Center(p);Oval(t.X,t.Y,cell*.58,cell*.53,"759BA6B5");}
+    if(B.activeFire>0)for(int p=0;p<B.N;p++)if(B.fire[p]>0){
+    Tile(p,"79DB380C","77FF983E");
+    var t=Center(p);double time=DateTime.UtcNow.TimeOfDay.TotalSeconds;
+    for(int i=-1;i<2;i++){
+     double x=t.X+cell*.19*i,h=cell*(.23+.07*Math.Sin(time*9+p*17+i*2)-Math.Abs(i)*.055);
+     double y=t.Y+cell*.24;
+     Oval(x,y-h*.7,cell*.135,h,"DFEF4B15");Oval(x,y-h*.4,cell*.073,h*.64,"FFFFCC55");
+    }
+   }
+   for(int p=0;p<B.N;p++)if(B.smoke[p]>0){Tile(p,"91A0AEBB");var t=Center(p);Oval(t.X,t.Y,cell*.58,cell*.53,"759BA6B5");}
     if(game.LinkLive){
      string f=game.J.faction;
      FieldPiece(game.J.relay,f=="Remade"?2:f=="Convergence"?3:f=="Star Spiders"?4:5,"SOS "+game.J.relayHP,red);
@@ -75,7 +84,7 @@ namespace BattleClones {
     for(int p=0;p<B.N;p++)if(!B.Solid(p)&&game.ReactionZone(enemy,p))Tile(p,"2BF94D43");
    }else if(enemy!=null&&enemy.enemy)foreach(int p in game.Danger(enemy))Tile(p,"49F94D43","5BFF9E71");
    if(game.Field){
-    if(game.FindPlans()>=0)FieldPiece(O.job.data,1,"PLANS","CEABFF");
+    if(game.FindPlans()>=0)FieldPiece(O.job.data,1,"DATA","CEABFF");
     if(!O.cache)FieldPiece(O.job.cache,0,"+"+O.job.salvage+" LP",amber);
     if(O.core>=0)Marker(O.core,"RECOVER",mint);
     for(int i=O.job.progress;i<O.job.points.Length;i++){
@@ -181,7 +190,7 @@ namespace BattleClones {
     string detail=game.Field?game.TaskText+(game.TestSite?"  "+game.Requirement+".":""):game.ReturnDrop?"Disable both relays with an adjacent two-action technical Control test. A live relay calls a Raptor at the end of its marked round. The second operator takes the recorder. Recover it beside a fallen carrier.":!game.Inside?"Clear all twelve Canines. The optional winch is marked +3 LP. Stand beside it to tag it before entering the vault. You can keep taking turns in the cleared yard.":!O.triggered?"Stand beside any cyan console tile. Each Download requires two AP and a technical Control success. The Tech adds one die plus one with the kit. Finish before round four or two Raptors enter.":"The carrier wears a C marker. If downed, the core drops. Recover it from the same or an adjacent square for one AP. Kill every Remade and bring the carrier to the southwest lift.";
     Txt(detail,x+28,y+123,17,white,"normal",677,false,true);
     Txt(game.Field?Intel+"  •  "+Alarm:game.ReturnDrop?"Return the recorder and a survivor to the southern zone. Leaving threats alive is allowed. Clearing all of them earns an additional 3 LP.":"Move survivors onto the mint zone to extract. Anyone outside stays behind. Leaving without the core or with enemies alive counts as failure.",x+28,y+213,15,soft,"normal",675,false,true);
-    Txt(game.FindPlans()>=0?"Purple plans • "+Game.Projects[game.FindPlans()]+" (2 AP). Win and extract the carrier. Amber supplies cost 1 AP and can also be taken.":game.Field?"Optional salvage • stand beside the amber LP marker, choose Salvage for 1 AP and win. All survivors must be in the mint zone to leave.":O.turret?"Tech gets one extra action per round for setup or packing. Sentries fire at the nearest visible enemy within 12 at round end. Pack before entering the vault.":"Hover a hostile for its melee range and rush lanes.",x+28,y+290,16,soft,"normal",672,false,true);
+    Txt(game.FindPlans()>=0?"Purple research data (2 AP). Win and extract the carrier. Amber supplies cost 1 AP and can also be taken.":game.Field?"Optional salvage • stand beside the amber LP marker, choose Salvage for 1 AP and win. All survivors must be in the mint zone to leave.":O.turret?"Tech gets one extra action per round for setup or packing. Sentries fire at the nearest visible enemy within 12 at round end. Pack before entering the vault.":"Hover a hostile for its melee range and rush lanes.",x+28,y+290,16,soft,"normal",672,false,true);
     Txt(!Support?"ORBITAL BLACKOUT   /   UNDERGROUND":"COMMAND   /   "+(game.Leader==null?"—":game.Leader.name)+"     "+O.lp+" LP    "+O.allowance+" SP",x+28,y+355,16,amber,"mono");
     Txt(game.Field&&!Support?"Support unavailable here. Hover a hostile for melee range and rush lanes.":game.Inside?"Talons bypass armour. Pounce stuns. Thick Hide cancels damage on 5–6.":"Strike spends 5 LP and 5 SP, even on failure. Two Command successes. Impact in d2 turns for 3d6 at the target cell and d6 splash within one.",x+28,y+385,15,white,"normal",675,false,true);
     if(ours){

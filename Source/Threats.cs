@@ -26,7 +26,8 @@ namespace BattleClones {
     where b.Adj(u,path.Last(),target)
     orderby path.Count,Distance(u,target) select new {path,target};
    var pick=options.FirstOrDefault();if(pick==null)return null;
-   int origin=u.pos;u.pos=pick.path.Last();b.Index(s);
+   int origin=u.pos;Travel(u,pick.path);
+   if(!u.Ready){Finish();return new Order{actor=u,key="Move",cell=u.pos,from=origin,path=pick.path.TakeWhile(p=>p!=u.pos).Concat(new[]{u.pos}).ToList()};}
    var hit=PreviewEnemy(u,u.role=="Raptor"?"Pounce":"Gore",pick.target);
    hit.from=origin;hit.path=pick.path;u.ap--;s.contact++;
    Log(u.name+" • "+kit.weapons[hit.weapon].name+" • "+pick.path.Count+" straight • −1 AP");
@@ -39,7 +40,7 @@ namespace BattleClones {
    for(int j=0;j<limit;j++){
     int x=target.pos%b.W,y=target.pos/b.W,p=b.P(x+dx,y+dy);
     if(b.Fit(target,p)==0||(dx*dy!=0&&(b.Fit(target,b.P(x+dx,y))==0||b.Fit(target,b.P(x,y+dy))==0)))break;
-    target.pos=p;b.Index(s);count++;
+    Travel(target,new[]{p});count++;if(!target.Ready)break;
    }
    Log(target.name+" pushed "+count+" squares");
   }

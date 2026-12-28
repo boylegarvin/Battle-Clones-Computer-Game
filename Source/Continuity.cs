@@ -27,9 +27,9 @@ namespace BattleClones {
   public List<string> log=new List<string>();
  }
  public class Tour {
-  public List<int> blueprints=new List<int>(),projects=new List<int>();
+  public int research;
   public int labSpent;
-  public bool patrol,opener,frames;
+  public bool patrol,opener;
   public string ending="";
   public List<Job> route=new List<Job>();
   public Dictionary<string,string> firstContact=new Dictionary<string,string>();
@@ -52,7 +52,7 @@ namespace BattleClones {
   public int Maximum(Line l){return kit.roles[l.role].hp+2*(l.level-1)+(l.feats.Contains("Tough as Nails")?4:0);}
   public int ReadyCount{get{return T.seats.Count(p=>!p.lost);}}
   public bool Stranded{get{return ReadyCount+T.spare<4;}}
-  public bool CanRocket{get{return (!ReturnDrop&&!Field)||T.ordnance||Field&&J.tank>=0;}}
+  public bool CanRocket{get{return Field?(Online(Ordnance)||J.tank>=0):(!ReturnDrop||T.ordnance);}}
   public static V Copy<V>(V v){return Files.Json.Deserialize<V>(Files.Json.Serialize(v));}
   public void UpgradeRecord(){
    bool old=s.version<4;
@@ -85,14 +85,14 @@ namespace BattleClones {
    if(Op.paid)Settle();
   }
   public void Recommend(){
-   Op.chosen=new bool[6];Op.extra=new int[6];Op.alt=new bool[6];Op.special=new string[6];Op.auto=new bool[6];Op.wraith=new bool[6];Op.sentries=new bool[6];Op.shells=new bool[6];
+   Op.incendiary=new bool[6];Op.grenadier=new bool[6];Op.chosen=new bool[6];Op.extra=new int[6];Op.alt=new bool[6];Op.special=new string[6];Op.auto=new bool[6];Op.wraith=new bool[6];Op.sentries=new bool[6];Op.shells=new bool[6];
    foreach(int i in Enumerable.Range(0,6).Where(i=>!T.seats[i].lost)
      .OrderByDescending(i=>T.seats[i].line.role=="Tech"||T.seats[i].line.role=="Medic")
      .ThenByDescending(i=>(double)T.seats[i].hp/Maximum(T.seats[i].line)).ThenBy(i=>T.seats[i].line.stress).Take(4))Op.chosen[i]=true;
    if(Field&&J.tank>=0)ArmourIssue();
   }
   public bool Research(){
-   if(Field&&!T.blueprints.Contains(0))return false;
+   if(Field)return false;
    if(!ReturnDrop&&!Field||Op.locked||Op.paid||T.ordnance||Op.lp<rules.projectCost)return false;
    Op.lp-=rules.projectCost;T.ordnance=true;
    T.ledger.Add("Specialist ordnance  −"+rules.projectCost+" LP • balance "+Op.lp);return true;
@@ -106,7 +106,7 @@ namespace BattleClones {
     Log("Grenades expended • "+Op.grenades+" • replenishment −"+Op.grenadeCost+" LP");
     if(win){
      foreach(var v in Squad.Where(t=>Op.salvagers.Contains(t.id)))Score(v,"Salvage");
-     if(Op.delivered)Score(Squad.First(t=>t.id==Op.courier),"Plans delivered");
+     if(Op.delivered)Score(Squad.First(t=>t.id==Op.courier),"Research data delivered");
     }
    }
    var entry=new Entry{number=Op.number,grenades=Op.grenades,grenadeCost=Op.grenadeCost,title=Assignment,result=Op.result,earned=Op.earned,spent=Op.spend,balance=Op.lp,

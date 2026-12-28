@@ -12,7 +12,7 @@ namespace BattleClones {
   public Wave patrol=new Wave(),response=new Wave(),distress=new Wave();
   public string driver,gunner;
   public int apc=-1,tank=-1;
-  public int data=-1,design=-1;
+  public int data=-1;
   public string lastKill;
   public string landing="Contested";
   public int insertion,relay=-1,relayHP=6,dueSignal=-1;
@@ -139,8 +139,7 @@ namespace BattleClones {
   }
   public void Assign(){
    alerts.Clear();Library();Op.job=Copy(T.route[Op.number-1]);Bind(maps[J.site]);
-   if(J.design>=0&&T.blueprints.Contains(J.design))
-    J.design=Enumerable.Range(0,Projects.Length).Where(i=>!T.blueprints.Contains(i)).DefaultIfEmpty(-1).First();
+   if(T.research>=Projects.Length)J.data=-1;
    if(J.visited>0){
     int prior=T.route.FindLastIndex(Op.number-2,Op.number-1,v=>v.site==J.site);
     if(prior>=0&&prior<T.journal.Count){
@@ -198,16 +197,12 @@ namespace BattleClones {
    }
    UpdateSight();
   }
-  public bool Project(){
-   if(!Field||!T.blueprints.Contains(1)||!Outdoor||Op.locked||T.frames||Op.lp<12)return false;
-   T.frames=true;Op.lp-=12;T.ledger.Add("Grunt-X4 fabrication −12 LP • "+Op.lp+" LP");return true;
-  }
   public void Suit(Unit u){
    u.frame=true;u.kit.frags+=2;u.max+=3;u.hp+=3;u.kit.armour="frame";u.kit.gel++;
    u.kit.guns[1]=new Gun{id="flamer",rounds=10};
   }
   public void Refill(){
-   foreach(var u in Squad.Where(v=>v.Ready)){u.Gun.rounds=kit.weapons[u.Gun.id].capacity;u.kit.gel++;}
+   foreach(var u in Squad.Where(v=>v.Ready)){if(u.Gun.id!="grenadier")u.Gun.rounds=kit.weapons[u.Gun.id].capacity;u.kit.gel++;}
    Op.allowance-=3;Op.lp-=3;Op.spend+=3;J.supply=true;Log("Resupply pod • weapons filled and gel delivered");
   }
  }

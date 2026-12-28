@@ -90,7 +90,7 @@ partial class Functional {
   h.pos=g.b.P(22,22);foreach(var rider in g.Squad.Where(u=>u.Mounted))rider.pos=h.pos;
   g.Resolve(false);
   Check(g.Op.evac.Count==2&&g.Squad.Where(u=>u.Mounted).All(u=>!g.Op.evac.Contains(u.id)),"Deadline leaves an out-of-zone APC crew behind");
-  g=Create();g.Recommend();int price=g.Price;g.SelectPrimary(3,"amr");
-  Check(g.Price==price+2&&!g.CanRocket,"Regular missions charge two LP for the rifle and keep the LATW research gate");
+  g=Create();g.Recommend();int price=g.Price;Check(!g.SelectPrimary(3,"amr")&&!g.CanRocket,"Ordinary drop requires ordnance research");
+  g.T.research=2;Check(g.SelectPrimary(3,"amr")&&g.Price==price+2&&g.CanRocket,"AMR costs two LP once unlocked");
  }
 }

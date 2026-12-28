@@ -43,14 +43,6 @@ namespace BattleClones {
     if(i==0||i==5||i==10||i==15||i==19)Txt((i+1).ToString("00"),x+i*stride,y+12,13,soft,"mono");
    }
   }
-  void FrameDialog(){
-   double x=W/2-330,y=H/2-160;Box(0,0,W,H,"CC080D14");Box(x,y,660,320,panel,line);
-   Image("frame.png",x+18,y+32,184,200);
-   Txt("Grunt-X4 infantry suit",x+224,y+25,26,amber,"title");
-   Txt("Fabrication costs 12 LP once. Issue one suit on outdoor assignments for 4 LP. Gain 3 HP, armour, a 12-square jump, extra gel, two frags and a flamer in place of the sidearm.",x+224,y+81,17,white,"normal",395,false,true);
-   Button(x+26,y+249,173,44,"CANCEL",Cancel);
-   Button(x+236,y+249,385,44,"RESEARCH   /   12 LP",()=>{Cancel();if(game.Project())Save("auto");else Notify("Insufficient LP");},true);
-  }
   void PatrolScene(){
    bool end=O.screen=="ending",start=O.screen=="course",drop=O.screen=="drop";
    double w=W-600;
@@ -89,8 +81,8 @@ namespace BattleClones {
     Txt("SERVICE SCORE    /    "+rating,x,316,22,amber,"title");
     string[] rows={"Successful drops     "+T.won+" × 5","Bonus objectives     "+bonus+" × 2","Original active lines     "+originals+" × 1","Bodies lost     −"+dead,"Spare bodies     "+T.spare+"     /     LP remaining     "+O.lp};
     for(int i=0;i<rows.Length;i++)Txt(rows[i],x,370+i*41,17,soft,"mono");
-    int spent=T.labSpent+T.journal.Sum(e=>e.spent)+(T.frames?12:0)+(T.ordnance?Dossier.projectCost:0);
-    Txt("Issued + research   "+spent+" LP     /     Bodies used   "+(Dossier.spares-T.spare),x,578,16,mint);
+    int spent=T.labSpent+T.journal.Sum(e=>e.spent);
+    Txt("Issue + surgery   "+spent+" LP     /     Bodies used   "+(Dossier.spares-T.spare),x,578,16,mint);
     if(T.archive.Count>0)Button(x+232,607,206,38,"CONTACT FILES",()=>{contact=0;O.screen="contacts";});
     Button(x,607,218,38,"INDIVIDUAL EPILOGUES",()=>O.screen="muster");
     Button(x,H-86,218,46,"MEMORY WALL",()=>{page=T.journal.Count-1;O.screen="archive";});
@@ -117,9 +109,9 @@ namespace BattleClones {
    Txt(O.number==20?"Waves after R1, R3 and R5 • last lift after R10.":Alarm,x,449,16,amber,"normal",516,false,true);
    Txt(game.Transfer?"+"+j.salvage+" LP   /   Next • "+game.maps[j.next.site].name+" • "+Game.ContactName(j.next.boss):game.BossStage?"STAGE 2   /   +"+j.salvage+" LP cache • 10 rounds":"Bonus   /   Tag the amber cache and win for +"+j.salvage+" LP.",x,511,16,soft,"normal",517);
    if(game.FindPlans()>=0){
-    Box(24,139,360,86,"F011171C");Box(24,139,4,86,amber);
-    Txt("TECH   /   "+Game.Projects[game.FindPlans()].ToUpperInvariant(),39,149,16,amber,"mono");
-    Txt("Take plans for 2 AP and extract the carrier. The LP cache is a separate pickup.",39,174,15,white,"normal",330,false,true);
+    Box(24,139,436,86,"F011171C");Box(24,139,4,86,"CEABFF");Plate(7,367,151,83);
+    Txt("OPTIONAL   /   RESEARCH DATA",39,149,16,"CEABFF","mono");
+    Txt("Spend 2 AP to collect. Win and extract the carrier. The LP cache is separate.",39,174,15,white,"normal",330,false,true);
    }
    Txt(drop&&j.apc>=0?"Driver   /   "+game.DropCrew()[0].name+"     Gunner   /   "+game.DropCrew()[1].name+"\nUse Salvo against armour. Touch the mint zone with any part of the APC to extract everyone inside.":drop?"“"+LandingCall+"”":PriorVisit(),x,558,16,soft,"normal",510,false,true);
    Button(x,H-87,252,47,drop?"LAND   ›":"SELECT SQUAD   ›",Proceed,true);

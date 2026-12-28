@@ -15,6 +15,8 @@ namespace BattleClones {
   public string[] special=new string[6];
   public string firstWaves="";
   public System.Collections.Generic.List<string> discoveries=new System.Collections.Generic.List<string>();
+  public bool[] incendiary=new bool[6],grenadier=new bool[6];
+  public int discoveriesMade,researchRoll;
   public bool[] alt=new bool[6],auto=new bool[6],wraith=new bool[6];
   public int plan=-1;
   public string courier="";
@@ -56,7 +58,7 @@ namespace BattleClones {
    Op.voice=cosmetic.Next(spec.mentors.Length);
    Op.ship=spec.prefix[cosmetic.Next(spec.prefix.Length)]+" "+spec.suffix[cosmetic.Next(spec.suffix.Length)];
   }
-  public int CostOf(int i){return (Field?(WeaponCost(i)+(Op.auto[i]?1:0)+(J.pilot!=i&&(Op.shells[i]||Op.wraith[i])?1:0)):0)+AuxCost(i);}
+  public int CostOf(int i){return (Field?(WeaponCost(i)+(Op.auto[i]||Op.grenadier[i]?1:0)+(Op.incendiary[i]?1:0)+(J.pilot!=i&&(Op.shells[i]||Op.wraith[i])?1:0)):0)+AuxCost(i);}
   int AuxCost(int i){return Op.extra[i]==4?2:Op.extra[i]==3?(Field&&J.tank>=0?0:spec.rocketCost):Op.extra[i]==0?0:1;}
   public int Price{get{return Fee+(Field&&J.pilot>=0?4:0)+Enumerable.Range(0,6).Where(i=>Op.chosen[i]).Sum(i=>CostOf(i));}}
   public bool Prepare(){
@@ -64,7 +66,7 @@ namespace BattleClones {
    if(T!=null&&Enumerable.Range(0,6).Any(i=>Op.chosen[i]&&(T.seats[i].lost||Eligible(T.seats[i])||Op.extra[i]==3&&!CanRocket)))return false;
    if(Enumerable.Range(0,6).Any(i=>Op.extra[i]==4&&(!HasSentry(i)||!Op.chosen[i]||(T==null?spec.roster[i]:T.seats[i].line).role!="Tech")))return false;
    if(Field&&Enumerable.Range(0,6).Any(i=>Op.chosen[i]&&!IssueOK(i)))return false;
-   if(Field&&J.pilot>=0&&(!T.frames||!Outdoor||!Op.chosen[J.pilot]))return false;
+   if(Field&&J.pilot>=0&&(!Online(Frames)||!Outdoor||!Op.chosen[J.pilot]))return false;
    if(Op.extra.Contains(2)||Op.locked||Op.chosen.Count(x=>x)<4||Price>Op.lp||Op.extra.Count(z=>z==3)>spec.rocketLimit)return false;
    s.units.Clear();
    for(int i=0;i<6;i++)if(Op.chosen[i]){
@@ -121,7 +123,7 @@ namespace BattleClones {
    var body=new Unit{width=size,height=size};
    var spawn=Field&&size==1?EntryCell(origin):Enumerable.Range(0,b.N).Where(p=>p%b.W+size<=b.W&&p/b.W+size<=b.H&&b.Cells(body,p).All(a=>!b.Solid(a)&&At(a)==null))
     .OrderBy(p=>b.D(p,origin)).First();
-   var u=Create(name,role,spawn,null);if(Field){u.home=spawn;u.interest=J.points.FirstOrDefault();if(J.points.Length==0)u.interest=J.cache;u.awareness=2;u.hidden=role=="Stalker"||role=="Assassin";UpdateSight();}else b.Index(s);if(!u.unseen)Log(name+" enters at "+b.Label(spawn));return u;
+   var u=Create(name,role,spawn,null);if(Field){u.home=spawn;u.interest=J.points.FirstOrDefault();if(J.points.Length==0)u.interest=J.cache;u.awareness=2;u.hidden=role=="Stalker"||role=="Assassin";UpdateSight();}else b.Index(s);if(!u.unseen)Log(name+" enters at "+b.Label(spawn));BurnGround(u,BurningTile(u,u.pos));return u;
   }
   public bool AdjacentConsole(Unit u){
    if(!Inside)return b.D(u.pos,ConsolePos)<=1;
@@ -158,8 +160,8 @@ namespace BattleClones {
      if(Op.core<0||b.D(u.pos,Op.core)>1||b.Sight(u.pos,Op.core)<0)return o.No("Move beside the "+CargoName+" first");
      o.info="Recover the "+CargoName;break;
     case "Plans":
-     if(!PlansHere(u))return o.No("Stand beside a tech cache");
-     o.info=Projects[FindPlans()]+" • win and extract this clone • LP cache separate";break;
+     if(!PlansHere(u))return o.No("Stand beside the data case");
+     o.info="Research data • win and extract this clone • LP cache separate";break;
     case "Salvage":
      if(Field?!AtCache(u):Inside||ReturnDrop||Op.cache||!AdjacentConsole(u))return o.No("Move beside the marked LP cache");
      if(Field){o.info="Secure salvage for "+J.salvage+" LP on victory";break;}
@@ -233,7 +235,7 @@ namespace BattleClones {
   public string CargoName{get{return Field?(J.kind=="Rescue"?"survivor":"pod"):ReturnDrop?"recorder":"core";}}
   public string CarrierStatus(Unit v){
    string task=Op.carrier!=v.id?"":Field?(J.kind=="Rescue"?"ESCORT":"POD"):ReturnDrop?"DATA":"CORE";
-   if(Op.courier==v.id)task=task==""?"PLANS":task+" + PLANS";
+   if(Op.courier==v.id)task=task==""?"DATA":task+" + DATA";
    return (task+" "+v.Status).Trim();
   }
   public bool CoreAboard{get{return Op.carrier!=""&&Squad.Any(z=>z.id==Op.carrier&&z.Ready&&Aboard(z));}}

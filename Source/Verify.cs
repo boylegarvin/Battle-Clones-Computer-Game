@@ -50,9 +50,9 @@ namespace BattleClones {
     contact=i;var surface=new DrawingVisual();using(var context=surface.RenderOpen())Draw(context,1366,768);
    }
    contact=18;Capture(dir+"Hostiles");ClickAt(108,H-53);
-   T.blueprints.Add(5);Lab();Capture(dir+"Psycho");ClickAt(W-452,583);Capture(dir+"Funding");ClickAt(W-452,583);
-   Require(game.Online(5),"fund shotgun");Cancel();O.screen="kit";bio=0;
-   Capture(dir+"Kit");ClickAt(W-312,486);Capture(dir+"Armoury");ClickAt(W/2,H/2+162);
+   T.research=5;Lab();Capture(dir+"MidTour");ClickAt(155,460);Capture(dir+"Psycho");
+   Require(game.Online(Game.Incendiaries),"incendiary unlock");Cancel();O.screen="kit";bio=0;
+   Capture(dir+"Kit");ClickAt(W-312,283);Capture(dir+"Armoury");ClickAt(W/2,H/2+162);
    Require(game.Primary(0)=="psycho","shotgun choice");
    O.special[1]="flamer";O.special[2]="shotgun";O.chosen=new[]{true,true,true,true,false,false};
    Require(game.Prepare(),"deploy new weapons");O.screen="";O.job.landing="Contested";Home();game.Deploy();
@@ -80,6 +80,29 @@ namespace BattleClones {
     PlayCue(name);var bytes=sounds[name];Require(bytes.Length>4000&&BitConverter.ToInt32(bytes,40)==bytes.Length-44,"audio "+name);
    }
   }
+  void VerifyResearch(string dir){
+   New(2);BeginWatch("patrol");ConfirmNew();Capture(dir+"Quick");ClickAt(W-460,H-57);Proceed();
+   T.research=5;O.screen="kit";bio=0;int initial=game.Price;
+   Capture(dir+"Equipment");ClickAt(W-280,327);Capture(dir+"Sidearms");ClickAt(W/2,H/2-36);
+   Capture(dir+"Pistol");ClickAt(W-280,460);Capture(dir+"Grenades");ClickAt(W/2,H/2-106);
+   Require(O.grenadier[0]&&O.incendiary[0]&&!O.incendiary[1]&&game.Price==initial+2,"pistol and incendiary issue");
+   Capture(dir+"FireKit");Proceed();Require(O.screen=="drop","incendiary drop");Restore();Proceed();
+   O.job.landing="Contested";Home();game.Deploy();S.phase="squad";S.packFirst=false;S.round=1;modal="";game.alerts.Clear();banner=null;
+   var a=S.units[0];a.ap=2;
+   Require(a.kit.incendiary&&a.kit.LooseOrLoaded==4&&a.kit.guns[1].id=="grenadier","issued equipment saved");
+   int p=Enumerable.Range(0,B.N).Where(q=>B.D(a.pos,q)>=7&&B.D(a.pos,q)<=11&&game.Preview(a,"Launch",q).Valid).OrderByDescending(q=>B.D(a.pos,q)).First();
+   a.kit.slot=1;Select(0);zoom=.81;cx=(a.pos%B.W+p%B.W)*.5;cy=(a.pos/B.W+p/B.W)*.5;
+   Choose("Launch");Tap(p);Require(pending!=null&&pending.weapon=="incendiary","pistol targeting");
+   Capture(dir+"FirePreview");Commit();Require(B.activeFire>0&&a.Gun.rounds==0,"ignition");
+   Select(1);Capture(dir+"GroundFire");
+   a.ap=2;O.job.data=a.pos;game.TakeCache(a,true);O.job.kind="Defend";O.job.next=null;O.triggered=true;game.Resolve(false);
+   Require(O.delivered&&O.discoveriesMade==2&&T.research==7,"double unlock via report");
+   Capture(dir+"Breakthrough");Proceed();Proceed();Require(O.screen=="bay","return to crew");Lab();Capture(dir+"Completed");ClickAt(184,528);Capture(dir+"Surgery");
+   Require(projectIndex==Game.SurgeryTech&&game.FindPlans()<0&&game.Surgery(bio,"Subdermal")=="","surgery and capped research");
+   int lp=O.lp;ClickAt(W-463,582);Capture(dir+"ConfirmSurgery");ClickAt(W-463,582);
+   Require(O.lp==lp-3&&T.seats[bio].implants.Contains("Subdermal"),"install unlocked implant");
+   Capture(dir+"Implant");Restore();
+  }
   public void Verify(string dir){
    dir=Path.GetFullPath(dir)+Path.DirectorySeparatorChar;testFolder=dir;
    using(var output=new StreamWriter(dir+"verification.txt")){
@@ -103,13 +126,13 @@ namespace BattleClones {
     ClickAt(99,H-58);Proceed();Capture(dir+"Briefing");Proceed();
     O.chosen=new[]{true,true,true,true,false,false};bio=0;Capture(dir+"Manifest");
     ClickAt(W-120,596);Capture(dir+"Sentry");
-    for(int i=0;i<8&&O.extra[1]!=7;i++){ClickAt(W-736,283);Require(O.extra[1]!=2,"removed frag option");}
+    ClickAt(W-736,283);Capture(dir+"Auxiliary");ClickAt(W/2,H/2+246);
     Require(O.extra[1]==7,"smoke issue");Capture(dir+"SmokeIssue");Proceed();
     Require(O.screen=="drop"&&game.Squad.First().kit.packed.Count==1&&S.units[2].kit.gear=="Tech kit","per-Tech options");
     Restore();Proceed();O.job.landing="Covert";
     O.job.patrol=new Wave{enabled=true,round=5};O.job.response=new Wave{enabled=true};
     O.job.distress=new Wave{enabled=true};O.job.jammer=true;
-    O.job.relay=B.P(18,12);O.job.data=B.P(12,11);O.job.design=1;
+    O.job.relay=B.P(18,12);O.job.data=B.P(12,11);
     Deploy();Locked();
     Require(!game.Menu(U).Contains("Throw")&&U.kit.loaded==2,"Tech has loaded grenades only");
     Capture(dir+"FieldKit",1920,1080);Capture(dir+"Response");
@@ -128,11 +151,11 @@ namespace BattleClones {
     EnemyStep();Require(S.phase=="pack"&&S.round==1&&modal=="initiative","contact during patrol");
     CheckInitiative();Locked();
     output.WriteLine("PASS 8-dice allocation, hidden landing, hold fire, noise preview, patrol timeout and mandatory initiative");
-    S.phase="squad";S.packFirst=false;S.units[0].ap=1;Select(0);O.job.design=1;O.job.data=U.pos;
+    S.phase="squad";S.packFirst=false;S.units[0].ap=1;Select(0);O.job.data=U.pos;
     Capture(dir+"LowAP");ClickAt(bw+140,595);Require(pending==null&&O.plan<0&&U.ap==1,"no plans below 2 AP");
     U.ap=2;Select(0);
     Capture(dir+"Pickup");ClickAt(bw+140,595);Require(pending!=null&&pending.key=="Plans","plan selection");
-    Commit();Require(O.plan==1&&!O.cache,"independent field plans");
+    Commit();Require(O.plan==0&&!O.cache,"independent field plans");
     Require(game.FindPlans()<0&&O.courier==S.units[0].id,"picked-up plans cleared from field");
     Select(1);U.ap=2;game.Noise(U.pos,16);Select(1);
     Require(O.job.response.round==3&&O.job.patrol.round==5&&game.LinkLive,"all three channels");
@@ -141,7 +164,7 @@ namespace BattleClones {
     T.seats[0].line.stress=S.units[0].line.stress=2;game.Resolve(false);
     Require(S.units[0].stressRoll>0&&T.seats[0].line.stress==S.units[0].line.stress,"recovery in debrief");
     Capture(dir+"Report");Require(O.delivered&&O.grenadeCost==2&&O.screen=="report","cost and delivery");
-    Proceed();Proceed();Capture(dir+"Returned");Require(T.blueprints.Contains(1),"plans aboard");
+    Proceed();Proceed();Capture(dir+"Returned");Require(game.Online(0),"automatic breakthrough");
     output.WriteLine("PASS deployment gear, checkpoint, tactical lock, plans, two smoke issue, three wave indicators and debrief");
     New(47);Capture(dir+"Resume");ClickAt(390,H-82);Require(modal=="load","resume dialog");LoadRecord();Require(O.screen=="bay"&&O.number==2,"resume campaign");
     New(48);Capture(dir+"Menu");ClickAt(600,H-82);Capture(dir+"Tutorial");Require(!game.Campaign&&O.screen=="brief","tutorial briefing");
@@ -150,8 +173,9 @@ namespace BattleClones {
     New(50);BeginWatch("patrol");ConfirmNew();Capture(dir+"Default");ClickAt(W-460,H-57);
     Require(T.seats[0].line.first=="Ralph"&&O.screen=="course","quick default crew");
     output.WriteLine("PASS resume, tutorial isolation and quick roster");
-    VerifySteel(dir);
-    output.WriteLine("PASS weapon picker, coverage and live effects, jets, fire, notices, six projects, ship incidents and all 25 intelligence files");
+    VerifySteel(dir);VerifyResearch(dir);
+    output.WriteLine("PASS grenade pistol, per-clone incendiaries, restored manifest, ground fire, double breakthrough and surgery");
+    output.WriteLine("PASS weapon picker, coverage and live effects, jets, fire, notices, seven projects, ship incidents and all 25 intelligence files");
     New(47);Capture(dir+"Patrol");ClickAt(140,H-81);ConfirmNew();Capture(dir+"NewCrew");ClickAt(475,H-57);
     Require(O.screen=="course"&&game.J.tank>=0,"Kestrel");
     Proceed();Proceed();Proceed();Proceed();Require(O.screen=="drop","APC drop");

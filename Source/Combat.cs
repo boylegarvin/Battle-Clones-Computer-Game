@@ -54,7 +54,7 @@ namespace BattleClones {
     if(u.broken>0)u.ap=0;
     u.ap=Math.Max(0,u.ap);
    }
-   if(!Inserting)Conditions(pack);
+   if(!Inserting){FireStart(pack);Conditions(pack);}
    if(!pack)s.selected=Math.Max(0,s.units.FindIndex(z=>!z.enemy&&z.ap>0));
   }
   void Bleed(Unit u){
@@ -157,19 +157,23 @@ namespace BattleClones {
   public int lastImpact=-1;
   void Explode(Order o){
    var u=o.actor;bool tube=o.key=="Launch";s.throws++;if(Field&&o.key!="LATW")Op.grenades++;
-   if(o.key=="LATW")u.kit.rocket=false;else if(tube)u.kit.loaded--;else u.kit.frags--;
+   if(o.key=="LATW")u.kit.rocket=false;else if(tube&&u.Gun.id=="grenadier")u.Gun.rounds--;else if(tube)u.kit.loaded--;else u.kit.frags--;
    int n=Test(u,o.pool,o.mods),p=o.cell;
    if(o.key=="LATW"&&n==0){Log("Rocket missed");return;}
    if(n==0){
     int d=Die(),l=Die(tube?3:6);p=Scatter(p,d,l);
     Log("Scatter ["+d+"] "+new[]{"N","NE","E","S","SW","W"}[d-1]+" ["+l+"] → "+b.Label(p));
    }
-   lastImpact=p;var w=kit.weapons[o.weapon];int dmg=DamageRoll(w,n),before=Pack.Count();
+   lastImpact=p;var w=kit.weapons[o.weapon];bool fire=o.weapon=="incendiary";int dmg=DamageRoll(w,fire?0:n),before=Pack.Count();
    Noise(p,24);
    if(LinkLive&&p>=0&&b.D(p,J.relay)<=w.blast&&b.Physical(p,J.relay)>=0)HitLink(dmg);
    var targets=Blast(p,w.blast).ToList();
    if(targets.Count==0)Log("Blast clear • no targets");
-   foreach(var v in targets)Damage(v,dmg,u,false,false,w.tier);
+   if(fire&&p>=0)IgniteGround(p,u,Die(3));
+   foreach(var v in targets){
+    Damage(v,dmg,u,false,false,w.tier);
+    if(fire)Ignite(v,u,false);
+   }
    s.blastKills+=before-Pack.Count();
   }
   void Attack(Order o){
@@ -204,7 +208,7 @@ namespace BattleClones {
    }
    u.ap-=o.ap;Log(u.name+" • "+o.key+" −"+o.ap+" AP"+(v!=null&&!Immediate(o.key)?" → "+v.name:""));
    if(CrewAction(o.key)){CrewOrder(o);AfterOrder(o);Finish();return true;}
-   if(Intercept(o)){if(Inserting)StartContact(false);return true;}
+   if(Intercept(o)){if(Finish())return true;if(Inserting)StartContact(false);return true;}
    if(Special(o.key)){ExecuteSpecial(o);AfterOrder(o);Finish();return true;}
    switch(o.key){
     case "Extinguish":Douse(u);break;
@@ -218,21 +222,21 @@ namespace BattleClones {
     case "Hold":case "Release":
      foreach(var gun in Guns.Where(a=>a.owner==u.id))gun.hold=o.key=="Hold";
      break;
-    case "Jet":u.jet=true;u.pos=o.cell;b.Index(s);break;
+    case "Jet":u.jet=true;Travel(u,new List<int>{o.cell});break;
     case "Set up":case "Pack up":HandleTurret(o);break;
     case "Break":case "Force":case "Move":case "Sneak":
      if(o.key=="Break"||o.key=="Force"){
       u.assisted=false;
       if(Test(u,o.pool,"Disengage • Control")==0){Log("Held in melee");break;}
      }
-     u.pos=o.cell;b.Index(s);if(!u.enemy)s.moves++;
+     Travel(u,o.path);if(!u.enemy)s.moves++;
      
-     Log(u.name+" → "+b.Label(o.cell)+" • "+o.info);break;
+     Log(u.name+" → "+b.Label(u.pos)+" • "+o.info);break;
     case "Stand":u.prone=false;break;
     case "Dodge":u.dodge=Test(u,o.pool,"Dodge • Control");break;
     case "Assist":v.assisted=true;break;
     case "Rally":if(Test(u,u.stats["Command"]-Penalty(u)-Aura(u),"Rally • Command")>0)v.broken=0;break;
-    case "Reload":u.Gun.spares--;u.Gun.rounds=kit.weapons[u.Gun.id].capacity;break;
+    case "Reload":if(u.Gun.id=="grenadier"){k.frags--;u.Gun.rounds=1;break;}u.Gun.spares--;u.Gun.rounds=kit.weapons[u.Gun.id].capacity;break;
     case "Load tube":k.loaded=Math.Min(2,k.frags);k.frags-=k.loaded;break;
     case "Switch":k.slot=1-k.slot;break;
     case "Stimgel":

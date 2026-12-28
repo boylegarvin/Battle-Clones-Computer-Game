@@ -80,7 +80,7 @@ namespace BattleClones {
    if(key=="Patch"||key=="Plans")return 2;
    if(key=="Set up"||key=="Pack up")return u.fieldAction?1:2;
    if(key=="Stimgel")return r.healAP;
-   if(key=="Reload"&&u.Has("Rapid Reload"))return 1;
+   if(key=="Reload"&&u.Gun.id!="grenadier"&&u.Has("Rapid Reload"))return 1;
    return new[]{"Disable","Download","Strike","LATW","Aim","Reload","Stabilize","Force","Switch","Load tube"}.Contains(key)?2:1;
   }
   public string[] Menu(Unit u){
@@ -95,7 +95,7 @@ namespace BattleClones {
     if(!Engaged(u))a.Add("Hide");if(!u.kit.tracker)a.Add("Search");
     if(u.kit.smoke>0)a.Add("Smoke");
     if(AtLink(u))a.Add("Cut link");
-    if(LinkLive)a.Add("Sabotage");
+    if(LinkLive&&u.Gun.id!="grenadier")a.Add("Sabotage");
     if(Guns.Any(g=>g.owner==u.id))a.Add(Guns.Any(g=>g.owner==u.id&&g.hold)?"Release":"Hold");
    }
    if(PlansHere(u))a.Add("Plans");
@@ -105,8 +105,9 @@ namespace BattleClones {
    if(u.prone)a.Add("Stand");
    else if(Engaged(u)){a.Add("Break");a.Add("Force");}else a.Add("Move");
    if(u.burn>0)a.Add("Extinguish");if(u.Gun.id=="shotgun")a.Add("Spread");
-   if(!gun.aimOnly)a.Add("Fire");if(gun.burst>0)a.Add("Burst");
-   if(u.Gun.id!="flamer")a.Add("Aim");a.Add("Knife");
+   if(u.Gun.id=="grenadier"){if(u.Gun.rounds>0)a.Add("Launch");}
+   else if(!gun.aimOnly)a.Add("Fire");if(gun.burst>0)a.Add("Burst");
+   if(u.Gun.id!="flamer"&&u.Gun.id!="grenadier")a.Add("Aim");a.Add("Knife");
    if(u.kit.frags>0)a.Add("Throw");
    if(u.Gun.id=="rifle"&&(u.kit.loaded>0||u.kit.frags>0))a.Add(u.kit.loaded>0?"Launch":"Load tube");
    a.AddRange(new[]{"Dodge","Stimgel","Stabilize","Reload","Switch"});
@@ -153,12 +154,16 @@ namespace BattleClones {
      if(u.dodge>=0)return o.No("Already dodging");
      o.pool=u.stats["Control"]-Penalty(u)+(u.Has("Quick Reflexes")?1:0);o.info="Defend against the next attack";
     }
-    if(key=="Reload"){
+    if(key=="Reload"&&u.Gun.id=="grenadier"){
+     if(u.Gun.rounds>0)return o.No("Pistol already loaded");
+     if(k.frags<1)return o.No("No loose grenades");
+     o.info="Load one loose grenade into the pistol";
+    }else if(key=="Reload"){
      if(u.Gun.spares<=0)return o.No("No spare magazines");
      if(u.Gun.rounds==kit.weapons[u.Gun.id].capacity)return o.No("Magazine full");
      o.info="Discard remaining rounds and reload";
     }
-    if(key=="Load tube")o.info="Transfer "+Math.Min(2,k.frags)+" loose frag(s) into the launcher";
+    if(key=="Load tube")o.info="Transfer "+Math.Min(2,k.frags)+" loose grenade(s) into the launcher";
     if(key=="Switch")o.info="Equip "+kit.weapons[k.guns[1-k.slot].id].name;
     return o;
    }
@@ -201,12 +206,13 @@ namespace BattleClones {
    bool frag=Explosive(key),tube=key=="Launch",melee=key=="Knife"||u.enemy;
    if(!frag&&(v==null||v.dead||v.enemy==u.enemy))return o.No("Select a hostile");
    if(frag&&b.Solid(p))return o.No("Aim at open ground");
-   if(frag&&key!="LATW"&&(tube?k.loaded:k.frags)==0)return o.No("No grenades");
-   o.weapon=u.enemy?key.ToLowerInvariant():key=="LATW"?"latw":melee?"blade":frag?"frag":u.Gun.id;
+   bool pistol=tube&&u.Gun.id=="grenadier";
+   if(frag&&key!="LATW"&&(pistol?u.Gun.rounds:tube?k.loaded:k.frags)<=0)return o.No("No grenades");
+   o.weapon=u.enemy?key.ToLowerInvariant():key=="LATW"?"latw":melee?"blade":frag?(k.incendiary?"incendiary":"frag"):u.Gun.id;
    var w=kit.weapons[o.weapon];
    o.from=b.Cells(u,u.pos).OrderBy(a=>b.Sight(a,p)<0?1000:b.D(a,p)).First();
    o.range=b.D(o.from,p);
-   if(o.range>(tube?20:w.range))return o.No("Out of range");
+   if(o.range>(tube&&!pistol?20:w.range))return o.No("Out of range");
    if(melee&&!b.Adj(u,u.pos,v))return o.No("No melee contact");
    if(!Field&&!u.enemy&&!frag&&v.hidden&&o.range>2)return o.No("Concealed • use explosives or approach within two");
    o.cover=b.Sight(o.from,p);if(o.cover<0)return o.No("Full cover blocks sight");
@@ -218,6 +224,7 @@ namespace BattleClones {
     if(!tube&&key!="LATW"){o.Mod(r.throwBonus,"Heavy");if(o.range>6)o.Mod(-1,"long throw");}
     var hits=Blast(p,w.blast).Where(t=>!t.unseen).ToList();
     o.info=hits.Count(z=>z.enemy)+" hostiles / "+hits.Count(z=>!z.enemy)+" allies • "+Math.Round(100*Math.Pow(2.0/3,Math.Max(0,o.pool)*(u.reroll>0?2:1)))+"% scatter d"+(tube?3:6);
+    if(o.weapon=="incendiary")o.info="FIRE d3 rounds • "+o.info;
     if(key=="LATW")o.info=hits.Count(z=>z.enemy)+" hostiles / "+hits.Count(z=>!z.enemy)+" allies • d6+1 • no scatter";
    }else if(!melee){
     o.ammo=key=="Burst"?w.burst:1;

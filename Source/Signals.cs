@@ -181,7 +181,8 @@ namespace BattleClones {
    int end=routes.Path(dest).TakeWhile(p=>routes.cost[p]<=steps).DefaultIfEmpty(start).Last();
    z.ap=0;
    if(end==start)return null;
-   z.pos=end;b.Index(s);
+   var stepsTaken=routes.Path(end);Travel(z,stepsTaken);end=z.pos;
+   if(!z.Ready){Finish();return null;}
    foreach(var v in Ground.Where(t=>Sighted(z,t.pos)&&b.D(z.pos,t.pos)<=6)){
     if(Distance(z,v)<=1||Beats(z,v,v.pos,false,0))Spot(z,v);
    }

@@ -56,7 +56,7 @@ namespace BattleClones {
     Image("title.png",55,48,340,30.8);Txt("2",405,42,35,amber,"title");
     Txt("UCMC    /    MENTOR-CLASS STRIKE SHIP     +     "+O.ship.ToUpperInvariant(),56,101,16,white,"mono");
     double baseY=H-435;
-    Box(58,baseY,50,4,red);Txt("5.0   HEAVY CONTACT    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
+    Box(58,baseY,50,4,red);Txt("5.1   APPLIED RESEARCH    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
     Txt("FRONTIER",51,baseY+53,91,white,"title");Txt("PATROL",51,baseY+139,91,white,"title");
     Txt("Twenty assignments. Six clone lines. One ride home.",60,baseY+242,19,white,"normal",570,false,true);
     Button(60,H-106,219,54,"NEW CAMPAIGN   ›",Proceed,true);
@@ -113,8 +113,7 @@ namespace BattleClones {
    double x=W-428;
    Cover("clonegearingup.jpg",x,68,428,222);Shade(x,195,428,95,"0011171C","FF11171C",90);
    Txt("DROP MANIFEST",32,94,30,white,"title");
-   Txt(game.Field?"Select a clone for weapons and armour. Cycle auxiliary gear in the roster.":"Choose 4–6 clones. Select the Tech to swap the kit for a sentry.",33,137,16,soft,"normal");
-   if(game.Field&&game.Outdoor&&T.frames)Button(x+180,194,228,44,O.job.pilot==bio?"REMOVE GRUNT-X4":"GRUNT-X4   /   4 LP",()=>{if(O.chosen[bio]){O.job.pilot=O.job.pilot==bio?-1:bio;O.auto[bio]=O.shells[bio]=O.wraith[bio]=false;}else Notify("Assign this clone first");},false,"Frame • jet, armour, +3 HP, gel, two loose frags and flamer",O.job.pilot==bio);
+   Txt(game.Field?"Select a soldier to review weapons, armour, grenades and auxiliary gear.":"Choose 4–6 clones. Select the Tech to swap the kit for a sentry.",33,137,16,soft,"normal");
    int count=O.chosen.Count(z=>z);
    Txt(count+" / 6   ASSIGNED",x-191,106,18,count>=4?mint:red,"mono");
    for(int i=0;i<6;i++){
@@ -123,7 +122,7 @@ namespace BattleClones {
     Portrait(new Unit{role=l.role,line=l},34,t+3,63,61);
     Txt((game.Field&&O.job.pilot==i?"X4  ":"")+Game.Name(l),112,t+9,17,white,"bold",175);
     Txt(l.role.ToUpperInvariant()+" / "+seat.hp+" HP",112,t+36,14,soft,"mono");
-    Txt(game.Field?(l.role=="Tech"&&game.HasSentry(i)?"Sentry + "+game.Primary(i):game.kit.weapons[game.Primary(i)].name):l.role=="Tech"?(O.turret?"Sentry equipped":"Tech kit   /   Change ›"):game.kit.weapons[r.primary].name,294,t+9,15,l.role=="Tech"?mint:white);
+    Txt(game.Field?(l.role=="Tech"&&game.HasSentry(i)?"Sentry + "+game.kit.weapons[game.Primary(i)].name:game.kit.weapons[game.Primary(i)].name):l.role=="Tech"?(O.turret?"Sentry equipped":"Tech kit   /   Change ›"):game.kit.weapons[r.primary].name,294,t+9,15,l.role=="Tech"?mint:white,"normal",x-699);
     Txt("LV "+l.level+"    STRESS "+l.stress+"/"+Game.Limit(l),294,t+36,13,seat.trauma?red:soft,"mono");
     if(seat.lost||game.Eligible(seat)){
      Txt(seat.lost?seat.ended?"LINE ENDED":"AWAITING BODY":"PROMOTION DUE",x-385,t+22,15,seat.lost?red:amber);
@@ -132,11 +131,8 @@ namespace BattleClones {
     Hit(30,t,x-449,66,()=>bio=n);
     string selection=new[]{"STANDARD","+1 GEL   /   1 LP","",game.Field&&O.job.tank>=0?"LATW   /   ISSUED":"LATW   /   2 LP","2ND SENTRY   /   2 LP","TRACKER   /   1 LP","SILENCER   /   1 LP","2 SMOKE   /   1 LP"}[O.extra[i]];
     Button(x-395,t+13,193,41,selection+"    ›",()=>{
-     bio=n;if(!O.chosen[n]){Notify("Assign this clone before adding gear");return;}if(game.Field){
-      int next=O.extra[n];
-      do{next=(next+1)%8;}while(next==2||next==6&&(l.role=="Heavy"||O.alt[n]||!string.IsNullOrEmpty(O.special[n]))||next==3&&(!game.CanRocket||O.extra.Count(z=>z==3)>=D.rocketLimit)||next==4&&(l.role!="Tech"||!game.HasSentry(n)));
-      O.extra[n]=next;return;
-     }
+     bio=n;if(!O.chosen[n]){Notify("Assign this clone before adding gear");return;}
+     if(game.Field){OpenEquipment("Auxiliary");return;}
      int total=l.role=="Tech"&&O.turret?5:4;
      int j=(O.extra[n]+1)%total;
      if(j==2)j=3;
@@ -144,35 +140,15 @@ namespace BattleClones {
       j=4%total;if(j==0)Notify(!game.CanRocket?"LATW locked • research ordnance in Crew":"One rocket per squad");
      }
      O.extra[n]=j;
-    },false,O.extra[i]==5?"Control +1 • detect, count or locate within 12":O.extra[i]==6?"Silent primary • only Snipers keep bonus damage":O.extra[i]==7?"Two smoke grenades • block sight for 2–4 rounds":"Cycle extra issue • one slot per clone",O.extra[i]>0);
-    Button(x-189,t+13,144,41,O.chosen[i]?"ASSIGNED":"RESERVE",()=>{O.chosen[n]=!O.chosen[n];bio=n;if(!O.chosen[n]){O.extra[n]=0;O.special[n]="";O.alt[n]=O.auto[n]=O.shells[n]=O.sentries[n]=O.wraith[n]=false;if(game.Field&&O.job.pilot==n)O.job.pilot=-1;}},false,"Toggle deployment",O.chosen[i]);
+    },false,O.extra[i]==5?"Control +1 • detect, count or locate within 12":O.extra[i]==6?"Silent primary • only Snipers keep bonus damage":O.extra[i]==7?"Two smoke grenades • block sight for 2–4 rounds":"Auxiliary gear • one slot per clone",O.extra[i]>0);
+    Button(x-189,t+13,144,41,O.chosen[i]?"ASSIGNED":"RESERVE",()=>{O.chosen[n]=!O.chosen[n];bio=n;if(!O.chosen[n]){O.extra[n]=0;O.special[n]="";O.incendiary[n]=O.grenadier[n]=O.alt[n]=O.auto[n]=O.shells[n]=O.sentries[n]=O.wraith[n]=false;if(game.Field&&O.job.pilot==n)O.job.pilot=-1;}},false,"Toggle deployment",O.chosen[i]);
    }
    var member=T.seats[bio];var person=member.line;var role=game.kit.roles[person.role];
    x+=25;
+   if(game.Field){ManifestCard(x,member);}else{
    Txt(Game.Name(person),x,273,26,white,"title");
    Txt("LEVEL "+person.level+"   /   "+person.role.ToUpperInvariant()+"   /   "+member.hp+"/"+game.Maximum(person)+" HP",x,311,15,amber,"mono");
    Txt("Combat "+person.stats[0]+"   Control "+person.stats[1]+"   Command "+person.stats[2],x,349,16,soft,"normal");
-   if(game.Field){
-    int i=bio;bool frame=O.job.pilot==i;
-    Txt("ISSUE   /   "+(O.chosen[i]?game.CostOf(i)+(frame?4:0)+" LP":"RESERVE"),x,397,15,mint,"mono");
-    string gun=game.Primary(i);bool heavy=person.role=="Heavy",sniper=person.role=="Sniper";
-    string hint=gun=="amr"?"T2 • Aim only • 5 rounds • d6+2 • range 40":gun=="flamer"?"6 sq • 10 fuel • flame cone • 1 LP":gun=="shotgun"?"6 sq • 8 shells • Spread pushes 1 sq • free":gun=="psycho"?"12 sq • incendiary burst • double adjacent • 2 LP":gun=="beam"?"Range 30 • 2d6 • pierces armour • miss overheats":gun=="carbine"?"Range 20 • +1 die to Aim • no burst or launcher":gun=="sniper"?"Range 30 • Aimed attacks only":gun=="cannon"?"Range 16 • 2d6 • burst fire":"Range 16 • burst fire • integrated launcher";
-    Txt(hint,x,420,14,soft,"normal",398);
-    int tube=gun=="rifle"?Math.Min(2,role.grenades):0;
-    Txt("FRAGS    "+(role.grenades-tube+(frame?2:0))+" LOOSE    /    "+tube+" LOADED",x,440,13,amber,"mono");
-    Button(x,462,205,43,game.kit.weapons[gun].name.ToUpperInvariant()+"  ›",()=>ShowModal("armoury"),false,"Choose a primary weapon",O.alt[i]||!string.IsNullOrEmpty(O.special[i]));
-    Button(x+214,462,165,43,frame?"FLAMER":sniper?"AUTO PISTOL":O.auto[i]?"AUTO   /   1 LP":"PISTOL   ›",()=>{
-     if(frame||sniper){Notify("Included with this loadout");return;}
-     if(!T.projects.Contains(3)){Notify("Research Machine pistols in Technology");return;}
-     O.auto[i]=!O.auto[i];
-    },false,"Auto pistol • 3-round burst",O.auto[i]);
-    Txt(frame?"Grunt-X4 • +2 frags, flamer and armour.":person.role=="Tech"?"Tech Kit adds a die to technical tests.":sniper?"Wraith • +1 Sneak, Hide and movement • 1 LP":heavy?"Tortoise • negates on 5–6 • louder steps • 1 LP":"Click the extra slot in the roster to change gear.",x,524,15,soft,"normal",391);
-    if(person.role=="Tech"){
-     Button(x,574,170,42,"TECH KIT",()=>{O.sentries[i]=false;if(O.extra[i]==4)O.extra[i]=0;},false,"Technical Control +1",!game.HasSentry(i));
-     Button(x+180,574,199,42,"SENTRY   /   FREE",()=>O.sentries[i]=true,false,"60 rounds, automatic burst",game.HasSentry(i));
-    }else if(!frame&&(heavy||sniper))Button(x,574,379,42,(heavy?game.HasShell(i)?"TORTOISE":"STANDARD":O.wraith[i]?"WRAITH":"STANDARD")+((O.shells[i]||O.wraith[i])?" ARMOUR    /    1 LP   ›":" ARMOUR    /    CHANGE   ›"),()=>{if(heavy)O.shells[i]=!O.shells[i];else O.wraith[i]=!O.wraith[i];});
-    else Txt("AUXILIARY   /   ONE SLOT PER CLONE",x,585,15,mint,"mono");
-   }else{
    Txt(member.note,x,378,16,soft,"normal",390);
    Txt(member.lost?"Replacement required before deployment":member.trauma?"TRAUMA   /   −1 die until rested":"Reserve rest   /   heal d2 and reduce Stress by 1",x,409,15,member.lost||member.trauma?red:mint,"normal",390);
    Txt("FIELD KIT    /    FREE ISSUE",x,459,15,mint,"mono");
@@ -219,13 +195,17 @@ namespace BattleClones {
      if(v.stressRoll>0)Txt("RECOVERY  ["+v.stressRoll+"]   "+(v.stressRoll>=4?"−1 STRESS":"NO CHANGE"),x-306,y+29,13,v.stressRoll>=4?mint:soft,"mono");
     }
    }
-   x+=24;Txt("MENTOR    /    "+Mentor.ToUpperInvariant(),x,347,16,amber,"mono");
+   x+=24;
+   if(O.delivered&&O.discoveriesMade>0)Breakthrough(x);
+   else{
+   Txt("MENTOR    /    "+Mentor.ToUpperInvariant(),x,347,16,amber,"mono");
    Txt("“"+O.assessment+"”",x,388,21,white,"normal",420,false,true);
+   }
    Txt("LOGISTICS    /    "+O.lp+" LP",x,509,17,mint,"mono");
    Txt("Spent "+O.spend+" LP    •    Salvage +"+O.earned+" LP",x,539,17,soft,"normal");
    if(game.Field)Txt(O.grenades+" grenades   /   "+O.grenadeCost+" LP replenishment included",x,564,15,amber,"normal");
    if(game.Field)Txt("Drop "+O.number+" / 20     •     "+T.won+" wins     •     "+T.failed+" losses",x,587,15,soft);else if(game.ReturnDrop)Txt("Rounds   /   "+S.round+"     Reinforcements   /   "+O.wave.Count(z=>z),x,580,16,soft,"normal");else Txt("Rounds    /    Yard  "+(O.vault?O.yardRounds:S.round)+"     Vault  "+(O.vault?S.round:0),x,580,16,soft,"normal");
-   if(O.plan>=0)Txt(Game.Projects[O.plan]+(O.delivered?" plans • see Technology":" plans • lost"),x,611,15,O.delivered?mint:amber);
+   if(O.plan>=0&&!O.delivered)Txt("Research data lost • no advance",x,611,15,amber);
    Button(34,H-83,168,46,"COMBAT LOG",()=>ShowModal("log"));
    Button(216,H-83,191,46,wall?"BACK TO REPORT":"MEMORY WALL",()=>O.screen=wall?"report":"wall");
    Button(W-474,H-83,162,46,!game.Campaign?"MAIN MENU":T.ending==""?"SKIP TO SHIP":"TOUR RESULTS",()=>{if(game.Campaign)DockShip();else New();});

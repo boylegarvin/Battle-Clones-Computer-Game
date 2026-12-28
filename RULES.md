@@ -1,5 +1,7 @@
 # Battle Clones 2 · Frontier Patrol rules
 
+For Stage 5.1 see [Applied Research](#applied-research--stage-51), [grenades](#grenades) and [cybernetics](#cybernetics).
+
 ## Stage 5.0 · Heavy Contact
 
 The optional Heavy Contact opener puts a tank, a Purifier and two drones at Kestrel Terminal. The rest of the same 20-mission patrol continues normally. Ordinary watches can roll a single Shock Tank and an APC on suitable outdoor Convergence maps from missions 6 to 19. At least three other assignments separate these encounters. Each patrol, alarm and distress wave still draws from the infantry roster. The two vehicles never repeat in a wave.
@@ -87,20 +89,33 @@ Rescue and Recon are Command tasks. The Recon action is Survey. Other marked wor
 
 The opening force varies with faction and stage. Ordinary waves match its headcount and use the same family. Large foes, bosses and commanders are replaced by a regular specialist in the wave. The final evacuation uses its own scripted waves.
 
-Seven slots are scheduled before the finale. The first six plans are distinct. The last offers a missing project if any remain. Every plans site is separate from the LP cache by at least seven squares. Marked LP salvage can cancel a scheduled wave. Every three thrown or launched grenades, including smoke, in an assignment cost 1 LP at settlement. This charge is capped at available LP. Unbilled remainders expire. LATW rockets are separate.
+### Applied Research · Stage 5.1
 
-Pages 62–67 inform the manifest. The laser carbine has 30 charges, range 20 and an extra aimed die. The beam cannon has 10 charges, range 30, 2d6 and bypasses worn armour. A zero-success roll requires 1 AP to cool. The auto pistol holds 20 rounds with a three-round burst. Wraith armour adds one movement and reduces damage by one only on a six. Tracker and awareness rules appear above.
+Twelve assignments carry research data through mission 16. Each block of four assignments has one randomly chosen gap. Missions 17–19 each get an independent 50% chance. No new case appears after the seventh project or in the finale. The violet case is generic and at least seven squares from the amber LP cache. A marked LP cache can cancel a scheduled patrol. Recovering data never cancels a wave.
 
-Pages 76, 84–85, 110 and 116 provide the basis for mission authorization, surgery, salvage and black projects. LP costs, field pickups and research sequence are digital adaptations. Plans and LP may both be secured. Win and extract the original carrier to unlock the project. On a major operation that includes the second map. A lost carrier's plans cannot be transferred. Unrecovered plans rotate through future caches before the finale. Research survives body loss and resets on a new tour.
+From the case or an adjacent square with line of sight, spend 2 AP to take the data. Win with the original carrier alive aboard the final lift. In a two-map operation the carrier must return from both maps. Data cannot be handed off. A successful recovery gives the carrier objective credit and unlocks the next project automatically. Rolls 1–15 on a percentile unlock the next two in sequence, capped at seven. The result is fixed for that watch and assignment. Withdrawal and lost carriers grant nothing. A new campaign starts at zero.
 
-| Project | Research LP | Issue LP |
-| --- | ---: | ---: |
-| LATW | 6 | 2 |
-| Grunt-X4 | 12 | 4 |
-| Beam weapons | 8 | 2 |
-| Machine pistols | 5 | 1 |
-| Surgery | 10 | 3 per installation |
-| Psycho Incendiary Auto Shotgun | 8 | 2 |
+Pages 62–67, 76, 84–85, 110 and 116 inform equipment, surgery, salvage and authorization. Research order and LP prices are digital adaptations. All projects are free. The following prices apply per drop, except for implants.
+
+| Order | Project | Issue |
+| --- | --- | --- |
+| 1 | Advanced Sidearms | Auto pistol or grenade pistol for 1 LP. Snipers keep their standard auto pistol free. |
+| 2 | Specialist Ordnance | LATW or anti-materiel rifle for 2 LP each. On armoured missions, one of each is free before and after research. |
+| 3 | Directed Energy Weapons | Free laser carbine for assault rifle users. Heavy beam laser for 2 LP on a Heavy. |
+| 4 | Advanced Armour | Wraith suit for a Sniper or Tortoise armour for a Heavy for 1 LP. |
+| 5 | Incendiary Weapons | Psycho shotgun for 2 LP. All incendiary grenades for 1 LP per clone. |
+| 6 | Cybernetic Surgery | Adrenal or subdermal implant for 3 LP per installation. |
+| 7 | Battleframe Fabrication | One outdoor Grunt-X4 for 4 LP. It replaces armour and sidearm. |
+
+The laser carbine has 30 charges, range 20 and an extra aimed die. The heavy beam laser has 10 charges, range 30, 2d6 and bypasses worn armour. A zero-success roll requires 1 AP to cool. The auto pistol holds 20 rounds with a three-round burst. Wraith armour adds one movement and reduces damage by one only on a six.
+
+### Grenades
+
+Assault carries four offensive grenades and other roles carry two. A Grunt-X4 adds two. The grenade pistol takes one first, then the assault rifle takes up to two. Only loose grenades can be thrown. Reload an empty pistol with one loose grenade or an empty rifle tube with up to two for 2 AP. The second battlefield carries forward the same ammunition. The pistol's Launch action reaches 12 squares with d3 scatter, compared with 20 for the rifle. The pistol cannot fire bullets. Rapid Reload and resupply provide no shortcut to a fresh grenade.
+
+Choose fragmentation or incendiary for every offensive grenade issued to one clone. Other squad members can choose independently. Smoke uses the auxiliary slot and its own supply. Fragmentation deals d6 plus successes. Incendiaries deal d6 in the same three-square radius. Exposed personnel test Control or catch fire. The ground burns for d3 rounds. Crossing into the flames or starting a side’s turn there deals d3 through armour to exposed units, friend or foe. Walls shield tiles. Vehicles, embarked crew and buried contacts avoid ground fire. Each full group of three throws and launches, including misses and smoke, costs 1 LP at settlement up to the available LP. Remainders expire. LATWs are separate.
+
+### Cybernetics
 
 One implant per body, two at level 3, no duplicates. The adrenal booster requires Control 3. A free activation once per assignment adds one action for 1d3 turns including this one. The crash penalizes action rolls by one die for 1d3 turns. Subdermal armour absorbs one point after worn armour and costs one movement. The clinic installs between assignments. Losing the body destroys its implants.
 
@@ -143,7 +158,7 @@ Contact Files tally direct downings separately from kills. Poison, fire, acid sp
 ## Digital rulings
 
 - Board coordinates are zero-based in JSON and one-based on screen. The 36 × 27 art includes perimeter and rock margins around the approximately 32 × 24 playable yard. Eight directions, greater-axis range, six movement points, three for Sneak and four with Stealth Master. Rubble and fencing cost two. No diagonal squeezing. A sight ray touching an opaque corner stops. Low obstacles and fence concealment each cost one die, capped at two. Units block movement but allow shots past them. Point-blank is adjacent. Aimed fire adds one die, offsetting a cover die first.
-- Primary magazine counts include the loaded magazine. A pistol has two spares. The Medic carries ten gel packs total. Assault carries four frags and every other role carries two. A rifle starts with two of that allowance in the launcher. Only loose rounds can be thrown. Choosing a primary without a launcher leaves the full allocation loose. When the tube is empty, Load tube transfers up to two loose frags for 2 AP. Loading costs no LP. A Grunt-X4 adds two loose frags at issue. The second battlefield of a major operation carries forward the same ammunition. Each clone carries a field knife. No extra armour. The Tech chooses a Tech Kit or ballistic sentry. The Assault automatically rerolls one failed personal task per level each encounter, including saves, excluding initiative. A miss never rolls direct damage.
+- Primary magazine counts include the loaded magazine. Standard and auto pistols have two spares. The Medic carries ten gel packs total. Assault carries four offensive grenades and other roles carry two. A Grunt-X4 adds two. The grenade pistol takes one first, then the assault rifle takes up to two. Only loose grenades can be thrown. Reload an empty pistol with one loose grenade or an empty rifle tube with up to two for 2 AP. The second battlefield carries forward the same ammunition. Each clone carries a field knife. No extra armour. The Tech chooses a Tech Kit or ballistic sentry. The Assault automatically rerolls one failed personal task per level each encounter, including saves, excluding initiative. A miss never rolls direct damage.
 - Grenades require a visible landing square. Low cover does not penalize the arc. Scatter stops before solid objects and can leave the board. One damage roll per blast, applied once to each exposed actor including allies. Full cover from the actual impact shields a cell. Individual armour saves apply. Dodge applies to the next direct attack before the next squad activation.
 - Canines know the deployed squad, pursue the cheapest legal melee position, use seeded ties and re-evaluate every action. They prioritize conscious prey. Swipe rolls separately against two targets for one AP. A successful bite prompts Control even if armour negates damage. Standing is the single knockdown cost. Prone clones may shoot and give aid but must stand before moving.
 - End Turn gives each still-bleeding body its slot, after every possible rescue. If nobody is conscious, resolve all remaining checks. Temporary incapacity alone never ends a battle. Yard clearance unlocks the vault after pending bleeds resolve.

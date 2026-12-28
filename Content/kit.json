@@ -49,6 +49,8 @@
  "sniper":{"name":"Sniper rifle","range":30,"capacity":10,"aimOnly":true,"tier":1},
  "pistol":{"name":"Pistol","range":8,"capacity":15,"sides":3,"tier":1},
  "auto":{"name":"Auto pistol","range":8,"capacity":20,"sides":3,"burst":3,"tier":1},
+ "grenadier":{"name":"Grenade pistol","range":12,"capacity":1,"blast":3},
+ "incendiary":{"name":"Incendiary grenade","range":12,"blast":3},
  "frag":{"name":"Grenade","range":12,"blast":3,"tier":1},
  "blade":{"name":"Knife","range":1,"sides":3,"tier":1},
  "talons":{"name":"Talons","range":1,"pierce":true},

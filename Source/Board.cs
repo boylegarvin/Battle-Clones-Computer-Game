@@ -14,13 +14,15 @@ namespace BattleClones {
   public int W,H,N;
   public string[] terrain,title;
   public bool[] zone;
-  public int[] occupancy,smoke;
+  public int[] occupancy,smoke,fire;
+  public Unit[] fireSource;
+  public int activeFire;
   public bool[] unknown;
   public HashSet<int> edges=new HashSet<int>();
   public Board(Mission m){
    W=m.width;H=m.height;N=W*H;
    terrain=Enumerable.Repeat("open",N).ToArray();title=Enumerable.Repeat("Open ground",N).ToArray();
-   unknown=new bool[N];smoke=new int[N];zone=new bool[N];occupancy=new int[N];
+   unknown=new bool[N];smoke=new int[N];fire=new int[N];fireSource=new Unit[N];zone=new bool[N];occupancy=new int[N];
    foreach(var t in m.terrain)for(int x=(int)t[1];x<=(int)t[3];x++)for(int y=(int)t[2];y<=(int)t[4];y++){
     terrain[P(x,y)]=(string)t[0];title[P(x,y)]=(string)t[5];
    }

@@ -23,20 +23,20 @@ namespace BattleClones {
     if(i==1&&sniper)continue;
     int n=i;double t=y+102+(i-(sniper&&i>1?1:0))*79;
     bool selected=(O.alt[bio]?"alt":O.special[bio]??"")==choices[i];
-    bool locked=i==1&&heavy&&!game.Online(2)||i==4&&!game.Online(5);
+    bool locked=i==1&&!game.Online(Game.Energy)||i==4&&!game.Online(Game.Incendiaries)||i==5&&!game.AntiIssue;
     string price=i==5?(game.FreeRifle(bio)?"ISSUED":"2 LP"):i==4||i==1&&heavy?"2 LP":i==3?"1 LP":"FREE";
     Box(x+24,t,720,70,selected?"243E41":dark,selected?mint:line);
     Txt(labels[i],x+42,t+8,18,locked?soft:selected?mint:white);
     Txt(detail[i],x+42,t+37,15,soft,"normal",538);
     Txt(locked?"RESEARCH":selected?"EQUIPPED":price+"   ›",x+623,t+23,16,locked?soft:selected?mint:amber,"mono");
-    Hit(x+24,t,720,70,()=>{if(game.SelectPrimary(bio,choices[n]))Cancel();else Notify("Recover plans and fund research in Technology");},locked?"Technology required":price+" per drop");
+    Hit(x+24,t,720,70,()=>{if(game.SelectPrimary(bio,choices[n]))Cancel();else Notify("Recover research data to unlock this weapon");},locked?"Requires "+Game.Projects[i==1?Game.Energy:i==4?Game.Incendiaries:Game.Ordnance]:price+" per drop");
    }
   }
   void Dialog(){
    if(modal=="armoury"){Armoury();return;}
    if(modal=="initiative"||modal=="audio"){PlaybackPanel();return;}
    if(modal=="incident"){IncidentView();return;}
-   if(modal=="frame"){FrameDialog();return;}
+   if(modal=="equipment"){EquipmentChoices();return;}
    if(modal=="saveError"){
     Box(0,0,W,H,"DA070C10");double left=W/2-280,top=H/2-133;Box(left,top,560,266,panel,line);
     Txt("CHECKPOINT WRITE FAILED",left+26,top+25,22,red,"title");
@@ -72,8 +72,8 @@ namespace BattleClones {
      "Use Orders for mission actions. Each clone gets two actions. Select a portrait or press 1–6. Choose an order and a square. Confirm with another click or Enter. Right-click or Esc cancels.",
      "Roll Combat. Each 5 or 6 adds 1 damage. No successes means a miss. Burst adds a die. Check the ammo cost. Aim spends two actions for +1 die. Assault clones reroll failed attacks once per level.",
      "Solid machinery blocks movement and fire. Amber marks low cover (−1 die). Slashes mark slow ground. Fences also conceal (−1 die). Move up to six, with no diagonal corner cuts.",
-     "Throw up to 12 squares (−1 die past 6) or launch up to 20. Blast radius 3. Yellow marks scatter. A patrol pays 1 LP per three thrown or launched grenades at debrief.",
-     "Only loose frags can be thrown. The rifle starts with two from your allocation. Load tube moves up to two loose frags into an empty launcher. A Grunt-X4 carries two extra loose frags.",
+     "Throw up to 12 squares (−1 die past 6). Launch up to 20 by rifle or 12 by pistol. Blast radius 3. Incendiaries leave fire for d3 rounds. Each full set of three costs 1 LP at debrief.",
+     "Pick frag or incendiary for the whole allocation. A grenade pistol takes one first, then the rifle takes up to two. Throw loose rounds or reload for 2 AP. Smoke is separate.",
      "At zero HP, rescue before End turn or risk death on 1–3. Stabilize costs two AP and one gel. Roll Control next to the casualty. Stimgel heals conscious clones for 1d6+3 HP (+5 with Field Medic).",
      "Drag to pan. Wheel to zoom. C centers, G toggles grid, L opens the log. Tab cycles clones. F5 saves and F9 restores between maps. Space toggles fast turns. Click Orders for objectives."
     };
@@ -91,10 +91,10 @@ namespace BattleClones {
     }
     if(scroll==2){
      topics=new[]{"01   /   ARMOURY","02   /   FLAMER","03   /   SHOTGUN","04   /   PSYCHO","05   /   BURNING","06   /   GRUNT-X4","07   /   INTELLIGENCE"};
-     body=new[]{"In the manifest, select the primary weapon to see issue options. One LP buys a flamer. The combat shotgun is free. Both leave all your frags loose.",
+     body=new[]{"In the manifest, select the primary weapon to see issue options. One LP buys a flamer. The combat shotgun is free. Neither has a rifle launcher.",
       "Fire along a six-square cone. Solid walls stop the flame. Cover gives no protection. Fire cauterizes Star Spider wounds. Arachnopedes still explode.",
       "Choose Fire or Aim for one target. Spread spends one shell and rolls once across a cone. Failed Control pushes targets one square. Red rings mark allies in danger.",
-      "Recover field plans and pay 8 LP for research. Issue costs 2 LP. A three-shell burst adds one die. Damage doubles at one square. Failed Control ignites the target.",
+      "Recover research data to unlock Incendiary Weapons. Issue costs 2 LP. A three-shell burst adds one die. Damage doubles at one square. Failed Control ignites the target.",
       "Burning deals d3 at the start of each turn and prevents regeneration. Select Extinguish for 1 AP to roll Control. One success puts out the flames.",
       "Jet jumps up to twelve squares for 1 AP once per deployment. The landing must be clear. Jets and both cone weapons can raise an alarm.",
       "Open Contact Files in Ship’s company after a mission. Identified creatures enter the record for this watch. Only the SOS response is stopped by cutting a relay."};

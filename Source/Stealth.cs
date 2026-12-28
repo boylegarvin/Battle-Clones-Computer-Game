@@ -170,7 +170,7 @@ namespace BattleClones {
     if(blocker!=null&&blocker.unseen){
      if(blocker.buried>0){blocker.buried=0;}
      blocker.hidden=false;blocker.tracked=Op.clock+1;blocker.marker=blocker.pos;
-     u.pos=prev;Spot(blocker,u);UpdateSight();Log("Movement interrupted • contact");
+     if(Walk(o.key))Travel(u,path.Take(i));if(u.Ready)Spot(blocker,u);UpdateSight();Log("Movement interrupted • contact");
      return true;
     }
     if(Walk(o.key))prev=p;

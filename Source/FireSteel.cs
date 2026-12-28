@@ -52,6 +52,54 @@ namespace BattleClones {
    }
    if(LinkLive&&o.cone.Contains(J.relay)&&Hits(dice)>0)HitLink(DamageRoll(kit.weapons[o.weapon],Hits(dice)));
   }
+  // Fire belongs to the current board. A new board (including a transfer)
+  // starts clean. The owner of each square supplies damage credit.
+  void IgniteGround(int p,Unit source,int duration){
+   for(int q=0;q<b.N;q++){
+    if(b.Solid(q)||b.D(p,q)>3||b.Physical(p,q)<0||b.fire[q]>duration)continue;
+    if(b.fire[q]==0)b.activeFire++;
+    b.fire[q]=duration;b.fireSource[q]=source;
+   }
+   Log("Incendiary • "+b.Label(p)+" • fire for "+duration+" rounds");
+  }
+  int BurningTile(Unit v,int p){
+   if(b.activeFire==0||v.Vehicle||v.Mounted||v.buried>0)return -1;
+   foreach(int q in b.Cells(v,p))if(b.fire[q]>0)return q;
+   return -1;
+  }
+  void BurnGround(Unit v,int q){
+   if(q<0||!v.Ready)return;
+   Log(v.name+" • burning ground at "+b.Label(q));
+   Damage(v,Die(3),b.fireSource[q],true);
+  }
+  void FireStart(bool enemy){
+   if(b.activeFire==0)return;
+   foreach(var v in s.units.Where(z=>z.enemy==enemy&&z.Ready).ToArray())
+    BurnGround(v,BurningTile(v,v.pos));
+   // Incendiaries are fired by the squad. Expire after the next squad
+   // start, so each side takes a start check even on enemy initiative.
+   if(!enemy)for(int p=0;p<b.N;p++)if(b.fire[p]>0&&--b.fire[p]==0){
+    b.fireSource[p]=null;b.activeFire--;
+   }
+  }
+  public bool CrossesFire(Unit v,IEnumerable<int> cells){
+   if(b.activeFire==0)return false;
+   bool hot=BurningTile(v,v.pos)>=0;
+   foreach(int p in cells){bool next=BurningTile(v,p)>=0;if(!hot&&next)return true;hot=next;}
+   return false;
+  }
+  void Travel(Unit v,IEnumerable<int> cells){
+   bool hot=BurningTile(v,v.pos)>=0;
+   foreach(int p in cells){
+    v.pos=p;
+    int q=BurningTile(v,p);
+    if(!hot&&q>=0){
+     b.Index(s);BurnGround(v,q);if(!v.Ready)break;
+    }
+    hot=q>=0;
+   }
+   b.Index(s);
+  }
   int FireControl(Unit v){return Math.Max(0,v.stats["Control"]-Penalty(v));}
   void Ignite(Unit v,Unit u,bool flame){
    if(!v.Ready||v.Sentry||v.Vehicle||v.burn>0)return;

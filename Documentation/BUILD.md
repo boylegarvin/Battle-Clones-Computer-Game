@@ -11,8 +11,8 @@ Run test.cmd for functional model tests. For a desktop check run "Frontier Patro
 - Stealth.cs resolves perception, noise, concealment and smoke. Signals.cs handles patrols, insertion and wave triggers.
 - Patrol.cs, PatrolRules.cs, Contacts.cs and Operations.cs generate the 20 assignments and mission rules. Foes.cs and Threats.cs resolve opposition actions and threats.
 - Model.cs defines data and the atomic checkpoint. Continuity.cs handles awards, body replacement and settlement. Operation.cs and Combat.cs resolve actions, support and campaign objectives.
-- Technology.cs and TechnologyView.cs cover the research projects, clinic and equipment.
+- PatrolRules.cs schedules data. Technology.cs handles delivery and issue. TechnologyView.cs and EquipmentView.cs draw the research programme, clinic, debrief and individual loadout. Production/ResearchTest.cs covers the new mechanics.
 - Production/Test.cs contains functional fixtures. Verify.cs tests WPF screens using internal commands. The .NET Framework compiler includes source files in the Source folder.
 
 Run playcheck.cmd to compile the separate interface runner from Production/Player.cs. See TESTING.md for reproducible player scripts. The player executable does not include the runner.
-FireSteel.cs resolves special primaries, ignition and extinguishing. Flashes.cs handles the new battlefield effects. Content/Cues contains game-ready PCM sounds loaded by Effects.cs. Dossiers.cs renders the per-watch intelligence records. The normal build uses the supplied artwork and cues directly.
+FireSteel.cs resolves special primaries, ignition, persistent ground fire and extinguishing. Flashes.cs handles the new battlefield effects. Content/Cues contains game-ready PCM sounds loaded by Effects.cs. Dossiers.cs renders the per-watch intelligence records. The normal build uses the supplied artwork and cues directly.

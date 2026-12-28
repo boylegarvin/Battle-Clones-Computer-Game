@@ -1,4 +1,4 @@
-BATTLE CLONES 2   /   STAGE 5.0
+BATTLE CLONES 2   /   STAGE 5.1
 Fight. Die. Repeat.
 
 Battle Clones by David Boyle. Written in 2026.
@@ -30,3 +30,5 @@ Frontier Patrol 4.4 adds sixteen standees generated with OpenAI image generation
 Fire and Steel adds original game sound effects generated with OpenAI Sound and edited for the offline Windows mixer. Weapon and creature rules adapted from David Boyle’s Battle Clones 2 Complete Edition.
 
 Heavy Contact adapts the vehicle and damage tier rules of the Complete Edition. The UCMC Combat APC and NEXUS Shock Tank standees were created with OpenAI image generation for this build. The existing campaign battlefields and sound library are reused.
+
+Applied Research adds eight equipment and field data illustrations created with OpenAI image generation for the digital edition. The original research sequence, pickup schedule and equipment costs are digital adaptations of the Battle Clones rules.

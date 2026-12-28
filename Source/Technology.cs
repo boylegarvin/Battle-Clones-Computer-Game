@@ -2,30 +2,16 @@ using System;
 using System.Linq;
 namespace BattleClones {
  public partial class Game {
-  public static readonly string[] Projects={"Specialist ordnance","Grunt-X4 fabrication","Beam weapons","Machine pistols","Cybernetic surgery","Psycho auto shotgun"};
-  public static readonly int[] Costs={6,12,8,5,10,8};
-  public bool Online(int i){return i==0?T.ordnance:i==1?T.frames:T.projects.Contains(i);}
+  public const int Sidearms=0,Ordnance=1,Energy=2,Armour=3,Incendiaries=4,SurgeryTech=5,Frames=6;
+  public static readonly string[] Projects={"Advanced Sidearms","Specialist Ordnance","Directed Energy Weapons","Advanced Armour","Incendiary Weapons","Cybernetic Surgery","Battleframe Fabrication"};
+  public static readonly string[] Grants={"Auto pistol and grenade pistol","LATW and anti-materiel rifle","Laser carbine and heavy beam laser","Wraith suit and Tortoise armour","Psycho shotgun and incendiary grenades","Adrenal and subdermal implants","Grunt-X4 infantry suit"};
+  public bool Online(int id){return T!=null&&id>=0&&id<Projects.Length&&T.research>id;}
   public int FindPlans(){
-   return !Field||BossStage||J.design<0||Op.plan>=0||T.blueprints.Contains(J.design)?-1:J.design;
-  }
-  public string Blocked(int id){
-   if(!Field||Op.screen!="technology"||Op.locked||Op.paid||T.ending!="")return "Return to ship first";
-   if(Online(id))return "Operational";
-   if(id==1&&!Outdoor)return "Outdoor authorization required";
-   if(!T.blueprints.Contains(id))return "Recover field plans first";
-   return Op.lp<Costs[id]?"Insufficient LP":"";
-  }
-  public bool Develop(int id){
-   if(id<0||id>=Projects.Length||Blocked(id)!="")return false;
-   if(id==0)return Research();
-   if(id==1)return Project();
-   T.projects.Add(id);T.labSpent+=Costs[id];Op.lp-=Costs[id];
-   T.ledger.Add(Projects[id]+" commissioned • −"+Costs[id]+" LP • "+Op.lp+" left");
-   return true;
+   return !Field||BossStage||Op.number>=20||Op.plan>=0||T.research>=Projects.Length?-1:J.data;
   }
   public string Surgery(int slot,string part){
    var a=T.seats[slot];var l=a.line;
-   if(!Field||Op.screen!="technology"||Op.locked||Op.paid||T.ending!=""||!Online(4))return "Surgery unavailable";
+   if(!Field||Op.screen!="technology"||Op.locked||Op.paid||T.ending!=""||!Online(SurgeryTech))return "Surgery unavailable";
    if(a.lost)return "No active body";
    if(a.implants.Contains(part))return "Installed";
    if(a.implants.Count>=(l.level>=3?2:1))return l.level<3?"Second slot at level 3":"Slots full";
@@ -42,25 +28,37 @@ namespace BattleClones {
   public bool PlansHere(Unit u){return FindPlans()>=0&&b.D(u.pos,J.data)<=1&&b.Sight(u.pos,J.data)>=0;}
   public void TakeCache(Unit u,bool plans){
    if(plans){
-    Op.plan=FindPlans();Op.courier=u.id;
-    Log(u.name+" • extract with "+Projects[Op.plan]+" plans and win");
+    if(!PlansHere(u))return;
+    Op.plan=T.research;Op.courier=u.id;
+    Log(u.name+" • research data secured • extract this carrier and win");
    }else{
     Op.cache=true;Op.salvagers.Add(u.id);
     Log(Field?"Cargo tagged • complete mission to collect":"Winch tagged for recovery");
    }
    if(!plans&&Field&&J.jammer&&J.patrol.Pending){J.patrol.cut=true;Log("Orders intercepted • scheduled patrol cancelled");}
   }
+  public static int AdvanceCount(int level,int percentile){
+   return Math.Max(0,Math.Min(Projects.Length-level,percentile<=15?2:1));
+  }
   public void RecoverPlans(bool win){
-   if(Op.plan<0)return;
+   if(Op.plan<0||Op.delivered)return;
    Op.delivered=win&&Op.evac.Contains(Op.courier);
-   if(Op.delivered&&!T.blueprints.Contains(Op.plan))T.blueprints.Add(Op.plan);
-   string msg=Projects[Op.plan]+(Op.delivered?" • plans delivered":" • plans lost");
+   string msg="Research data lost • no advance";
+   if(Op.delivered){
+    // One stable percentile per successful assignment, independent of combat.
+    Op.researchRoll=new Random(s.seed^0x531491^(Op.number*78091)).Next(1,101);
+    Op.plan=T.research;Op.discoveriesMade=AdvanceCount(T.research,Op.researchRoll);
+    T.research+=Op.discoveriesMade;
+    msg=(Op.discoveriesMade>1?"Double breakthrough":"Research breakthrough")+" • "+string.Join(" + ",Projects.Skip(Op.plan).Take(Op.discoveriesMade))+" • 0 LP";
+   }
    T.ledger.Add(msg);Log(msg);
   }
+  public bool AntiIssue{get{return Field&&(Online(Ordnance)||J.tank>=0);}}
   public bool SelectPrimary(int i,string option){
    var role=T.seats[i].line.role;
-   if(option=="alt"&&(role=="Sniper"||role=="Heavy"&&!Online(2)))return false;
-   if(option=="psycho"&&!Online(5))return false;
+   if(option=="alt"&&(role=="Sniper"||!Online(Energy)))return false;
+   if(option=="amr"&&!AntiIssue)return false;
+   if(option=="psycho"&&!Online(Incendiaries))return false;
    if(!new[]{"","alt","amr","shotgun","flamer","psycho"}.Contains(option))return false;
    Op.alt[i]=option=="alt";Op.special[i]=Op.alt[i]?"":option;
    if(option!=""&&Op.extra[i]==6)Op.extra[i]=0;
@@ -80,10 +78,11 @@ namespace BattleClones {
   public bool IssueOK(int i){
    string role=T.seats[i].line.role;
    string pick=Op.special[i];
-   return (string.IsNullOrEmpty(pick)||!Op.alt[i]&&(pick=="amr"||pick=="shotgun"||pick=="flamer"||pick=="psycho"&&Online(5)))&&
-    (!Op.alt[i]||role!="Sniper"&&(role!="Heavy"||Online(2)))&&
-    (!Op.auto[i]||role!="Sniper"&&Online(3)&&J.pilot!=i)&&
-    (!Op.wraith[i]||role=="Sniper"&&J.pilot!=i)&&Op.extra[i]!=2&&Op.extra[i]>=0&&Op.extra[i]<=7&&(!Op.shells[i]||role=="Heavy"&&J.pilot!=i)&&
+   return (string.IsNullOrEmpty(pick)||!Op.alt[i]&&(pick=="amr"&&AntiIssue||pick=="shotgun"||pick=="flamer"||pick=="psycho"&&Online(Incendiaries)))&&
+    (!Op.alt[i]||role!="Sniper"&&Online(Energy))&&
+    (!Op.auto[i]||role!="Sniper"&&!Op.grenadier[i]&&Online(Sidearms)&&J.pilot!=i)&&
+    (!Op.grenadier[i]||Online(Sidearms)&&J.pilot!=i)&&(!Op.incendiary[i]||Online(Incendiaries))&&
+    (!Op.wraith[i]||Online(Armour)&&role=="Sniper"&&J.pilot!=i)&&Op.extra[i]!=2&&Op.extra[i]>=0&&Op.extra[i]<=7&&(!Op.shells[i]||Online(Armour)&&role=="Heavy"&&J.pilot!=i)&&
     (Op.extra[i]!=6||role!="Heavy"&&!Op.alt[i]&&string.IsNullOrEmpty(pick));
   }
   public void Equip(int i,Unit u){
@@ -92,6 +91,12 @@ namespace BattleClones {
     k.guns[0].id=Primary(i);k.guns[0].rounds=kit.weapons[Primary(i)].capacity;k.frags+=k.loaded;k.loaded=0;
    }
    if(Op.auto[i])k.guns[1]=new Gun{id="auto",rounds=20,spares=2};
+   if(Op.grenadier[i]){
+    // Reserve a round from the same allowance before filling the rifle tube.
+    if(k.frags>0)k.frags--;else k.loaded--;
+    k.guns[1]=new Gun{id="grenadier",rounds=1};
+   }
+   k.incendiary=Op.incendiary[i];
    if(Op.wraith[i])k.armour="wraith";
    k.tracker=Op.extra[i]==5;k.silenced=Op.extra[i]==6;k.smoke=Op.extra[i]==7?2:0;
   }

@@ -43,7 +43,8 @@ namespace BattleClones {
  public class Equipment {
   public string armour="none",gear;
   public List<Unit> packed=new List<Unit>();
-  public bool tracker,hot,silenced;
+  public bool tracker,hot,silenced,incendiary;
+  [ScriptIgnore] public int LooseOrLoaded{get{return frags+loaded+(guns!=null&&guns.Length>1&&guns[1].id=="grenadier"?guns[1].rounds:0);}}
   public int smoke;
   public bool rocket; public int gel,frags,slot,loaded;
   public Gun[] guns;
@@ -109,7 +110,7 @@ namespace BattleClones {
  }
  public static class Files {
   public static string Root=AppDomain.CurrentDomain.BaseDirectory;
-  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.0");
+  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.1");
   public static JavaScriptSerializer Json=new JavaScriptSerializer(){MaxJsonLength=16777216};
   // CLR reflection can reorder fields between serializations. Compare keys and
   // values recursively while retaining the exact order of turns, units and rolls.

@@ -45,6 +45,12 @@ namespace BattleClones {
     var img=new BitmapImage();img.BeginInit();img.CacheOption=BitmapCacheOption.OnLoad;if(name=="APC.png"||name=="ShockTank.png")img.DecodePixelWidth=384;
     img.UriSource=new Uri(Path.Combine(Files.Root,"Assets",name));img.EndInit();img.Freeze();art[name]=img;
    }
+   var atlas=art["research.png"];
+   int aw=atlas.PixelWidth/2,ah=atlas.PixelHeight/4;
+   for(int j=0;j<8;j++){
+    var piece=new CroppedBitmap(atlas,new Int32Rect(j%2*aw,j/2*ah,aw,ah));
+    piece.Freeze();labArt[j]=piece;
+   }
    var sheet=art["field-kit.png"];
    int sw=sheet.PixelWidth/3,sh=sheet.PixelHeight/2;
    for(int i=0;i<6;i++){
@@ -115,7 +121,7 @@ namespace BattleClones {
   void Tick(){
    var now=DateTime.UtcNow;
    if(notice!=""&&now>noticeEnd){notice="";InvalidateVisual();}
-   if(!Scene&&(game.alerts.Count>0||banner!=null||S.units.Any(u=>u.burn>0&&u.Ready&&!u.unseen)))InvalidateVisual();
+   if(!Scene&&(game.alerts.Count>0||banner!=null||B.activeFire>0||S.units.Any(u=>u.burn>0&&u.Ready&&!u.unseen)))InvalidateVisual();
    if(flash!=null){if(now>flashEnd)flash=null;InvalidateVisual();}
    if(paused||Scene||modal!=""||S.phase!="pack"||now<next)return;
    EnemyStep();next=now.AddMilliseconds(fast?120:unknownHit?1250:flash==null?320:flash.weapon==null?duration+70:1280);
@@ -218,7 +224,7 @@ namespace BattleClones {
    if(!order.Valid){pending=null;Notify(order.error);return;}
    pending=order;
   }
-  string AutoFire(){return game.kit.weapons[U.Gun.id].aimOnly?"Aim":kitBurst()?"Burst":"Fire";}
+  string AutoFire(){return U.Gun.id=="grenadier"?"Launch":game.kit.weapons[U.Gun.id].aimOnly?"Aim":kitBurst()?"Burst":"Fire";}
   bool kitBurst(){return game.kit.weapons[U.Gun.id].burst>0&&U.Gun.rounds>=game.kit.weapons[U.Gun.id].burst;}
   void ChangeZoom(double ratio){
    double x=(pointer.X-bw/2)/cell,y=(pointer.Y-58-bh/2)/cell;
