@@ -56,7 +56,7 @@ namespace BattleClones {
     Image("title.png",55,48,340,30.8);Txt("2",405,42,35,amber,"title");
     Txt("UCMC    /    MENTOR-CLASS STRIKE SHIP     +     "+O.ship.ToUpperInvariant(),56,101,16,white,"mono");
     double baseY=H-435;
-    Box(58,baseY,50,4,red);Txt("5.2   POWERED INFANTRY    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
+    Box(58,baseY,50,4,red);Txt("5.3   HEAVY METAL    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
     Txt("FRONTIER",51,baseY+53,91,white,"title");Txt("PATROL",51,baseY+139,91,white,"title");
     Txt("Twenty assignments. Six clone lines. One ride home.",60,baseY+242,19,white,"normal",570,false,true);
     Button(60,H-106,219,54,"NEW CAMPAIGN   ›",Proceed,true);
@@ -112,8 +112,12 @@ namespace BattleClones {
   void Loadout(){
    double x=W-428;
    Cover("clonegearingup.jpg",x,68,428,222);Shade(x,195,428,95,"0011171C","FF11171C",90);
-   Txt(suitTrials?"SUIT TRIALS   /   DROP MANIFEST":"DROP MANIFEST",32,94,30,white,"title");
-   Txt(suitTrials?"Choose any two suits under Armour. The trial uses a separate checkpoint.":game.Field?"Select a soldier to review weapons, armour, grenades and auxiliary gear.":"Choose 4–6 clones. Select the Tech to swap the kit for a sentry.",33,137,16,soft,"normal");
+   Txt(suitTrials?"SUIT TRIALS":"DROP MANIFEST",32,94,30,white,"title");
+   if(game.Field&&(game.Online(Game.Vehicles)||O.job.issued)){
+    string item=O.asset==""?"HEAVY SUPPORT":assetName[Array.IndexOf(Game.Assets,O.asset)].ToUpperInvariant()+"  /  "+game.AssetCost+" LP";
+    Button(x-478,87,259,44,item+"   ›",()=>ShowModal("motor"),false,"Requisition a vehicle or a battlemech",O.asset!="");
+   }
+   Txt(metalTrial&&O.number==1?"HEAVY TRIALS    /    "+Game.ContactName(O.job.heavy)+"    •    Select the hull above to change vehicle or target.":suitTrials?"Choose any two suits under Armour. The trial uses a separate checkpoint.":game.Field?"Select a soldier to review weapons, armour, grenades and auxiliary gear.":"Choose 4–6 clones. Select the Tech to swap the kit for a sentry.",33,137,16,soft,"normal");
    int count=O.chosen.Count(z=>z);
    Txt(count+" / 6   ASSIGNED",x-191,106,18,count>=4?mint:red,"mono");
    for(int i=0;i<6;i++){
@@ -164,7 +168,7 @@ namespace BattleClones {
    }
    Line(30,H-105,W-30,H-105,line);
    Button(30,H-81,113,46,"BRIEFING",()=>O.screen="brief");Button(153,H-81,108,46,"CREW",()=>O.screen="bay");
-   Txt("CREW "+game.Fee+"   +   KIT "+(game.Price-game.Fee)+" LP    /    "+(O.lp-game.Price)+" LEFT    /    "+count*3+" SP",283,H-70,17,mint,"mono");
+   Txt("CREW "+game.Fee+"  +  KIT "+(game.Price-game.Fee-game.AssetCost)+(game.AssetCost>0?"  +  HULL "+game.AssetCost:"")+" LP    /    "+(O.lp-game.Price)+" LEFT    /    "+count*3+" SP",283,H-70,17,mint,"mono");
    Button(W-330,H-85,293,51,"CONFIRM MANIFEST   ›",Proceed,count>=4);
   }
   void Debrief(){

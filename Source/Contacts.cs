@@ -4,12 +4,13 @@ using System.Collections.Generic;
 namespace BattleClones {
  public partial class Game {
   public static readonly string[][] Families={
-   new[]{"Canine","Raptor","Brute","Marksman","Behemoth","Vitarch"},
-   new[]{"Drone","Purifier","Fabricator","Assassin","Suppressor","Nexus","ShockTank"},
-   new[]{"Thrall","Wight","Hound","Blight","Weaver","Shaper"},
-   new[]{"Spider","Pede","Stalker","Spitter","Tank","Queen"}};
+   new[]{"Canine","Raptor","Brute","Marksman","Behemoth","Vitarch","Crab","SiegeBeast","Warframe"},
+   new[]{"Drone","Purifier","Fabricator","Assassin","Suppressor","Nexus","Scorcher","ShockTank","SiegeWalker"},
+   new[]{"Thrall","Wight","Hound","Blight","Weaver","Shaper","Choir","Engine","Colossus"},
+   new[]{"Spider","Pede","Stalker","Spitter","Tank","Queen","Guard","Titan","Matriarch"}};
   public static string[] Family(string faction){return Families[Array.IndexOf(new[]{"Remade","Convergence","Lamentarii","Star Spiders"},faction)];}
   public static readonly Dictionary<string,string> Names=new Dictionary<string,string>{
+   {"MBT","UCMC Battle Tank"},{"Manticore","Manticore"},{"Goliath","Goliath"},{"SiegeWalker","NEXUS Siege Walker"},{"Titan","Titan Tank Bug"},{"Matriarch","Star Spider Queen"},{"SiegeBeast","Siege Behemoth"},{"Warframe","Vitarch Warframe"},{"Engine","Corpse Engine"},{"Colossus","Ossuary Colossus"},{"Crab","Crabomination"},{"Guard","Brood Guardian"},{"Scorcher","Purifier Scorcher"},{"Choir","Chorister"},{"APC","UCMC Combat APC"},
    {"ShockTank","NEXUS Shock Tank"},{"Spider","Star Spider"},{"Pede","Arachnopede"},{"Vitarch","Vitarch Overseer"},{"Purifier","Purifier Soldier"},{"Canine","Remade Canine"},{"Raptor","Remade Raptor"},{"Behemoth","Remade Behemoth"},
    {"Tank","Tank Bug"},{"Spitter","Spitter"},{"Stalker","Stalker"},{"Queen","Brood Mother"},{"Brute","Remade Brute"},{"Marksman","Remade Marksman"},{"Drone","Security Drone"},{"Assassin","Purifier Assassin"},{"Fabricator","Fabricator Drone"},{"Suppressor","Suppression Automaton"},{"Nexus","NEXUS Exterminator"},{"Thrall","Thrall"},{"Hound","Bone Hound"},{"Blight","Blightbearer"},{"Weaver","Fleshweaver"},{"Shaper","Lamentarii Shaper"}
   };
@@ -84,6 +85,7 @@ namespace BattleClones {
    z.ap--;Log(z.name+" • "+key+" • "+a.name);return new Order{actor=z,target=a,from=z.pos,cell=a.pos,key=key};
   }
   public static readonly Dictionary<string,int> Reach=new Dictionary<string,int>{
+   {"Crab",5},{"Scorcher",6},{"Guard",3},{"Choir",10},{"Titan",10},{"Matriarch",12},{"SiegeBeast",1},{"Warframe",14},{"Engine",20},{"Colossus",1},{"SiegeWalker",40},
    {"Tank",8},{"Spitter",10},{"Marksman",19},{"Drone",15},{"Assassin",12},{"Suppressor",14},{"Nexus",16},{"Shaper",12},{"Blight",6}};
   Order Variant(Unit z,List<Unit> live){
    string r=z.role;int range;if(!Reach.TryGetValue(r,out range))range=1;
@@ -100,7 +102,7 @@ namespace BattleClones {
     int n=Test(z,z.stats["Combat"]+(r=="Assassin"&&z.mark==a.id?1:0)-(close?0:sight),key)-(a.dodge<0?0:a.dodge);a.dodge=-1;
     if(n<1)continue;
     bool stun=key=="Stun beam";
-    int raw=r=="Tank"&&close?Die()+Die():Die(stun||close&&r!="Brute"||r=="Blight"?3:6)+n;
+    int raw=(r=="Tank"&&close?Die()+Die():Die(stun||close&&r!="Brute"||r=="Blight"?3:6))+Extra(n);
     Damage(a,stun?Math.Min(a.hp-1,raw):raw,z,key=="Laser blade");
     if(!a.Ready||a.Sentry||a.Vehicle)continue;
     if(r=="Shaper")Stress(a);

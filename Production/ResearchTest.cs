@@ -4,14 +4,14 @@ using BattleClones;
 partial class Functional {
  static void Applied(){
   Check(Enumerable.Range(1,100).Count(n=>Game.AdvanceCount(0,n)==2)==15&&Game.AdvanceCount(3,15)==2&&Game.AdvanceCount(3,16)==1,"Double breakthrough on exactly 15 of 100 results");
-  Check(Game.AdvanceCount(6,15)==1&&Game.AdvanceCount(7,1)==0,"Breakthrough never exceeds final project");
+  Check(Game.AdvanceCount(8,15)==1&&Game.AdvanceCount(9,1)==0,"Breakthrough never exceeds final project");
   var g=Create(2);var a=Landing(g);g.J.data=a.pos;g.Act(g.Preview(a,"Plans",a.pos));int bank=g.Op.lp;
   Check(g.T.research==0&&g.Op.researchRoll==0,"Carrying the data alone does not roll or unlock anything");
   Return(g);g.RecoverPlans(true);
   Check(g.Op.delivered&&g.Op.discoveriesMade==2&&g.T.research==2&&g.Op.researchRoll==11&&g.Op.lp==bank,"Seed 2 delivers two consecutive projects once at no cost");
   Check(g.Dock()&&g.AntiIssue&&g.CanRocket&&!g.Online(Game.Energy),"Both projects active at next briefing");
-  g=Create(2);g.T.research=6;a=Landing(g);g.J.data=a.pos;g.TakeCache(a,true);Return(g);
-  Check(g.Op.discoveriesMade==1&&g.T.research==7&&g.Dock()&&g.J.data==-1&&g.FindPlans()<0,"Last project caps a double and removes future data");
+  g=Create(2);g.T.research=8;a=Landing(g);g.J.data=a.pos;g.TakeCache(a,true);Return(g);
+  Check(g.Op.discoveriesMade==1&&g.T.research==9&&g.Dock()&&g.J.data==-1&&g.FindPlans()<0,"Last project caps a double and removes future data");
   g=Create(2);a=Landing(g);g.J.data=a.pos;g.TakeCache(a,true);g.Op.triggered=false;g.Resolve(false);
   Check(!g.Op.delivered&&g.Op.evac.Contains(a.id)&&g.T.research==0&&g.Op.researchRoll==0,"Withdrawal does not grant research even with the carrier");
   g=Create();g.J.next=g.T.route.First(j=>j.next!=null).next;a=Landing(g);g.J.data=a.pos;g.TakeCache(a,true);Return(g);

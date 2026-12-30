@@ -39,7 +39,7 @@ namespace BattleClones {
     k.gel=r.gel;k.loaded=r.primary=="rifle"?Math.Min(2,r.grenades):0;k.frags=r.grenades-k.loaded;
    }
    if(u.Vehicle){
-    u.enemy=role!="APC";
+    u.enemy=!Assets.Contains(role);
     u.kit.guns=new[]{new Gun{id=r.primary,rounds=kit.weapons[r.primary].capacity},new Gun{id=r.secondary,rounds=kit.weapons[r.secondary].capacity}};
    }
    s.units.Add(u);return u;
@@ -71,28 +71,28 @@ namespace BattleClones {
    if(p<0)yield break;
    foreach(var u in s.units)if(!u.dead&&!u.Mounted&&u.buried==0&&b.Cells(u,u.pos).Any(x=>b.D(x,p)<=radius&&b.Physical(p,x)>=0))yield return u;
   }
-  public static bool Immediate(string key){return new[]{"Inject","Cloak","Shield","Board","Driver","Gunner","Patch","Extinguish","Hold","Release","Sabotage","Cut link","Hide","Search","Cool","Scan","Boost","Dodge","Reload","Switch","Stand","Load tube"}.Contains(key);}
+  public static bool Immediate(string key){return new[]{"Inject","Cloak","Shield","Board","Driver","Gunner","Patch","Extinguish","Hold","Release","Sabotage","Cut link","Breech","Search","Cool","Scan","Boost","Dodge","Reload","Switch","Stand","Load tube"}.Contains(key);}
   public static bool Walk(string key){return key=="Move"||key=="Break"||key=="Force"||key=="Sneak";}
   public static bool Explosive(string key){return key=="Missile"||key=="Throw"||key=="Launch"||key=="LATW";}
   public static int Cost(Unit u,Role r,string key){
    if(key=="Inject"||key=="Boost"||key=="Release"||key=="Hold")return 0;
    if(key=="Cut link"||key=="Sabotage"&&(u.Gun.id=="sniper"||u.Gun.id=="amr"))return 2;
-   if(key=="Patch"||key=="Plans")return 2;
+   if(key=="Breech"||key=="Patch"||key=="Plans")return 2;
    if(key=="Set up"||key=="Pack up")return u.fieldAction?1:2;
    if(key=="Stimgel")return r.healAP;
    if(key=="Reload"&&u.Gun.id!="grenadier"&&u.Has("Rapid Reload"))return 1;
-   return new[]{"Disable","Download","Strike","LATW","Aim","Reload","Stabilize","Force","Switch","Load tube"}.Contains(key)?2:1;
+   return new[]{"Disable","Download","Strike","LATW","Aim","Reload","Stabilize","Force","Load tube"}.Contains(key)?2:1;
   }
   public string[] Menu(Unit u){
    if(u.Mounted)return Stations(u);
    var a=new List<string>();var gun=kit.weapons[u.Gun.id];
    var hull=APC;
    if(hull!=null&&hull.Ready&&b.Adj(u,u.pos,hull)&&!u.prone){
-    if(!u.frame&&u.burn==0&&!Engaged(u))a.Add("Board");
+    if(!u.frame&&u.burn==0&&!Engaged(u)&&Vacancy(hull))a.Add("Board");
     if(CanPatch(u,hull))a.Add("Patch");
    }
    if(Field){
-    if(!u.cloaked&&!Engaged(u))a.Add("Hide");if(!u.kit.tracker)a.Add("Search");
+    if(!u.kit.tracker)a.Add("Search");
     if(u.kit.smoke>0)a.Add("Smoke");
     if(AtLink(u))a.Add("Cut link");
     if(LinkLive&&u.Gun.id!="grenadier")a.Add("Sabotage");
@@ -149,7 +149,7 @@ namespace BattleClones {
     }
     if((key=="Hold"||key=="Release")&&u.ap==0)return o.No("Select a ready operator");
     if(key=="Hold"||key=="Release")o.info=key=="Hold"?"Sentries hold fire":"Weapons free from the first combat round";
-    if(key=="Hide"){if(!CanHide(u))return o.No("Break sight or find cover");o.pool=SneakDice(u,u.pos,false);o.info="Lose pursuers in cover";}
+
     if(key=="Extinguish"){o.pool=FireControl(u);o.info=o.pool+"d6 Control • end Burning on success";}
     if(key=="Search"){o.pool=Detection(u);o.info="Look for hidden contacts within 8";}
     if(key=="Cut link"){o.pool=u.stats["Control"]+r.tech-Penalty(u)+(u.kit.gear=="Tech kit"?1:0)+(u.Has("Tech Savvy")?1:0);o.info="Disable "+LinkName+" • need "+Need;if(o.pool<Need)return o.No("Insufficient Control");}
@@ -191,6 +191,10 @@ namespace BattleClones {
    if(Walk(key)){
     if(u.prone)return o.No("Stand up first");
     if(!u.enemy&&Engaged(u)&&key=="Move")return o.No("Disengage first");
+    if(key=="Sneak"&&p==u.pos&&Field){
+     if(!CanHide(u)||u.cloaked)return o.No("Move into cover or break sight first");
+     o.path.Add(p);o.info="Hide here • "+SneakDice(u,p,true)+"d6 stealth";return o;
+    }
     if(b.Fit(u,p,!u.enemy)==0||p==u.pos)return o.No("Occupied or blocked");
     int limit=key=="Sneak"?SneakRange(u):Stride(u);var route=routes??b.Paths(u,limit,!u.enemy);o.path=route.Path(p);
     if(o.path.Count==0||route.cost[p]>limit)return o.No("Beyond movement allowance");
@@ -212,7 +216,7 @@ namespace BattleClones {
     if(key!="Dispense"&&k.gel==0)return o.No("Out of Stimgel");
     if(key=="Stabilize"){
      if(v.hp!=0)return o.No("Target must be bleeding");
-     o.pool=u.stats["Control"]+r.aid-Penalty(u)+(u.rig==Rig.Medic?1:0);o.info=o.pool+"d6 Control"+(u.rig==Rig.Medic?" (scanner +1)":"")+" • restore 1 HP, prone + stunned";
+     o.pool=u.stats["Control"]+r.aid-Penalty(u)+(u.rig==Rig.Medic?1:0);o.info=o.pool+"d6 Control"+(u.rig==Rig.Medic?" (scanner +1)":"")+" • 1 HP, fire out, prone + stunned";
     }else{
      if(!v.Ready)return o.No("Use Stabilize for bleeding");
      if(v.hp>=v.max)return o.No("Already at full health");
@@ -257,14 +261,14 @@ namespace BattleClones {
     o.Mod(-o.cover,"cover");
     if(key=="Aim"){o.Mod(1,"aim");if(u.rig==Rig.Shadow)o.Mod(1,"targeting");if(o.weapon=="sniper")o.Mod(1,"scope");}
    }
-   if(!frag)o.info=w.dice+"d"+w.sides+(w.aimOnly?" + 3 per success":" + successes");
-   if(o.weapon=="plasma")o.info="d3 + hits • ignores armour • Control or burn";
-   if(o.weapon=="blaster")o.info="d6 + hits • no position reveal";
-   if(o.weapon=="amr")o.info="T2 • d6+2 + hits";
+   if(!frag)o.info=w.dice+"d"+w.sides+(o.weapon=="sniper"?" +3 per extra":" + extras");
+   if(o.weapon=="plasma")o.info="d3 + extras • ignores armour • Control or burn";
+   if(o.weapon=="blaster")o.info="d6 + extras • no position reveal";
+   if(o.weapon=="amr")o.info="T2 • d6+2 + extras";
    if(w.tier>1&&(v==null||v.tier<2))o.Mod(-1,"vs T1");
    if(w.tier==2&&!frag&&v.tier==1)o.info+=" • ×2 bypass";
    if(w.tier==1&&!frag&&v.tier==2)o.info+=" • ½ vs hull";
-   if(o.weapon=="psycho")o.info="d6+1 + hits • ignite"+(o.range==1?" • DOUBLE":"");
+   if(o.weapon=="psycho")o.info="d6+1 + extras • ignite"+(o.range==1?" • DOUBLE":"");
    if(!u.enemy&&!frag&&!melee&&k.silenced&&k.slot==0&&u.role!="Sniper")o.info=w.dice+"d"+w.sides+" suppressed";
    if(o.pool<=0)return o.No("Zero dice • impossible");
    return o;

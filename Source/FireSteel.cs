@@ -45,12 +45,14 @@ namespace BattleClones {
     int cover=fire?0:b.Cells(v,v.pos).Where(o.cone.Contains).Min(q=>Math.Max(0,b.Physical(u.pos,q)));
     int hits=Hits(dice.Take(Math.Max(0,dice.Length-cover)).ToArray())-Math.Max(0,v.dodge);v.dodge=-1;
     if(hits<=0){if(!v.unseen)Log(v.name+" • missed");continue;}
-    Damage(v,DamageRoll(kit.weapons[o.weapon],hits),u,false,fire);
+    Damage(v,DamageRoll(kit.weapons[o.weapon],Extra(hits)),u,false,fire);
     if(!v.Ready||v.Sentry||v.Vehicle)continue;
     if(fire)Ignite(v,u,true);
     else if(Test(v,FireControl(v),"Resist push",false)==0)Knockback(u,v,1);
    }
-   if(LinkLive&&o.cone.Contains(J.relay)&&Hits(dice)>0)HitLink(DamageRoll(kit.weapons[o.weapon],Hits(dice)));
+   if(LinkLive&&o.cone.Contains(J.relay)){
+    int linkHits=Hits(dice);if(linkHits>0)HitLink(DamageRoll(kit.weapons[o.weapon],Extra(linkHits)));
+   }
   }
   // Fire belongs to the current board. A new board (including a transfer)
   // starts clean. The owner of each square supplies damage credit.
@@ -106,14 +108,15 @@ namespace BattleClones {
    if(Test(v,FireControl(v),"Resist ignition",false)>0)return;
    v.burn=1;v.igniter=u.id;v.cauterized=flame;Log(v.name+" • Burning");
   }
+  void ClearFire(Unit v){v.burn=0;v.igniter=null;v.cauterized=false;}
   void Douse(Unit v){
    if(Test(v,FireControl(v),"Extinguish",false)==0)return;
-   v.burn=0;v.igniter=null;v.cauterized=false;Log(v.name+" • fire out");
+   ClearFire(v);Log(v.name+" • fire out");
   }
   void Scorch(Unit v){
    var source=string.IsNullOrEmpty(v.igniter)?null:s.units.FirstOrDefault(t=>t.id==v.igniter);
    Log("Burning • "+v.name);Damage(v,Die(3),source,true,v.cauterized,attack:false);
-   if(!v.Ready){v.burn=0;v.igniter=null;v.cauterized=false;}
+   if(!v.Ready){ClearFire(v);}
   }
  }
 }

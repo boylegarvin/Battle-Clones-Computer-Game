@@ -45,7 +45,7 @@ namespace BattleClones {
     var img=new BitmapImage();img.BeginInit();img.CacheOption=BitmapCacheOption.OnLoad;if(name=="APC.png"||name=="ShockTank.png")img.DecodePixelWidth=384;
     img.UriSource=new Uri(Path.Combine(Files.Root,"Assets",name));img.EndInit();img.Freeze();art[name]=img;
    }
-   LoadFrames();
+   LoadFrames();MetalArt();
    var atlas=art["research.png"];
    int aw=atlas.PixelWidth/2,ah=atlas.PixelHeight/4;
    for(int j=0;j<8;j++){
@@ -66,7 +66,7 @@ namespace BattleClones {
    timer.Tick+=(o,e)=>Tick();if(!testing)timer.Start();
   }
   void New(int seed=0){
-   game.alerts.Clear();Files.Tutorial(false);focusName=-1;fast=paused=false;game.Fresh(seed==0?new Random().Next(1,100000000):seed);game.AttachTour();bio=0;page=ledgerPage=0;
+   suitTrials=metalTrial=false;game.alerts.Clear();Files.Tutorial(false);focusName=-1;fast=paused=false;game.Fresh(seed==0?new Random().Next(1,100000000):seed);game.AttachTour();bio=0;page=ledgerPage=0;
    modal="";flash=null;notice="";Home();Select(0);
   }
   void Home(){banner=null;zoom=game.Field?.54:game.Inside?.835:game.ReturnDrop?.80:.88;cx=game.Inside?16:18;cy=game.Field?13.4:game.Inside?10.65:game.ReturnDrop?14.75:15.52;InvalidateVisual();}
@@ -150,7 +150,7 @@ namespace BattleClones {
    tracers=new Order[0];if(fast)return;
    flash=o;
    bool distant=o.actor.enemy&&o.weapon==null&&game.Field&&game.Squad.Where(v=>v.Ready).All(v=>game.Distance(v,o.actor)>8);
-   duration=o.actor.enemy?(o.weapon==null?(distant?270:660):1060):o.key=="Jet"?730:o.weapon=="flamer"?740:o.weapon=="psycho"&&o.ammo>1?540:400;flashEnd=DateTime.UtcNow.AddMilliseconds(duration);
+   duration=o.actor.enemy?(o.weapon==null?(distant?270:660):1060):o.weapon=="rail"||o.weapon=="pods"||o.weapon=="rack"?790:o.key=="Jet"?730:o.weapon=="flamer"?740:o.weapon=="psycho"&&o.ammo>1?540:400;flashEnd=DateTime.UtcNow.AddMilliseconds(duration);
    if(o.actor.enemy&&!new Rect(15,75,bw-30,bh-22).Contains(Center(o.cell))){
     cx=o.cell%B.W+.5;cy=o.cell/B.W+.5;
    }
@@ -161,7 +161,7 @@ namespace BattleClones {
   }
   void Choose(string key){
    if(!ours||!U.Ready){Notify("Select an active clone");return;}
-   if(U.Mounted&&!Game.CrewAction(key)){Notify("Exit the APC first");return;}
+   if(U.Mounted&&!Game.CrewAction(key)){Notify("Exit the hull first");return;}
    notice="";pending=null;mode=key;paths=key=="Drive"?B.Paths(game.APC,game.Stride(game.APC)):Game.Walk(key)?B.Paths(U,key=="Sneak"?game.SneakRange(U):game.Stride(U),true):null;
    if(Game.Immediate(key)||(game.Special(key)&&key!="Strike")){
     var o=game.Preview(U,key,U.pos);if(o.Valid)pending=o;else {Notify(o.error);Select(S.selected);}
@@ -177,7 +177,7 @@ namespace BattleClones {
    if(!(Game.Walk(o.key)||o.key=="Drive"||o.key=="Jet")||o.actor.pos==o.cell){Animate(o);Effects(o);}int index=S.selected;
    if(U.ap==0||!U.Ready){int i=S.units.FindIndex(x=>x.ap>0&&!x.enemy&&x.Ready);if(i>=0)index=i;}
    Select(index);
-   if(ours&&U==o.actor&&U.ap>0&&new[]{"Salvo","Cannon","Burst","Fire","Knife","Plasma"}.Contains(o.key))Choose(o.key);
+   if(ours&&U==o.actor&&U.ap>0&&game.Menu(U).Contains(o.key)&&new[]{"Salvo","Cannon","Burst","Fire","Knife","Plasma"}.Contains(o.key))Choose(o.key);
    if(O.paid||game.BossStage&&deploy)Save("auto");
   }
   void ShowModal(string key){modal=key;scroll=0;InvalidateVisual();}
@@ -209,13 +209,13 @@ namespace BattleClones {
     else {Notify(v.name+" • "+v.hp+" HP • "+v.Gun.rounds+" rounds • range 12");return;}
    }
    if(v!=null&&!v.enemy&&v.Vehicle&&!ally&&mode!="Drive"&&!Game.Explosive(mode)&&mode!="Smoke"&&!game.ConeOrder(U,mode)){
-    if(!v.Ready){Notify("Disabled APC • wreck blocks movement");return;}
+    if(!v.Ready){Notify("Disabled hull • wreck blocks movement");return;}
     if(ours&&game.Menu(U).Contains("Board")){Choose("Board");return;}
     var driver=game.Crew("Driver")??game.Crew("Gunner");
-    if(ours&&driver!=null)Select(S.units.IndexOf(driver));else Notify("APC • select a clone beside the hull to board");
+    if(ours&&driver!=null)Select(S.units.IndexOf(driver));else Notify("Vehicle • select a clone beside the hull to board");
     return;
    }
-   if(v!=null&&!v.enemy&&!v.Vehicle&&!v.Sentry&&!ally&&mode!="Smoke"&&!game.ConeOrder(U,mode)&&!Game.Explosive(mode)&&S.phase!="pack"){Select(S.units.IndexOf(v));return;}
+   if(v!=null&&!v.enemy&&!v.Vehicle&&!v.Sentry&&!ally&&!(v==U&&mode=="Sneak")&&mode!="Smoke"&&!game.ConeOrder(U,mode)&&!Game.Explosive(mode)&&S.phase!="pack"){Select(S.units.IndexOf(v));return;}
    if(ours&&game.Special(mode)&&mode!="Strike"){Choose(mode);return;}
    if(deploy){if(!game.Place(U,p))Notify("Place a clone in the highlighted landing zone");return;}
    if(!ours||U.ap==0){if(ours)Notify("Select a ready clone or end the turn");return;}
@@ -300,14 +300,17 @@ namespace BattleClones {
  }
  class App {
   [STAThread] public static int Main(string[] args){
+   bool metal=args.Length==1&&args[0]=="--metal-trials";
    bool trials=args.Length==1&&args[0]=="--suit-trials";
    bool verify=args.Length==2&&args[0]=="--verify";
    try{
     if(verify){Files.Profile=Path.Combine(args[1],"sandbox");Directory.CreateDirectory(args[1]);}
+    if(metal)Files.Profile=Path.Combine(Files.Profile,"Heavy trials");
     if(trials)Files.Profile=Path.Combine(Files.Profile,"Suit trials");
     var app=new Application();
     var table=new Table(verify);var window=new Window{Title="Battle Clones 2    /    Frontier Patrol",Background=Brushes.Black,Content=table,
      MinWidth=960,MinHeight=585,Width=1366,Height=768,WindowStartupLocation=WindowStartupLocation.CenterScreen};
+    if(metal){window.Title+="    /    HEAVY TRIALS";table.MetalTrials();}
     if(trials){window.Title+="    /    SUIT TRIALS";table.SuitTrials();}
     if(!verify)window.WindowState=WindowState.Maximized;
     window.ContentRendered+=(o,e)=>{

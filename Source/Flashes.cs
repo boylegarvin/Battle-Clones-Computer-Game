@@ -31,6 +31,39 @@ namespace BattleClones {
   }
   bool WeaponFlash(Order o,Point a,Point v,double t){
    var rng=new Random(733);double unit=cell;
+   if(o.weapon=="rail"||o.weapon=="shockgun"){
+    string tint=o.weapon=="rail"?"75F6FF":"C39AFF";
+    Vector dir=v-a;if(dir.Length>0)dir.Normalize();Vector cross=new Vector(-dir.Y,dir.X);
+    Point head=a+(v-a)*Math.Min(1,t*3.8);
+    Line(a.X,a.Y,head.X,head.Y,"4848C7FF",12);
+    Line(a.X,a.Y,head.X,head.Y,tint,4);
+    Line(a.X,a.Y,head.X,head.Y,white,1.7);
+    for(int k=0;k<9;k++){
+     Point p=a+(head-a)*((k+t)/9);double r=(.09+.21*t)*unit;
+     Line(p.X-cross.X*r,p.Y-cross.Y*r,p.X+cross.X*r,p.Y+cross.Y*r,tint,1.6);
+    }
+    if(t>.26)Oval(v.X,v.Y,unit*t,unit*t,"456D99DF",white,2);
+    return true;
+   }
+   if(o.weapon=="pods"||o.weapon=="rack"){
+    for(int k=0;k<o.ammo;k++){
+     double f=Math.Min(1,Math.Max(0,(t-k*.14)*1.8));
+     Point last=a;
+     for(int j=1;j<=18;j++){
+      double p=j*f/18;
+      Point cur=a+(v-a)*p;cur.Y-=unit*(k==0?2.1:1.25)*Math.Sin(Math.PI*p);
+      Line(last.X,last.Y,cur.X,cur.Y,j<16?"76CCD8DA":"FF8544",j<16?3:4);
+      last=cur;
+     }
+     Oval(last.X,last.Y,4,4,white,amber,1);
+     if(f==1){
+      double r=(t-.52)*unit*game.kit.weapons[o.weapon].blast;
+      Oval(v.X,v.Y,r,r,"88FF6B16",amber,3);
+      Oval(v.X,v.Y,r*.65,r*.65,"90FFBB58",white,1.5);
+     }
+    }
+    return true;
+   }
    if(o.key=="Shield"||o.key=="Cloak"||o.key=="Inject"||o.key=="Dispense"){
     bool heal=o.key=="Inject"||o.key=="Dispense";
     string tint=heal?mint:o.key=="Cloak"?"C89AFF":"85E1FF";

@@ -25,7 +25,7 @@ namespace BattleClones {
    return game.WaveSummary();
   }}
   string Intel{get{
-   if(O.job.tank>=0)return "Shock cannon hits can stun the crew. The tank can also fire one extra machine gun burst each round at movement ending within twelve squares. Target it with Salvo and the anti-materiel rifle.";
+   if(O.job.heavy!=null)return notes[O.job.heavy].Split('|')[1];
    if(O.job.enemies.Contains("Vitarch"))return "Vitarch Overseer. Mind Lash pierces armour. Break line of sight.";
    switch(O.job.faction){
     case "Convergence":return "Purifiers ignore cover with plasma. Damage them every round to stop self-repair.";
@@ -82,26 +82,14 @@ namespace BattleClones {
     string[] rows={"Successful drops     "+T.won+" × 5","Bonus objectives     "+bonus+" × 2","Original active lines     "+originals+" × 1","Bodies lost     −"+dead,"Spare bodies     "+T.spare+"     /     LP remaining     "+O.lp};
     for(int i=0;i<rows.Length;i++)Txt(rows[i],x,370+i*41,17,soft,"mono");
     int spent=T.labSpent+T.journal.Sum(e=>e.spent);
-    Txt("Issue + surgery   "+spent+" LP     /     Bodies used   "+(Dossier.spares-T.spare),x,578,16,mint);
+    Txt("Total spent   "+spent+" LP     /     Bodies used   "+(Dossier.spares-T.spare),x,578,16,mint);
     if(T.archive.Count>0)Button(x+232,607,206,38,"CONTACT FILES",()=>{contact=0;O.screen="contacts";});
     Button(x,607,218,38,"INDIVIDUAL EPILOGUES",()=>O.screen="muster");
     Button(x,H-86,218,46,"MEMORY WALL",()=>{page=T.journal.Count-1;O.screen="archive";});
     Button(x+235,H-86,255,46,"NEW WATCH",Proceed,true);return;
    }
    var j=O.job;
-   if(j.apc>=0){
-    double left=24,top=game.FindPlans()<0?139:235;
-    Box(left,top,406,190,"F20E171D",line);Box(left,top,4,190,mint);
-    Image("APC.png",left+12,top+14,100,69);
-    Image("ShockTank.png",left+12,top+97,100,69);
-    Txt("UCMC   /   COMBAT APC",left+119,top+12,16,mint,"title");
-    Txt("10 Hull   •   armour 2/6   •   drive 8",left+119,top+36,14,white);
-    Txt("Driver and gunner use their own AP.",left+119,top+57,14,soft);
-    Line(left+14,top+86,left+390,top+86,line);
-    Txt("NEXUS   /   SHOCK TANK",left+119,top+101,16,amber,"title");
-    Txt("18 Hull   •   armour 3/5   •   watch 12",left+119,top+125,14,white);
-    Txt("Free rifle and LATW on this drop.",left+119,top+146,14,soft);
-   }
+   HeavyBrief(j);
    Txt(drop&&!game.BossStage?Intel:j.hook,x,196,16,white,"normal",519,false,true);
    Txt(j.faction.ToUpperInvariant()+"   /   "+j.landing.ToUpperInvariant()+"   /   "+(Support?"ORBIT ONLINE":"BLACKOUT"),x,295,16,mint,"mono");
    Txt(game.TaskText,x,330,16,white,"normal",520,false,true);
@@ -113,7 +101,7 @@ namespace BattleClones {
     Txt("OPTIONAL   /   RESEARCH DATA",39,149,16,"CEABFF","mono");
     Txt("Spend 2 AP to collect. Win and extract the carrier. The LP cache is separate.",39,174,15,white,"normal",330,false,true);
    }
-   Txt(drop&&j.apc>=0?"Driver   /   "+game.DropCrew()[0].name+"     Gunner   /   "+game.DropCrew()[1].name+"\nUse Salvo against armour. Touch the mint zone with any part of the APC to extract everyone inside.":drop?"“"+LandingCall+"”":PriorVisit(),x,558,16,soft,"normal",510,false,true);
+   Txt(drop&&game.APC!=null?CrewBrief():drop?"“"+LandingCall+"”":PriorVisit(),x,558,16,soft,"normal",510,false,true);
    Button(x,H-87,252,47,drop?"LAND   ›":"SELECT SQUAD   ›",Proceed,true);
    if(!drop)Button(x+267,H-87,217,47,"CREW",()=>O.screen="bay");
   }

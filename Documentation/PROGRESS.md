@@ -1,7 +1,7 @@
-# Frontier Patrol 5.2
+# Frontier Patrol 5.3
 
-Powered Infantry completes the four battleframes in the base campaign. Battleframe Fabrication unlocks all four at once. Two pilots per outdoor drop are allowed. The Grunt, Shadow and Medic each cost 4 LP and the Starhammer costs 6 LP. The optional Suit Trials launcher provides immediate practice with a separate checkpoint.
+Heavy Metal keeps the twenty-mission patrol and the nine existing battlefields. Heavy Vehicles and Battlemechs are consecutive research projects after Battleframe Fabrication. The three launch options have separate checkpoints. The campaign begins with no research. Suit Trials and Heavy Trials start with nine projects.
 
-See [the rules](../RULES.md) for equipment and abilities, [the build notes](BUILD.md) for the implementation, and [the replay guide](TESTING.md) for test scenarios.
+See [the rules](../RULES.md) for deployment and tactical rulings, [the build notes](BUILD.md) for implementation and [the replay guide](TESTING.md) for reproducible checks.
 
-The APC and NEXUS Shock Tank retain their existing mission rules. Heavy vehicle and battlemech requisitions and additional Tier 2 enemies remain planned for Stage 5.3. The battlefield library and twenty-mission tour structure are unchanged.
+The next playtest should focus on the value of the four vehicles relative to additional infantry, the frequency of heavy contacts and the impact of the revised damage rule over a full watch.

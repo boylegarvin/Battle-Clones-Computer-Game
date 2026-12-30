@@ -64,12 +64,13 @@ namespace BattleClones {
    switch(feat){
     case "Quick Reflexes":return "+1 die to Dodge";
     case "Tough as Nails":return "+4 maximum HP";
+    case "Follow Through":return "Killing a target with Aim refunds 1 AP";
     case "Rapid Reload":return "Reload for 1 AP";
     case "Unshakable Will":return "+1 die to Stress and panic checks";
     case "Veteran of War":return "+2 Stress threshold";
     case "Burst Mastery":return "+1 extra die to Burst";
     case "Stealth Specialist":return "+1 die to stealth tests";
-    case "Stealth Master":return "+1 Sneak and Hide die • Sneak 4";
+    case "Stealth Master":return "+1 stealth die • Sneak 4";
     case "Alertness":return "+1 die to detect concealed enemies";
     case "Enhanced Detection":return "+1 die with a Motion Tracker";
     case "Tech Savvy":return "+1 die to technical Control";
@@ -90,8 +91,8 @@ namespace BattleClones {
      else Button(t,y+112,188,42,new[]{"COMBAT","CONTROL","COMMAND"}[i]+" +1",()=>dieChoice=n,false,"",dieChoice==i);
     }
     for(int i=0;i<options.Count;i++){
-     int n=i;double t=y+172+39*i;
-     Button(x+28,t,203,35,options[i],()=>featChoice=n,false,"",featChoice==i);
+     int n=i;double t=y+172+35*i;
+     Button(x+28,t,203,32,options[i],()=>featChoice=n,false,"",featChoice==i);
      Txt(Benefit(options[i]),x+253,t+6,16,soft,"normal");
     }
    }else{

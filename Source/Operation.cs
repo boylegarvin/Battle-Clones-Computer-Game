@@ -28,6 +28,7 @@ namespace BattleClones {
   public int voice,lp,allowance,spend,earned,download,core=-1,yardRounds,clock;
   public int strike=-1,due;
   public Job job;
+  public string asset="";
   public bool turret,signal,vault,locked,reinforced,triggered,cache,returned,paid,cleared;
   public bool[] chosen={true,true,true,true,false,false};
   public int[] extra=new int[6];
@@ -61,13 +62,13 @@ namespace BattleClones {
   }
   public int CostOf(int i){return (Field?(WeaponCost(i)+(Op.auto[i]||Op.grenadier[i]?1:0)+(Op.incendiary[i]?1:0)+(Op.shells[i]||Op.wraith[i]?1:0)+Rig.Cost[Op.frames[i]]):0)+AuxCost(i);}
   int AuxCost(int i){return Op.extra[i]==4?2:Op.extra[i]==3?(Field&&J.tank>=0?0:spec.rocketCost):Op.extra[i]==0?0:1;}
-  public int Price{get{return Fee+Enumerable.Range(0,6).Where(i=>Op.chosen[i]).Sum(i=>CostOf(i));}}
+  public int Price{get{return AssetCost+Fee+Enumerable.Range(0,6).Where(i=>Op.chosen[i]).Sum(i=>CostOf(i));}}
   public bool Prepare(){
    if(Field&&T.seats.Any(a=>a.line.level==1&&!ValidStats(a.line.stats)))return false;
    if(T!=null&&Enumerable.Range(0,6).Any(i=>Op.chosen[i]&&(T.seats[i].lost||Eligible(T.seats[i])||Op.extra[i]==3&&!CanRocket)))return false;
    if(Enumerable.Range(0,6).Any(i=>Op.extra[i]==4&&(!HasSentry(i)||!Op.chosen[i]||(T==null?spec.roster[i]:T.seats[i].line).role!="Tech")))return false;
    if(Field&&Enumerable.Range(0,6).Any(i=>Op.chosen[i]&&!IssueOK(i)))return false;
-   if(Field&&!ValidFrames())return false;
+   if(Field&&(!ValidFrames()||!CanAsset(Op.asset)))return false;
    if(Op.extra.Contains(2)||Op.locked||Op.chosen.Count(x=>x)<4||Price>Op.lp||Op.extra.Count(z=>z==3)>spec.rocketLimit)return false;
    s.units.Clear();
    for(int i=0;i<6;i++)if(Op.chosen[i]){

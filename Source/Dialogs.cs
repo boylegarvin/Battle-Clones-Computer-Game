@@ -13,12 +13,12 @@ namespace BattleClones {
    Txt("ISSUE PER DROP    /    "+O.lp+" LP AVAILABLE",x+24,y+61,15,mint,"mono");
    var choices=new[]{"","alt","shotgun","flamer","psycho","amr"};
    var labels=new[]{game.kit.weapons[game.kit.roles[l.role].primary].name,heavy?"Heavy beam laser":"Laser carbine","Combat shotgun","Flamer","Psycho Incendiary Auto Shotgun","Anti-materiel rifle    /    T2"};
-   var detail=new[]{heavy?"16 squares • 64 rounds • 2d6 and burst":sniper?"30 squares • aimed fire • +3 per success":"16 squares • 36 rounds • burst and grenade tube",
+   var detail=new[]{heavy?"16 squares • 64 rounds • 2d6 and burst":sniper?"30 squares • aimed fire • +3 per extra":"16 squares • 36 rounds • burst and grenade tube",
     heavy?"30 squares • pierces armour • misses overheat":"20 squares • silent • extra die on Aim",
     "6 squares • 8 shells • Spread pushes targets back one square",
     "6 squares • 10 fuel • ignores cover • cauterizes Star Spiders",
     "12 squares • 18 shells • incendiary burst • double at one square",
-    "Aim only • 40 sq • 5 rounds • d6+2 + hits • −1 die unless Heavy"};
+    "Aim only • 40 sq • 5 rounds • d6+2 + extras • −1 die unless Heavy"};
    for(int i=0;i<choices.Length;i++){
     if(i==1&&sniper)continue;
     int n=i;double t=y+102+(i-(sniper&&i>1?1:0))*79;
@@ -36,6 +36,7 @@ namespace BattleClones {
    if(modal=="armoury"){Armoury();return;}
    if(modal=="initiative"||modal=="audio"){PlaybackPanel();return;}
    if(modal=="incident"){IncidentView();return;}
+   if(modal=="motor"){MotorPool();return;}
    if(modal=="equipment"){EquipmentChoices();return;}
    if(modal=="saveError"){
     Box(0,0,W,H,"DA070C10");double left=W/2-280,top=H/2-133;Box(left,top,560,266,panel,line);
@@ -70,11 +71,11 @@ namespace BattleClones {
     string[] topics={"01   /   COMMAND","02   /   FIRE","03   /   COVER","04   /   GRENADES","05   /   AMMO","06   /   RESCUE","07   /   CONTROLS"};
     string[] body={
      "Use Orders for mission actions. Each clone gets two actions. Select a portrait or press 1–6. Choose an order and a square. Confirm with another click or Enter. Right-click or Esc cancels.",
-     "Roll Combat. Each 5 or 6 adds 1 damage. No successes means a miss. Burst adds a die. Check the ammo cost. Aim spends two actions for +1 die. Assault clones reroll failed attacks once per level.",
+     "Roll Combat. The first 5 or 6 hits. Each extra adds 1 damage. Burst adds one die. Aim costs 2 AP for +1 die. Follow Through refunds 1 AP on an Aim kill. Switch costs 1 AP.",
      "Solid machinery blocks movement and fire. Amber marks low cover (−1 die). Slashes mark slow ground. Fences also conceal (−1 die). Move up to six, with no diagonal corner cuts.",
      "Throw up to 12 squares (−1 die past 6). Launch up to 20 by rifle or 12 by pistol. Blast radius 3. Incendiaries leave fire for d3 rounds. Each full set of three costs 1 LP at debrief.",
      "Pick frag or incendiary for the whole allocation. A grenade pistol takes one first, then the rifle takes up to two. Throw loose rounds or reload for 2 AP. Smoke is separate.",
-     "At zero HP, rescue before End turn or risk death on 1–3. Stabilize costs two AP and one gel. Roll Control next to the casualty. Stimgel heals conscious clones for 1d6+3 HP (+5 with Field Medic).",
+     "At zero HP, rescue before End turn or risk death on 1–3. Stabilize for 2 AP and one gel. A Control success puts out flames. Stimgel heals conscious clones for 1d6+3 HP (+5 with Field Medic).",
      "Drag to pan. Wheel to zoom. C centers, G toggles grid, L opens the log. Tab cycles clones. F5 saves and F9 restores between maps. Space toggles fast turns. Click Orders for objectives."
     };
     if(infiltration){
@@ -85,7 +86,7 @@ namespace BattleClones {
       "A hidden opening shot takes initiative unless heightened senses force a Command roll. The shot uses combat AP. If the enemy wins, the shot is held. Confirm before they act.",
       "N previews normal hearing in amber. Ordinary movement carries 5, Tortoise 7. Walls cost 5. Canines hear two farther. Bursts carry 16, blasts 24. Suppressors lose bonus damage except on Snipers.",
       "Dots are unaware, ? suspicious, ! alerted. A lone ? marks old intel. Search 8 squares for 1 AP. A tracker replaces Search with Scan (12). One success detects, two count and three locate. Buried targets must surface.",
-      "Smoke screens block sight beyond adjacency for 2–4 rounds. Hide in cover or break sight and relocate. Exposed means tracked by an observer. Concealed means contact was lost. Guards investigate your last location.",
+      "Smoke screens block sight beyond adjacency for 2–4 rounds. Sneak into cover or choose Sneak and tap your own square in cover to hide. Exposed means tracked by an observer. Concealed means contact was lost. Guards investigate your last location.",
       "Patrol, Alarm and SOS can all arrive. Marked salvage stops only the patrol. Alarm brings backup two rounds after detection or loud fire. Stop the SOS caller or destroy its link before it sends."
      };
     }
@@ -102,20 +103,20 @@ namespace BattleClones {
     if(scroll==3){
      topics=new[]{"01   /   CREW","02   /   DRIVE","03   /   CANNON","04   /   TIER 2","05   /   NEXUS","06   /   REPAIR","07   /   EVAC"};
      body=new[]{
-      "At deployment, select a clone and click Drive or Gun to change the crew. On foot, Board beside the APC for 1 AP. Exit to a clear square for 1 AP. Battleframes stay outside.",
-      "The driver moves the 3 × 2 APC up to eight squares for 1 AP. Pick its top left corner. Rough ground costs double and needs a Control success. Driving and firing raise the alarm.",
-      "Use the gunner’s Combat. Cannon fires once at range 20. Salvo uses six rounds for +1 die. Both cost 1 AP. There are 72 rounds. Use a free station for 1 AP after another clone leaves.",
+      "Project 08 unlocks tanks and APCs. Project 09 unlocks walkers. Pick one hull on a cleared drop. Assign pilot or crew before landing. Battleframes stay outside.",
+      "Drive for 1 AP. Choose the top left of the hull. Rough terrain needs Control unless piloting a walker. Driving and firing raise alarms. Board or Exit for 1 AP.",
+      "Gunners use Combat. Walker pilots also fire. Shock and Rockets fire once a round. Railguns must cycle for 2 AP. Coax and Salvo spend six rounds for +1 die.",
       "The autocannon, LATW and anti-materiel rifle are T2. Against infantry, lose a die but double damage and ignore armour. Against vehicles, halve T1 damage before armour. The rifle needs Aim.",
       "Armour 3/5 blocks all damage on 5–6 and absorbs three otherwise. Shock hits can stun the crew. The coaxial MG reacts once each round to movement ending within twelve squares.",
       "APC armour is 2/6. A Tech aboard or adjacent can Patch once per drop for 2 AP. Each success restores d6 Hull. At zero the crew bails out. On a 1 the wreck explodes and can set them on fire.",
-      "Any part of the APC in the mint zone extracts all riders. Check the driver’s EVAC indicator. Leave the vehicle to work sites, collect supplies, use personal weapons or give medical aid."
+      "Any part of a hull in the mint zone extracts all riders. Check the driver’s EVAC indicator. Leave the vehicle to work sites, collect supplies, use personal weapons or give medical aid."
      };
     }
     if(scroll==4){
      topics=new[]{"01   /   ISSUE","02   /   ARMOUR","03   /   GRUNT-X4","04   /   STARHAMMER","05   /   SHADOW-VX","06   /   MEDIC-MKII","07   /   ENDURANCE"};
      body=new[]{
       "Project 07 unlocks all four suits. In the manifest select Armour. Assign any two clones on an outdoor mission. A frame replaces their armour and sidearm. Select Standard to remove it.",
-      "A frame adds HP but stays Tier 1. Armour 2/5 blocks a hit on a 5 or 6 and reduces other hits by two. Tier 2 fire bypasses armour. Suits cannot board the APC.",
+      "A frame adds HP but stays Tier 1. Armour 2/5 blocks a hit on a 5 or 6 and reduces other hits by two. Tier 2 fire bypasses armour. Suits cannot board vehicles.",
       "4 LP. Switch to a flamer with ten fuel. Jet once up to twelve spaces. Inject twice for free, each restoring d6+3 HP. Two extra grenades use your selected type.",
       "6 LP. Missile fires once per round, twice per mission, up to 18 squares for 2d6 in radius 3. Plasma replaces Knife. Shield absorbs up to five damage from the next hit, twice. No heavy weapon penalty.",
       "4 LP. Cloak twice for 1 AP each. An attack or damage ends it. Footsteps can still draw attention. Switch to a silent 20-shot blaster with range 16. Aim gains an extra die on either gun.",

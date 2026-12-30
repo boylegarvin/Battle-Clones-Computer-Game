@@ -30,7 +30,7 @@ namespace BattleClones {
    else{
     if(ambush)Log("Heightened Senses • ambush prevented");
     while(true){
-     var a=Dice(c.stats["Command"]);var d=Dice(Pack.Max(z=>z.stats["Command"]));
+     var a=Dice(c.stats["Command"]);var d=Dice(Pack.Max(z=>z.stats["Command"]+(z.role!="SiegeWalker"&&Pack.Any(walker=>walker.role=="SiegeWalker"&&Distance(walker,z)<=20)?1:0)));
      Log("Initiative "+Show(a)+" vs "+Show(d)+" • successes "+Hits(a)+":"+Hits(d)+" • totals "+a.Sum()+":"+d.Sum());
      if(Hits(a)==Hits(d)&&a.Sum()==d.Sum())continue;
      s.packFirst=Hits(a)==Hits(d)?a.Sum()<d.Sum():Hits(a)<Hits(d);break;
@@ -153,6 +153,7 @@ namespace BattleClones {
    }
    return q;
   }
+  public static int Extra(int hits){return Math.Max(0,hits-1);}
   int DamageRoll(Weapon w,int bonus){
    bonus+=w.extra;var a=Enumerable.Range(0,w.dice).Select(i=>Die(w.sides)).ToArray();
    Log(w.name+" • "+w.dice+"d"+w.sides+" "+Show(a)+" + "+bonus+" = "+(a.Sum()+bonus));
@@ -169,7 +170,7 @@ namespace BattleClones {
     int d=Die(),l=Die(tube?3:6);p=Scatter(p,d,l);
     Log("Scatter ["+d+"] "+new[]{"N","NE","E","S","SW","W"}[d-1]+" ["+l+"] → "+b.Label(p));
    }
-   lastImpact=p;var w=kit.weapons[o.weapon];bool fire=o.weapon=="incendiary";int dmg=DamageRoll(w,fire||missile?0:n),before=Pack.Count();
+   lastImpact=p;var w=kit.weapons[o.weapon];bool fire=o.weapon=="incendiary";int dmg=DamageRoll(w,fire||missile?0:Extra(n)),before=Pack.Count();
    Noise(p,24);
    if(LinkLive&&p>=0&&b.D(p,J.relay)<=w.blast&&b.Physical(p,J.relay)>=0)HitLink(dmg);
    var targets=Blast(p,w.blast).ToList();
@@ -189,11 +190,14 @@ namespace BattleClones {
    if(n==0&&o.weapon=="beam"){u.kit.hot=true;Log("Beam overheated • Cool for 1 AP");}
    if(v.dodge>=0){n-=v.dodge;Log("Dodge cancels "+v.dodge+" successes");v.dodge=-1;}
    if(n<=0){Log(u.name+" missed "+v.name);return;}
-   int bonus=n*(1+(o.weapon=="sniper"?Role(u).precision:0));
+   int bonus=Extra(n)*(1+(o.weapon=="sniper"?Role(u).precision:0));
    if(o.ammo>0&&!u.enemy&&!u.Sentry&&u.kit.silenced&&u.kit.slot==0&&u.role!="Sniper")bonus=0;
    int harm=DamageRoll(w,bonus);
    if(o.weapon=="psycho"&&o.range==1)harm*=2;
    Damage(v,harm,u,w.pierce,false,w.tier);
+   if(o.key=="Aim"&&v.enemy&&v.dead&&u.Ready&&u.role=="Sniper"&&u.Has("Follow Through")){
+    u.ap++;Log(u.name+" • Follow Through • +1 AP");
+   }
    if(o.weapon=="psycho"||o.weapon=="plasma")Ignite(v,u,false);
    if(!v.Vehicle&&!v.Sentry&&v.Ready&&(o.key=="Pounce"||o.key=="Gore")&&Test(v,v.stats["Control"]-Penalty(v),"Resist "+o.key)==0){
     if(o.key=="Pounce"){v.stun=true;Log(v.name+" stunned for next activation");}
@@ -226,7 +230,6 @@ namespace BattleClones {
     case "Boost":u.boosted=true;u.surge=Die(3);u.ap++;Log(u.name+" • adrenal boost for "+u.surge+" turns");break;
     case "Scan":Search(u,true);break;
     case "Search":Search(u,false);break;
-    case "Hide":break;
     case "Smoke":Smoke(o);break;
     case "Cut link":case "Sabotage":LinkAction(o);break;
     case "Hold":case "Release":
@@ -239,7 +242,7 @@ namespace BattleClones {
       u.assisted=false;
       if(Test(u,o.pool,"Disengage • Control")==0){Log("Held in melee");break;}
      }
-     Travel(u,o.path);if(!u.enemy)s.moves++;
+     if(o.cell!=u.pos){Travel(u,o.path);if(!u.enemy)s.moves++;}
      
      Log(u.name+" → "+b.Label(u.pos)+" • "+o.info);break;
     case "Stand":u.prone=false;break;
@@ -252,6 +255,7 @@ namespace BattleClones {
     case "Stimgel":k.gel--;Heal(v,u,false);break;
     case "Stabilize":
      k.gel--;if(Test(u,o.pool,"Control "+u.stats["Control"]+" +"+Role(u).aid+" aid"+(u.rig==Rig.Medic?" +1 scanner":""))>0){
+      if(v.burn>0)Log(v.name+" • fire out");ClearFire(v);
       v.rescued=true;v.rescuer=u.name;v.hp=1;v.stun=v.prone=true;Log(v.name+" stable • 1 HP, prone and stunned");
      }else Log("Rescue failed • still bleeding");break;
     case "Missile":case "LATW":case "Throw":case "Launch":Explode(o);break;
@@ -284,6 +288,7 @@ namespace BattleClones {
    return o;
   }
   Order EnemyAction(Unit u){
+   if(u.Vehicle&&Inserting){u.ap=0;return null;}
    if(u.Vehicle)return TankAction(u);
    if(u.burn>0&&!u.triedFire&&FireControl(u)>0&&(u.hp<=4||u.stats["Control"]>=2||!Squad.Any(v=>v.Ready&&!v.Mounted&&b.Adj(u,u.pos,v)))){
     u.ap--;u.triedFire=true;Douse(u);return new Order{actor=u,key="Extinguish",cell=u.pos,from=u.pos};

@@ -10,7 +10,7 @@ namespace BattleClones {
   public string Visibility(Unit u){
    if(!Field||u.enemy||u.Sentry||!u.Ready)return "";
    if(u.cloaked)return "CLOAKED";if(u.shield)return "SHIELDED";
-   if(u.Mounted)return u.station.ToUpperInvariant();
+   if(u.Mounted)return Walker(APC)?"PILOT":u.station.ToUpperInvariant();
    if(u.Vehicle)return "HULL";
    return Pack.Any(e=>e.spotted.Contains(u.id))?"EXPOSED":u.exposed?"CONCEALED":"HIDDEN";
   }
@@ -22,7 +22,7 @@ namespace BattleClones {
     case "Pack up":case "Set up":return 5;
     case "Reload":case "Load tube":case "Switch":case "Work":case "Plans":case "Salvage":case "Dispense":case "Stimgel":case "Stabilize":case "Cut link":return 2;
     case "Smoke":case "Throw":case "Knife":case "Plasma":return 2;
-    case "Drive":case "Cannon":case "Salvo":case "Strike":case "Missile":case "LATW":return 50;
+    case "Coax":case "Rockets":case "Drive":case "Cannon":case "Salvo":case "Strike":case "Missile":case "LATW":return 50;
     case "Launch":return 16;
     case "Supply":return 12;
     case "Jet":return 12;
@@ -34,7 +34,7 @@ namespace BattleClones {
    }
    return 0;
   }
-  public bool Hostile(string key){return new[]{"Fire","Spread","Burst","Aim","Knife","Throw","Launch","Missile","Plasma","Strike","LATW","Sabotage"}.Contains(key);}
+  public bool Hostile(string key){return new[]{"Fire","Spread","Burst","Aim","Knife","Throw","Launch","Missile","Plasma","Strike","LATW","Cannon","Salvo","Coax","Rockets","Sabotage"}.Contains(key);}
   public bool Hears(int p,int q,int radius){return radius>=50||radius>0&&b.D(p,q)+(b.Physical(p,q)<0?5:0)<=radius;}
   public void Noise(int p,int radius){
    if(!Field||p<0||radius==0)return;
@@ -100,15 +100,15 @@ namespace BattleClones {
   }
   void Observe(Unit u,Order o){
    if(!Field||u.enemy||!u.Ready)return;
-   int n=Radius(u,o.key);bool walk=Walk(o.key),sneak=o.key=="Sneak",hide=o.key=="Hide";
+   int n=Radius(u,o.key);bool walk=Walk(o.key),sneak=o.key=="Sneak",hide=sneak&&CanHide(u);
    if(walk&&o.path.Count==0)return;
    var cells=walk?o.path:new List<int>{u.pos};
    foreach(int p in cells)Noise(p,n);
    if(u.cloaked||o.weapon=="blaster"||!walk&&!hide&&n==0&&!Hostile(o.key))return;
    foreach(var e in Pack){
-    if(hide)e.spotted.Remove(u.id);
+    bool lost=hide&&e.spotted.Remove(u.id);
     if(e.spotted.Contains(u.id)){foreach(int q in cells)if(Sighted(e,q))e.interest=q;continue;}
-    int point=cells.Where(p=>Sighted(e,p)).OrderBy(p=>b.Sight(e.pos,p)).DefaultIfEmpty(-1).First();
+    int point=(lost?new List<int>{u.pos}:cells).Where(p=>Sighted(e,p)).OrderBy(p=>b.Sight(e.pos,p)).DefaultIfEmpty(-1).First();
     if(point<0)continue;
     bool obvious=!hide&&!sneak&&(walk||n>=8||o.key=="Jet");
     if(obvious||b.D(e.pos,point)<=1||Beats(e,u,point,sneak&&o.path.Count==1,0)){

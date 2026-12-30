@@ -98,7 +98,7 @@ partial class Functional {
     tested++;
    }
   }
-  Check(tested==25,"One bounded enemy phase for each of 25 unit types across four factions");
+  Check(tested==36,"One bounded enemy phase for each of 36 unit types across four factions");
   var tour=Create(47);
   int maps=0;
   foreach(var j in tour.T.route.SelectMany(a=>a.next==null?new[]{a}:new[]{a,a.next})){
@@ -340,7 +340,7 @@ partial class Functional {
   Check(g.BossStage&&g.Op.grenades==2&&g.T.journal.Count==0,"No mid-operation billing or promotion");
   g.Op.screen="";g.Deploy();g.s.phase="squad";g.Op.grenades++;u.kills=4;Return(g);
   Check(g.Op.grenadeCost==1&&g.T.seats[0].line.XP==4&&g.Eligible(g.T.seats[0]),"Two maps combine grenade use, objective XP and kills");
-  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();Powered();
+  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();Powered();HeavyMetal();
   Console.WriteLine("Functional checks complete");
  }
 }

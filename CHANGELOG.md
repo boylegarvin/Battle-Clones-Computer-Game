@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3 · Heavy Metal](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.3)
+
+- Projects 08 and 09 unlock a combat APC, battle tank, Manticore and Goliath. Assign crew, drive, fire, repair and extract on existing maps. Heavy Trials starts a separate watch with a selectable opponent.
+- Each faction has two Tier 2 profiles and a new infantry specialist. Heavy contacts arrive with a briefing warning and temporary anti-armour issue. Contact Files now covers 36 profiles.
+- Switching costs 1 AP each way. Sneak includes hiding in place. Follow Through refunds 1 AP for Sniper Aim kills.
+- One LP restores full HP before deployment. Successful stabilization clears burning.
+- Only extra successes add damage after Dodge. Checkpoints use a separate 5.3 profile.
+
 ## [5.2 · Powered Infantry](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.2)
 
 - Project 07 unlocks four illustrated battleframes for up to two pilots per outdoor deployment. Issue costs 4 LP per suit or 6 LP for a Starhammer.

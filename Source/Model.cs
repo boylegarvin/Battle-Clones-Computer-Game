@@ -54,7 +54,7 @@ namespace BattleClones {
   public int reaction=-1,fired=-1;
   public bool patched;
   [ScriptIgnore] public bool Mounted{get{return !string.IsNullOrEmpty(vehicleId);}}
-  [ScriptIgnore] public bool Vehicle{get{return role=="APC"||role=="ShockTank";}}
+  [ScriptIgnore] public bool Vehicle{get{return Game.Assets.Contains(role)||role=="ShockTank"||role=="SiegeWalker";}}
   public Line line;
   [ScriptIgnore] public bool Sentry {get{return role=="Sentry";}}
   public List<string> implants=new List<string>();
@@ -79,6 +79,7 @@ namespace BattleClones {
   public int pos,hp,max,ap,tier=1,width=1,height=1,reroll,focus,kills;
   public Dictionary<string,int> stats=new Dictionary<string,int>();
   public int stressRoll;
+  public bool breech;
   public bool rescued,unstoppable; public string rescuer; public bool enemy,dead,prone,stun,panic,frozen,trauma,assisted,injury;
   public int dodge=-1,shock,broken;
   [ScriptIgnore] public Gun Gun {get{return kit.guns[kit.slot];}}
@@ -86,7 +87,7 @@ namespace BattleClones {
   [ScriptIgnore] public string Status {get{
    if(Vehicle)return dead?"WRECK":"T2 HULL";if(dead)return "KIA";
    if(hp==0)return "BLEEDING";
-   var tags=new List<string>();if(Mounted)tags.Add(station.ToUpperInvariant());
+   var tags=new List<string>();if(Mounted)tags.Add(vehicleId=="Manticore"||vehicleId=="Goliath"?"PILOT":station.ToUpperInvariant());
    if(surge>0)tags.Add("BOOST "+surge);if(crash>0)tags.Add("CRASH "+crash);
    if(burn>0)tags.Add("BURN");if(weak>0)tags.Add("WEAK");if(poison>0)tags.Add("VENOM");if(prone)tags.Add("PRONE"); if(stun)tags.Add("STUN");
    if(panic)tags.Add("PANIC"); if(frozen)tags.Add("FROZEN");
@@ -112,7 +113,7 @@ namespace BattleClones {
  }
  public static class Files {
   public static string Root=AppDomain.CurrentDomain.BaseDirectory;
-  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.2");
+  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.3");
   public static JavaScriptSerializer Json=new JavaScriptSerializer(){MaxJsonLength=16777216};
   // CLR reflection can reorder fields between serializations. Compare keys and
   // values recursively while retaining the exact order of turns, units and rolls.

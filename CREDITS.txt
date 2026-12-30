@@ -1,4 +1,4 @@
-BATTLE CLONES 2   /   STAGE 5.2
+BATTLE CLONES 2   /   STAGE 5.3
 Fight. Die. Repeat.
 
 Battle Clones by David Boyle. Written in 2026.
@@ -34,3 +34,5 @@ Heavy Contact adapts the vehicle and damage tier rules of the Complete Edition. 
 Applied Research adds eight equipment and field data illustrations created with OpenAI image generation for the digital edition. The original research sequence, pickup schedule and equipment costs are digital adaptations of the Battle Clones rules.
 
 Powered Infantry adapts David Boyle’s four example battleframes from the Complete Edition. The new standee atlas was created with OpenAI image generation using the existing Grunt-X4 and Medic standees as visual references.
+
+Heavy Metal includes three new standee sheets created with OpenAI image generation for the digital edition. The vehicles, walker systems and opposition draw on David Boyle’s Battle Clones universe. The compact footprints, variants and campaign encounter profiles are digital adaptations.

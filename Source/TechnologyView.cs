@@ -8,6 +8,7 @@ namespace BattleClones {
   int projectIndex;
   string confirmation="";
   void Plate(int id,double x,double y,double width){
+   if(id>=Game.Vehicles&&width<80){Image(id==Game.Vehicles?"MBT.png":"Goliath.png",x,y,width,width*.75);return;}
    d.DrawImage(labArt[id],new Rect(x,y,width,width*.75));
   }
   void Lab(){
@@ -27,25 +28,28 @@ namespace BattleClones {
    "One suit hides a heat signature. The other is for when that fails.",
    "The foundry has a new incendiary mix. Leave yourselves a way back to the lift.",
    "The surgical bay is online. Remember, the implant stays with this body.",
-   "Four frame patterns online. Pick two pilots and leave room for them on the lift."};
+   "Four frame patterns online. Pick two pilots and leave room for them on the lift.",
+   "Vehicle bay ready. Pick a driver who knows what to do in the mud.",
+   "The walkers are ready. One seat, two weapons. Choose your pilot carefully."};
   void Technology(){
    double x=W-605;int id=projectIndex;
    Txt("Applied Research",31,84,34,white,"title");
    Txt(T.research+" / "+Game.Projects.Length+" ONLINE   •   "+O.lp+" LP",x-267,100,17,mint,"mono");
    Txt("Recover data and extract its carrier on a win. Each recovery has a 15% chance to unlock two.",32,135,15,soft,"normal",x-55);
    for(int i=0;i<Game.Projects.Length;i++){
-    int n=i;double t=171+i*66;bool live=game.Online(i),next=T.research==i;
+    int n=i;double t=166+i*52;bool live=game.Online(i),next=T.research==i;
     string c=live?mint:next?amber:soft;
-    Box(31,t,x-56,59,i==id?"303A40":panel,i==id?amber:line);Box(32,t+1,4,57,c);
-    Txt("0"+(i+1),48,t+17,17,c,"mono");Plate(i,81,t+3,70);
-    Txt(Game.Projects[i],168,t+4,18,white,"bold",x-296);
-    Txt(Game.Grants[i],168,t+30,14,soft,"normal",x-296);
-    Txt(live?"ONLINE":next?"NEXT":"LOCKED",x-113,t+18,15,c,"mono");
-    Hit(31,t,x-56,59,()=>{projectIndex=n;confirmation="";});
+    Box(31,t,x-56,48,i==id?"303A40":panel,i==id?amber:line);Box(32,t+1,4,46,c);
+    Txt("0"+(i+1),48,t+12,17,c,"mono");Plate(i,81,t+3,55);
+    Txt(Game.Projects[i],151,t+1,18,white,"bold",x-296);
+    Txt(Game.Grants[i],151,t+24,14,soft,"normal",x-296);
+    Txt(live?"ONLINE":next?"NEXT":"LOCKED",x-113,t+13,15,c,"mono");
+    Hit(31,t,x-56,48,()=>{projectIndex=n;confirmation="";});
    }
    Box(x,68,605,H-171,panel);
    bool surgery=id==Game.SurgeryTech&&game.Online(id);
-   if(id==Game.Frames)FrameCatalogue(x);
+   if(id>=Game.Vehicles)HeavyCatalogue(x,id);
+   else if(id==Game.Frames)FrameCatalogue(x);
    else if(surgery){
     Box(x,68,605,134,"0A151C");Plate(id,x+380,68,178);
     x+=31;Txt("MEDICAL   /   "+O.lp+" LP",x,105,15,mint,"mono");

@@ -8,8 +8,7 @@ namespace BattleClones {
   // before constructing Table so normal patrol and tutorial records stay intact.
   bool suitTrials;
   public void SuitTrials(){
-   suitTrials=true;
-   New(2);T.research=Game.Projects.Length;
+   New(2);suitTrials=true;T.research=Game.Projects.Length;
    game.Commission(false);game.Recommend();O.screen="kit";bio=0;
    game.SelectSuit(0,Rig.Hammer);game.SelectSuit(1,Rig.Medic);
   }

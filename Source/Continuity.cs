@@ -49,6 +49,13 @@ namespace BattleClones {
   public string Assignment{get{return Field?J.title:ReturnDrop?"Dead Air":"Colony Dust";}}
   public static string Name(Line v){return v.first+"-"+v.iteration+" "+v.last;}
   public static int Limit(Line l){return l.stats[2]+(l.feats.Contains("Veteran of War")?2:0)-l.decay;}
+  public bool Treat(int i){
+   if(Op==null||T==null||Op.screen!="kit"||Op.locked||Op.paid||T.ending!=""||Op.lp<1||i<0||i>=T.seats.Length)return false;
+   var seat=T.seats[i];int max=Maximum(seat.line);
+   if(seat.lost||seat.ended||seat.hp<=0||seat.hp>=max)return false;
+   seat.hp=max;Op.lp--;T.labSpent++;
+   T.ledger.Add(Name(seat.line)+" • medbay to full HP • −1 LP • "+Op.lp+" left");return true;
+  }
   public int Maximum(Line l){return kit.roles[l.role].hp+2*(l.level-1)+(l.feats.Contains("Tough as Nails")?4:0);}
   public int ReadyCount{get{return T.seats.Count(p=>!p.lost);}}
   public bool Stranded{get{return ReadyCount+T.spare<4;}}
@@ -85,6 +92,7 @@ namespace BattleClones {
    if(Op.paid)Settle();
   }
   public void Recommend(){
+   Op.asset=Field&&J.issued?"APC":"";
    Op.frames=new int[6];Op.incendiary=new bool[6];Op.grenadier=new bool[6];Op.chosen=new bool[6];Op.extra=new int[6];Op.alt=new bool[6];Op.special=new string[6];Op.auto=new bool[6];Op.wraith=new bool[6];Op.sentries=new bool[6];Op.shells=new bool[6];
    foreach(int i in Enumerable.Range(0,6).Where(i=>!T.seats[i].lost)
      .OrderByDescending(i=>T.seats[i].line.role=="Tech"||T.seats[i].line.role=="Medic")
@@ -196,6 +204,7 @@ namespace BattleClones {
   public List<string> Options(Line l){
    var list=new List<string>{"Quick Reflexes","Tough as Nails","Rapid Reload","Unshakable Will"};
    if(l.stats[2]>=3)list.Add("Veteran of War");
+   if(l.role=="Sniper")list.Add("Follow Through");
    if(l.role=="Assault")list.Add("Burst Mastery");
    if(l.role=="Tech")list.Add("Tech Savvy");
    if(l.role=="Medic")list.Add("Field Medic");

@@ -56,21 +56,36 @@ partial class Functional {
   g=Create(47,true);g.Recommend();g.Prepare();g.AssignPost(g.Squad.Last(),0);g.AssignPost(g.Squad.First(),1);
   var crew=g.DropCrew();Files.Commit(g.s);var record=Files.Resume("watch",g.m);var restored=new Game(g.m,g.kit,record);
   Check(crew[0].role=="Heavy"&&crew[1].role=="Assault"&&restored.DropCrew().Select(v=>v.id).SequenceEqual(crew.Select(v=>v.id))&&restored.APC.hp==10,"Assigned crew and vehicle deployment survive a checkpoint");
-  int count=0,tours=0;
+  int count=0,tours=0,issue=0;
   for(int i=1;i<=100;i++){
    g=Create(i,true);g.Recommend();if(!g.Prepare())throw new Exception("Demo");
    Clearances(g);g.Formation(1);Clearances(g);
-   g=Create(i);if(g.T.route.Any(j=>j.apc>=0))tours++;
+   g=Create(i);if(g.T.route.Any(j=>j.tank>=0))tours++;
    for(int j=0;j<20;j++){
-    var item=g.T.route[j];if(item.apc<0)continue;
-    if(j<5||item.faction!="Convergence"||item.next!=null||item.tank<0||item.landing=="Covert")throw new Exception("Armour schedule");
-    g.Op.number=j+1;g.Assign();g.Recommend();
-    if(!g.Prepare())throw new Exception("Armoured assignment "+i);
-    Clearances(g);g.Formation(1);Clearances(g);
-    if(g.b.Cells(g.APC,g.APC.pos).All(q=>!g.b.zone[q]))throw new Exception("No pickup zone");
+    var item=g.T.route[j];if(item.tank<0){
+     if(item.parks.Any(p=>p>=0)){
+      g.Op.number=j+1;g.Assign();g.Recommend();g.T.research=9;
+      foreach(var hull in Game.Assets.Where(g.CanAsset)){
+       g.Op.asset=hull;
+       if(!g.Prepare())throw new Exception("Infantry support "+i);
+       Clearances(g);g.Formation(1);Clearances(g);issue++;
+      }
+     }
+     continue;
+    }
+    if(j<3||j>=19||!Game.Family(item.faction).Skip(7).Contains(item.heavy))throw new Exception("Armour schedule");
+    g.Op.number=j+1;g.Assign();g.Recommend();g.T.research=9;
+    foreach(var id in Game.Assets.Concat(new[]{""})){
+     if(!g.CanAsset(id))continue;
+     g.Op.asset=id;
+     if(!g.Prepare())throw new Exception("Armoured assignment "+i);
+     Clearances(g);g.Formation(1);Clearances(g);
+     if(g.Pack.Count(u=>u.tier==2)!=1||g.APC!=null&&g.b.Cells(g.APC,g.APC.pos).All(q=>!g.b.zone[q]))throw new Exception("Heavy drop");
+    }
     count++;
    }
   }
+  Check(issue>0,issue+" legal paid hull placements without enemy heavies, both formations");
   Check(count>0,"100 openers and "+count+" normal armoured assignments in "+tours+" of 100 patrols validated in both formations");
   g=Lane("Alarm","Canine");var dog=g.Pack.Single();var victim=g.Squad.First();
   dog.pos=victim.pos+1;g.s.phase="pack";dog.ap=2;g.b.Index(g.s);

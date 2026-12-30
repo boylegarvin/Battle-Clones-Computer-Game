@@ -34,6 +34,7 @@ namespace BattleClones {
   // Short offline mono PCM cues. This noise source cannot touch tactical dice.
   void Effects(Order o){
    if(!audioOn)return;
+   if(o.weapon=="rail"||o.weapon=="pods"||o.weapon=="rack"){PlayCue("blast");return;}
    if(o.weapon=="blaster"){PlayCue("kit");return;}
    if(o.key=="Jet"){PlayCue("jets");return;}
    if(o.weapon=="flamer"||o.weapon=="shotgun"||o.weapon=="psycho"){

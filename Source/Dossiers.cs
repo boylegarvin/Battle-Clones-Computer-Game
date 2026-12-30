@@ -6,6 +6,17 @@ namespace BattleClones {
   int contact;
   // Armament and range, observed behaviour, Mentor's field advice.
   static readonly Dictionary<string,string> notes=new Dictionary<string,string>{
+   {"Titan","Acid bombardment   /   10|Throws caustic shells. The blast reaches one square beyond impact and can set infantry on fire.|Keep three squares between fire teams."},
+   {"Matriarch","Venom lance   /   12|The Queen poisons exposed infantry and hatches a guard in rounds two and four if she has a target.|Clear the guards before they can pin down the medic."},
+   {"SiegeBeast","Impale   /   adjacent|This grafted ram ignores rough ground. A failed Control test knocks a survivor prone. Extra damage against vehicles.|Use narrow gaps. The slab on its back is three squares wide."},
+   {"Warframe","Psychic crush   /   14|The Vitarch can strike through armour. A failed Command test adds stress and stun.|Break sight before it finds the driver."},
+   {"Engine","Mortar   /   20|The gun crew are fused to their mount. Direct fire with a one-square blast.|Make the gun choose between you and its own infantry."},
+   {"Colossus","Bone maul   /   adjacent|Ignores rough ground. Recovers two HP when it wounds a target unless burning. Heavy blows can stun.|Light it up before it reaches the line."},
+   {"SiegeWalker","Railgun   /   40     Pods   /   30|A piercing railgun shot forces a two-action reload. Paired missiles hit a two-square radius. Nearby units gain Command for initiative.|Spread out. Cross the open ground while it cycles."},
+   {"Crab","Foam   /   5     Claw   /   adjacent|A Remade in a shell. Foam weakens you. Claws can stun. Its shell stops damage on a 5 or 6.|Stay out of reach and use the time its slow gait buys you."},
+   {"Guard","Barbed tail   /   3|A brood defender with a venomous sting. Its plates turn away a hit on a 5 or 6.|Leave more than one square between you and those claws."},
+   {"Scorcher","Flamethrower   /   6|A Purifier carrying a short range flame projector. Its cone ignores cover and can ignite infantry.|Do not fight this one shoulder to shoulder."},
+   {"Choir","Dirge   /   10|A voice broadcast through a dead throat. Command resists the stress of a hit.|Keep the least steady troops behind a wall."},
    {"Spider","Fangs   /   1|Acid blood splashes adjacent clones when the carapace is pierced. The hull crews find their eggs inside warm vent seals.|Leave an empty square, or cauterize the wound with a flamer."},
    {"Pede","Venom   /   1|Burrows under loose decking. A dying Arachnopede ruptures in a three-square blast that can set you alight.|Fire will not contain that blast. Back off before you shoot."},
    {"Tank","Acid spray   /   8     Ram   /   1|A living barricade. Its massive shell screens smaller broodmates and its spray can burn a whole file of clones.|Fan out. Keep a wall between the bug and your medic."},
@@ -38,18 +49,18 @@ namespace BattleClones {
    for(int i=0;i<keys.Length;i++){
     int n=i;Button(32+i/13*236,93+i%13*43,228,40,Game.ContactName(keys[i]),()=>contact=n,false,"",i==contact);
    }
-   double x=540;Box(x,88,W-x-34,H-184,panel);x+=30;
+   double x=keys.Length>26?754:540;Box(x,88,W-x-34,H-184,panel);x+=30;
    Txt(game.front.forces[Array.FindIndex(Game.Families,f=>f.Contains(id))].ToUpperInvariant(),x,115,16,mint,"mono");
-   Txt(Game.ContactName(id),x,145,32,white,"title");
+   Txt(Game.ContactName(id),x,145,28,white,"title");
    var a=art[r.sprite+".png"];double k=Math.Min(290.0/a.PixelWidth,255.0/a.PixelHeight);
    Image(r.sprite+".png",x,205,a.PixelWidth*k,a.PixelHeight*k);
-   string[] rows={(r.tier==2?"HULL     ":"HEALTH   ")+r.hp,"COMBAT   "+r.stats[0],"CONTROL  "+r.stats[1],"COMMAND  "+r.stats[2],"STRIDE   "+r.stride};
+   string[] rows={(id=="ShockTank"||id=="SiegeWalker"?"HULL     ":"HEALTH   ")+r.hp,"COMBAT   "+r.stats[0],"CONTROL  "+r.stats[1],"COMMAND  "+r.stats[2],"STRIDE   "+r.stride};
    for(int j=0;j<5;j++)Txt(rows[j],x+340,221+j*43,18,soft,"mono");
    Txt("SEEN  "+tally[0]+"    /    KILLED  "+tally[1]+"    /    CLONES DOWNED  "+tally[2],x,490,16,amber,"mono");
    var fields=notes[id].Split('|');
    string first; if(!T.firstContact.TryGetValue(id,out first))first="Earlier patrol record";
    Txt("FIRST CONTACT    /    "+first,x,183,14,soft,"mono",W-x-60);
-   Txt(fields[0]+"    •    "+(r.armour=="plate"?"T2 • 3/5":r.armour=="none"?"NO ARMOUR":r.armour.ToUpperInvariant()+" ARMOUR"),x,457,16,mint,"mono",W-x-60);
+   Txt(fields[0]+"    •    "+(r.armour=="siege"?"T2 • 4/5":r.armour=="apc"?"T2 • 2/6":r.armour=="plate"?"T2 • 3/5":r.armour=="none"?"NO ARMOUR":r.armour.ToUpperInvariant()+" ARMOUR"),x,457,16,mint,"mono",W-x-60);
    Txt(fields[1],x,531,17,white,"normal",W-x-68,false,true);
    Txt(Mentor+"   /   "+fields[2],x,610,16,mint,"normal",W-x-68,false,true);
    Button(32,H-75,204,44,"RETURN",()=>O.screen=T.ending==""?"bay":"ending",true);

@@ -115,7 +115,7 @@ namespace BattleClones {
    }else{
     o.actor.Gun.rounds--;
     int hits=Test(o.actor,o.pool,"Attack "+LinkName);
-    if(hits>0)HitLink(DamageRoll(kit.weapons[o.actor.Gun.id],Silent(o.actor)&&o.actor.role!="Sniper"?0:hits));
+    if(hits>0)HitLink(DamageRoll(kit.weapons[o.actor.Gun.id],Silent(o.actor)&&o.actor.role!="Sniper"?0:Extra(hits)));
     else if(o.actor.Gun.id=="beam")o.actor.kit.hot=true;
    }
   }

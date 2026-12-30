@@ -25,7 +25,11 @@ namespace BattleClones {
    int side=O.grenadier[i]?1:0,total=r.grenades+(rig==Rig.Grunt?2:0),tube=gun=="rifle"?Math.Min(2,total-side):0;
    Shade(x-25,110,428,121,"001A2229","FF1A2229",90);
    Box(x-25,229,428,H-339,panel);
-   Txt(Game.Name(l),x,160,25,white,"title",375);
+   bool hurt=!seat.lost&&seat.hp<game.Maximum(l);
+   Txt(Game.Name(l),x,160,25,white,"title",hurt?204:375);
+   if(hurt)Button(x+210,156,168,39,"FULL HP   /   1 LP",()=>{
+    if(game.Treat(i)){Save("auto");Notify(Game.Name(l)+" • restored to full HP");}else Notify("Medbay requires 1 LP");
+   },false,"Restore "+seat.hp+" to "+game.Maximum(l)+" HP now. Stress and trauma stay.");
    Txt(l.role.ToUpperInvariant()+"  /  LV "+l.level+"    CMB "+l.stats[0]+"  CTL "+l.stats[1]+"  CMD "+l.stats[2],x,198,15,mint,"mono");
    Txt(O.chosen[i]?"EQUIPMENT    /    "+game.CostOf(i)+" LP":"RESERVE    /    ASSIGN TO EQUIP",x,235,14,amber,"mono");
    SlotRow(x,264,"Primary",game.kit.weapons[gun].name,LP(game.WeaponCost(i)));

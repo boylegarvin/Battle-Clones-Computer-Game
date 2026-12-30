@@ -29,10 +29,10 @@ namespace BattleClones {
    if(u.dead)d.Pop();
    Box(x-width*.5,y+cell-16,width,16,"EB0A0E12");
    if(!u.dead)Box(x-width*.5,y+cell-2,width*u.hp/u.max,3,hue);
-   Txt(u.dead?"WRECK":(u.enemy?"T2 "+u.hp+"/"+u.max:"APC "+u.hp),x,y+cell-17,12,white,"bold",width,true);
+   Txt(u.dead?"WRECK":(u.enemy?"T2 "+u.hp+"/"+u.max:(u.role=="Manticore"?"M":u.role=="Goliath"?"G":u.role)+" "+u.hp),x,y+cell-17,12,white,"bold",width,true);
   }
   void BigStandee(Unit u){
-   var a=Moving(u);double x=a.X+cell*.5,y=a.Y+cell*.5;
+   var a=Moving(u);double x=a.X+cell*(u.width-1)*.5,y=a.Y+cell*.5;
    foreach(int p in B.Cells(u,u.pos))Tile(p,"57C42B18",red,2);
    Oval(x,y+cell*.47,cell*.98,cell*.31,ink,red,3);
    var file=game.Role(u).sprite+".png";var im=art[file];double h=cell*2.44,w=h*im.PixelWidth/im.PixelHeight;

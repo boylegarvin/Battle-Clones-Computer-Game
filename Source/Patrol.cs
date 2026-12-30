@@ -10,7 +10,9 @@ namespace BattleClones {
  }
  public class Job {
   public Wave patrol=new Wave(),response=new Wave(),distress=new Wave();
-  public string driver,gunner;
+  public string driver,gunner,heavy;
+  public bool issued;
+  public int[] parks={-1,-1,-1,-1};
   public int apc=-1,tank=-1;
   public int data=-1;
   public string lastKill;

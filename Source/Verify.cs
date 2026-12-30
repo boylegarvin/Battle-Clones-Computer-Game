@@ -46,11 +46,11 @@ namespace BattleClones {
    foreach(string key in Game.Families.SelectMany(f=>f))T.archive[key]=new[]{1,0,0};
    Capture(dir+"Shipboard");ClickAt(W-122,104);Require(modal=="incident","incident entry");Capture(dir+"Incident");Cancel();
    Capture(dir+"Shipboard");ClickAt(558,H-64);Require(O.screen=="contacts","archive entry");
-   for(int i=0;i<25;i++){
+   for(int i=0;i<36;i++){
     contact=i;var surface=new DrawingVisual();using(var context=surface.RenderOpen())Draw(context,1366,768);
    }
-   contact=18;Capture(dir+"Hostiles");ClickAt(108,H-53);
-   T.research=5;Lab();Capture(dir+"MidTour");ClickAt(155,460);Capture(dir+"Psycho");
+   contact=35;Capture(dir+"Hostiles");ClickAt(108,H-53);
+   T.research=5;Lab();Capture(dir+"MidTour");ClickAt(155,397);Capture(dir+"Psycho");
    Require(game.Online(Game.Incendiaries),"incendiary unlock");Cancel();O.screen="kit";bio=0;
    Capture(dir+"Kit");ClickAt(W-312,283);Capture(dir+"Armoury");ClickAt(W/2,H/2+162);
    Require(game.Primary(0)=="psycho","shotgun choice");
@@ -95,9 +95,9 @@ namespace BattleClones {
    Choose("Launch");Tap(p);Require(pending!=null&&pending.weapon=="incendiary","pistol targeting");
    Capture(dir+"FirePreview");Commit();Require(B.activeFire>0&&a.Gun.rounds==0,"ignition");
    Select(1);Capture(dir+"GroundFire");
-   a.ap=2;O.job.data=a.pos;game.TakeCache(a,true);O.job.kind="Defend";O.job.next=null;O.triggered=true;game.Resolve(false);
-   Require(O.delivered&&O.discoveriesMade==2&&T.research==7,"double unlock via report");
-   Capture(dir+"Breakthrough");Proceed();Proceed();Require(O.screen=="bay","return to crew");Lab();Capture(dir+"Completed");ClickAt(184,528);Capture(dir+"Surgery");
+   T.research=7;a.ap=2;O.job.data=a.pos;game.TakeCache(a,true);O.job.kind="Defend";O.job.next=null;O.triggered=true;game.Resolve(false);
+   Require(O.delivered&&O.discoveriesMade==2&&T.research==9,"double unlock via report");
+   Capture(dir+"Breakthrough");Proceed();Proceed();Require(O.screen=="bay","return to crew");Lab();Capture(dir+"Completed");ClickAt(184,446);Capture(dir+"Surgery");
    Require(projectIndex==Game.SurgeryTech&&game.FindPlans()<0&&game.Surgery(bio,"Subdermal")=="","surgery and capped research");
    int lp=O.lp;ClickAt(W-463,582);Capture(dir+"ConfirmSurgery");ClickAt(W-463,582);
    Require(O.lp==lp-3&&T.seats[bio].implants.Contains("Subdermal"),"install unlocked implant");
@@ -202,7 +202,7 @@ namespace BattleClones {
     output.WriteLine("PASS resume, tutorial isolation and quick roster");
     VerifySteel(dir);VerifyResearch(dir);
     output.WriteLine("PASS grenade pistol, per-clone incendiaries, restored manifest, ground fire, double breakthrough and surgery");
-    output.WriteLine("PASS weapon picker, coverage and live effects, jets, fire, notices, seven projects, ship incidents and all 25 intelligence files");
+    output.WriteLine("PASS weapon picker, coverage and live effects, jets, fire, notices, nine projects, ship incidents and all 36 intelligence files");
     New(47);Capture(dir+"Patrol");ClickAt(140,H-81);ConfirmNew();Capture(dir+"NewCrew");ClickAt(475,H-57);
     Require(O.screen=="course"&&game.J.tank>=0,"Kestrel");
     Proceed();Proceed();Proceed();Proceed();Require(O.screen=="drop","APC drop");
@@ -214,6 +214,19 @@ namespace BattleClones {
     output.WriteLine("PASS Heavy Contact opener, driver, seat exchange and mounted gunner");
     VerifyFrames(dir);
     output.WriteLine("PASS suit trials, two slots, equipment swap, checkpoint, Shadow cloak, Medic treatment, Starhammer shield and missile, free Grunt injection");
+    MetalTrials();Lab();Capture(dir+"Battlemechs");ClickAt(170,555);Require(projectIndex==Game.Vehicles,"Project 08");
+    Capture(dir+"HeavyVehicles");O.screen="kit";Capture(dir+"HeavyManifest");
+    ClickAt(W-776,108);Require(modal=="motor"&&O.asset=="Goliath","motor pool");Capture(dir+"HeavyMetal");
+    for(int f=0;f<8;f++)ClickAt(W/2+489,H/2+269);
+    Require(game.J.heavy=="SiegeWalker","cycle 8 opponents");
+    ClickAt(W/2+125,H/2+186);Require(O.asset=="Manticore","choose Manticore");
+    T.seats[0].hp=2;int bank=O.lp;Capture(dir+"Medbay");ClickAt(W-109,172);
+    Require(O.lp==bank-1&&T.seats[0].hp==game.Maximum(T.seats[0].line),"restore HP");Restore();
+    Require(O.asset=="Manticore"&&O.lp==bank-1,"trial checkpoint");
+    Proceed();Capture(dir+"MetalBrief");Proceed();Capture(dir+"Pilot");
+    Require(game.DropCrew().Length==1,"pilot");ClickAt(W-162,H-46);
+    Require(game.Crew("Driver")!=null&&game.Crew("Gunner")==null,"solo mech");
+    output.WriteLine("PASS Heavy Trials selector, eight targets, medbay, Manticore checkpoint and pilot");
     output.WriteLine("PASS");
    }
   }

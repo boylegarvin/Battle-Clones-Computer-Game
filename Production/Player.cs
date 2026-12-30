@@ -60,13 +60,13 @@ namespace BattleClones {
    else{
     Require(k>=0,"No control "+key+" for "+U.name);
     int columns=(menu.Length+1)/2;
-    double width=(bw-222)/columns;if(U.Mounted)width=Math.Min(width,209);
+    double width=(bw-222)/columns;if(U.Mounted)width=Math.Min(width,176);
     Press(208+(k%columns+.5)*width,H-95+(k/columns)*54);
    }
    if(target>=0)BoardPress(target);
    Require(pending!=null&&pending.key==key,key+" not pending "+notice+" "+mode);
    report.WriteLine("  "+U.name+"  "+key+" "+(target<0?"":B.Label(target)));
-   if((key=="Missile"||key=="Cloak"||key=="Shield"||key=="Dispense"||key=="Drive"||key=="Salvo"||key=="LATW"||key=="Exit"||key=="Aim")&&S.round<=2)Snap(key);
+   if((key=="Cannon"||key=="Rockets"||key=="Breech"||key=="Coax"||key=="Missile"||key=="Cloak"||key=="Shield"||key=="Dispense"||key=="Drive"||key=="Salvo"||key=="LATW"||key=="Exit"||key=="Aim")&&S.round<=2)Snap(key);
    int logs=S.events.Count;Press(bw-64,H-141);Require(S.events.Count>logs&&pending==null,"Still pending");
    AcknowledgeAndWait();
   }
@@ -90,7 +90,28 @@ namespace BattleClones {
     .OrderBy(p=>routes.cost[p]).ThenBy(p=>B.D(p,goal)).DefaultIfEmpty(-1).First();
    if(dest<0||dest==U.pos)return;
    var path=routes.Path(dest);int end=path.TakeWhile(p=>routes.cost[p]<=(stealth?game.SneakRange(U):game.Stride(U))).DefaultIfEmpty(-1).Last();
-   Require(end>=0,"no movement");OrderClick(stealth?"Sneak":"Move",end);
+   Require(end>=0,"no movement");OrderClick(stealth?"Sneak":game.Engaged(U)?"Break":"Move",end);
+  }
+  // React to failures and pursuit using the actions actually offered on screen.
+  void RescueRun(int i){
+   var runner=game.Squad.ElementAt(i-1);
+   for(int turn=0;turn<10&&ours&&!Scene;turn++){
+    if(!runner.Ready)break;
+    Pick(i);
+    for(int step=0;step<3&&runner.ap>0&&ours&&U==runner;step++){
+     if(runner.prone){OrderClick("Stand");continue;}
+     if(O.carrier==runner.id){
+      if(game.Aboard(runner))return;
+      var cost=B.Paths(U,B.N*2,true).cost;
+      Go(Enumerable.Range(0,B.N).Where(p=>B.zone[p]&&game.SeenAt(p)==null).OrderBy(p=>cost[p]).First(),false,true);
+     }else if(game.NearWork(runner))OrderClick("Work");
+     else Go(game.J.points[0]);
+    }
+    Describe();
+    if(O.carrier==runner.id&&game.Aboard(runner))return;
+    if(ours&&!Scene)Fight();
+    if(ours&&!Scene)EndPlayerTurn();
+   }
   }
   void Fight(){
    foreach(var v in game.Squad.ToList()){
@@ -98,11 +119,12 @@ namespace BattleClones {
     Pick(S.units.IndexOf(v)+1);
     for(int i=0;i<4&&ours&&!Scene&&U==v&&v.ap>0;i++){
      if(v.prone){OrderClick("Stand");continue;}
-     var attacks=from z in game.Visible.OrderByDescending(z=>z.Vehicle&&(v.Gun.id=="amr"||v.Mounted)).ThenBy(z=>game.Distance(v,z)).ThenBy(z=>z.hp)
-      from key in new[]{"Salvo","Spread","Burst","Fire","Aim","Plasma","Knife"}
+     var attacks=from z in game.Visible.OrderByDescending(z=>z.tier==2&&(v.Gun.id=="amr"||v.Mounted)).ThenBy(z=>game.Distance(v,z)).ThenBy(z=>z.hp)
+      from key in new[]{"Salvo","Cannon","Coax","Spread","Burst","Fire","Aim","Plasma","Knife"}
       let intent=game.Preview(v,key,z.pos) where intent.Valid&&!intent.cone.Any(p=>game.Squad.Any(f=>f.pos==p)) select new{z,key};
      var attack=attacks.FirstOrDefault();
      if(attack!=null){OrderClick(attack.key,attack.z.pos);continue;}
+     if(v.Mounted&&game.Preview(v,"Breech",v.pos).Valid){OrderClick("Breech");continue;}
      if(v.Gun.rounds==0&&game.Preview(v,"Reload",v.pos).Valid){OrderClick("Reload");continue;}
      if(v.burn>0){OrderClick("Extinguish");continue;}
      if(i==0&&game.Menu(v).Contains("Scan"))OrderClick("Scan");
@@ -116,7 +138,15 @@ namespace BattleClones {
    bool recover=script.Contains(",3-Plans,");
    bool heavy=script.StartsWith("heavy,");if(heavy)script=script.Substring(6);
    bool trial=script.StartsWith("suits,")||script.StartsWith("stealth,");
-   if(trial){
+   bool metal=script.StartsWith("metal");
+   if(metal){
+    MetalTrials();int type=int.Parse(script.Substring(5,1)),enemy=int.Parse(script.Substring(6,1));
+    script=script.Substring(8);Snap("HeavyManifest");Press(W-776,108);
+    for(int f=0;f<(enemy+5)%8;f++)Press(W/2+489,H/2+269);
+    Snap("MotorPool");Press(W/2-400+266*type,H/2+186);
+    Require(O.asset==Game.Assets[type]&&game.J.heavy==Game.Adversaries[enemy],"trial choices");
+    report.WriteLine(O.asset+" vs "+Game.ContactName(game.J.heavy)+" • "+game.Price+" LP");
+   }else if(trial){
     SuitTrials();Snap("TrialStart");bool second=script.StartsWith("stealth,");
     script=script.Substring(script.IndexOf(',')+1);
     Press(W-260,370);Snap("Frames");Press(W/2+(second?114:-140),H/2);
@@ -148,7 +178,7 @@ namespace BattleClones {
    }
    }
    Snap("Manifest");
-   Press(W-165,H-55);if(heavy)Snap("Drop");Press(W-438,H-55);Require(deploy&&!Scene,"deployment");
+   Press(W-165,H-55);if(heavy||metal)Snap("Drop");Press(W-438,H-55);Require(deploy&&!Scene,"deployment");
    if(heavy)Snap("Deploy");Press(W-162,H-46);AcknowledgeAndWait();Snap("Landing");Describe();
    foreach(string token in script.Split(',')){
     if(token=="")continue;
@@ -168,6 +198,7 @@ namespace BattleClones {
         orderby hits.Count descending,B.D(p,B.P(10,11)) select p;
       OrderClick("Missile",targets.First());
      }
+     else if(args[1]=="rescue")RescueRun(int.Parse(args[0]));
      else if(args[1]=="goal")Go(game.J.points[game.J.progress]);
      else if(args[1]=="sneak")Go(game.J.data,true);
      else if(args[1]=="plans")Go(game.J.data);
@@ -180,7 +211,7 @@ namespace BattleClones {
     }
     Describe();
    }
-   if(trial&&script.EndsWith(",depart"))Require(O.screen=="report"&&S.phase=="won"&&O.evac.Count==4&&T.research==7,"trial rescue and evacuation");
+   if(trial&&script.EndsWith(",depart"))Require(O.screen=="report"&&S.phase=="won"&&O.evac.Count==4&&T.research==9,"trial rescue and evacuation");
    if(recover&&script.EndsWith(",depart"))Require(O.screen=="report"&&O.delivered&&T.research==(seed==2?2:O.discoveriesMade),"research recovery");
    if(O.screen=="report"){
     int research=T.research;report.WriteLine("Research projects online "+research+" / gained "+O.discoveriesMade);
@@ -188,7 +219,7 @@ namespace BattleClones {
     Press(W-402,H-60);Require(O.screen=="bay","return to ship");Snap("Crew");
     if(T.archive.Count>0){
      Press(552,H-65);Require(O.screen=="contacts","contact file");Snap("Intel");
-     var seen=Game.Families.SelectMany(f=>f).Where(T.archive.ContainsKey).ToList();int n=seen.IndexOf("ShockTank");if(n>=0){Press(98+n/13*236,113+n%13*43);Require(contact==n,"tank dossier");Snap("ShockTank");}
+     var seen=Game.Families.SelectMany(f=>f).Where(T.archive.ContainsKey).ToList();int n=seen.FindIndex(id=>game.kit.roles[id].tier==2);if(n>=0){Press(98+n/13*236,113+n%13*43);Require(contact==n,"tank dossier");Snap(seen[n]);}
      Press(124,H-51);Require(O.screen=="bay","return to crew");
     }
     Press(340,H-57);Require(O.screen=="technology","technology page");Snap("Research");Press(99,H-58);

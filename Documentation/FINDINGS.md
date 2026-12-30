@@ -1,25 +1,30 @@
-# Powered Infantry · Stage 5.2 verification
+# Heavy Metal · Stage 5.3 verification
 
-## Port Mercer rescue through the Windows interface
+## Kestrel through the player interface
 
-The optional Suit Trials launcher opens Web Line with all patterns unlocked. Both pairings below played the same mission from its manifest using the normal action buttons, target selection, initiative and evacuation controls. The script skips animation waits and uses the game’s dice.
+The Heavy Trials launcher opens the regular manifest with a separate checkpoint. Each run started at the manifest, selected a hull and opponent, used the tactical controls, extracted or withdrew, then reopened the checkpoint at assignment two.
 
-| Pilots | Cost | Outcome |
-| --- | ---: | --- |
-| Jensen in the Starhammer, Park in the Medic | 10 LP | Survivor rescued and all four extracted on round eight. No contacts remaining. |
-| Jensen in the Shadow, Park in the Grunt | 8 LP | Survivor rescued and all four extracted on round eight. Two contacts remaining. |
+| Vehicle | Opposition | Result |
+| --- | --- | --- |
+| Manticore | Star Spider Queen | Cleared in round four. All four returned, including a Medic on 3 HP. |
+| Goliath | NEXUS Siege Walker | The railgun stripped 12 Hull. The missile pair stripped four more. The enemy walker fell, but only the pilot returned after the fifth-round patrol. |
+| Battle Tank | Siege Behemoth | Tested the shock cannon and coaxial burst. Withdrew in round five with all four clones. The Behemoth still had 1 HP. |
+| Goliath | Titan Tank Bug | Withdrew in round four with all four in the evacuation zone. Two were bleeding and the Titan had 3 HP. |
 
-**Starhammer and Medic.** Jensen fired a missile in each of two rounds. His shield absorbed three damage and he used the plasma blade against a Star Spider. Park fired the pulse rifle and needed three attempts to secure the survivor. An earlier attempt at the mission ended in a withdrawal after the squad left with the battlefield cleared but the survivor still on site. The successful replay took 179 clicks.
+The last three are recorded as failed assignments. Destroying a heavy by itself does not complete an elimination mission. The scripted groups generally stayed close to the lift, which left them vulnerable to splash damage. Try spreading out before a Siege Walker fires.
 
-**Shadow and Grunt.** Jensen cloaked and sneaked, switched to the blaster and opened fire without disclosing his position. Park jumped to the far side of cover, used an injector, engaged the spider beside the objective and rescued the survivor. The successful replay took 145 clicks.
+## Other replays
 
-Both successful runs reloaded the next checkpoint with seven projects online. Five further replays exercise the standard patrol, the double research breakthrough and armoured deployments. See [the scripts](TESTING.md).
+- The six-clone Heavy Contact assault cleared Kestrel before the patrol arrived. Five returned. The four-person hold lost the squad. Two short withdrawals checked initiative, driving, dismounting, reboarding and extraction.
+- At Port Mercer, Vega recovered the research case and Jensen brought the survivor home in round eight. All four clones returned. The research roll granted two projects, which persisted after reload.
+- Both suit pairs completed the rescue with all four clones. The Shadow and Grunt run returned despite three enemies still in the area.
 
-## Controlled checks
+## Rules and interface checks
 
-- 226 functional checks, including all 16 ordered pairs, duplicate suits, unequipped reserves, fees for a six-clone team, insufficient LP, indoor and locked issue, and APC crew availability.
-- Verified armour profiles, Tier 2 damage, shields, missile limits, the blade, heavy weapon handling, cloak detection, tank reactions, firing range, medical dice, charge use, temporary health and two-map carryover.
-- The Windows verifier also tests the armour selector and two-slot limit, restores the manifest, activates all four sets of suit controls and checks the field guide. Controlled cases can set positions, injuries or research state.
-- The existing route and research tests still include 100 generated watches and 1,200 early research sites.
+The suite passed 256 checks. It exercised all four hulls against all eight heavy opponents and both deployment formations. Across 100 ordinary seeded watches, 99 included a heavy and 396 assignments placed one. The suite also validated 4,096 vehicle placements on assignments without enemy heavies. These counts measure placement across generated routes.
 
-This pass checks functionality and selected encounters. The two rescue runs do not establish full-tour balance. Version 5.2 uses its own profile and does not migrate older saves.
+The damage fixture reproduced a standard rifle against a Star Spider. Three successes dealt d6+2. Dodge cancelled two in a second attack using the same dice, leaving d6. The suite checked both switch directions, hiding in smoke, treatment, successful and failed stabilization, and lethal and nonlethal Aim attacks.
+
+The desktop verifier staged interface cases, including the equipment screens, both new research panels, 36 contact files, trial selection, treatment and checkpoint restoration. The separate player replays used WPF controls with the animation waits shortened. See [the scripts](TESTING.md) to reproduce them.
+
+A full 20-mission playthrough and campaign balance testing remain open.

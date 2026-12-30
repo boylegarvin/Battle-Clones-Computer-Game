@@ -45,7 +45,7 @@ namespace BattleClones {
     string info=u==null?B.title[hover]+(terrain=="wall"||terrain=="water"?"   /   blocked":terrain=="low"?"   /   partial cover":terrain=="fence"?"   /   concealment • cost 2":B.Cost(hover)==2?"   /   cost 2":"   /   cost 1"):
      u.name+"   "+u.hp+"/"+u.max+" HP   "+(u.enemy?(u.role=="Raptor"?"Pounce 3":u.role=="Behemoth"?"Hide 5+ • Gore":game.Hunter(u)?"Pack Hunter +1":u.role=="Canine"?"Isolated":u.hidden?"Concealed":u.Status)+"   /   "+game.Distance(U,u)+" squares":u.Sentry?u.Gun.rounds+" rounds   /   range 12":u.Status);
     if(game.Field&&u!=null)info=u.name+"  "+u.hp+" HP  /  "+(u.enemy?Game.Awareness(u)+(u.caller&&game.LinkLive?" • Caller":"")+" • "+game.Distance(U,u)+" sq":u.Sentry?u.hold?"Hold fire":"Weapons free":game.Visibility(u));
-    if(u!=null&&u.Vehicle)info=u.dead?"Disabled • blocks movement":u.enemy?"T2  •  Hull "+u.hp+"/18   3/5  •  MG watch "+(u.reaction==S.round?"used":"12"):"APC  •  Hull "+u.hp+"/10   2/6  •  "+u.Gun.rounds+" rounds";
+    if(u!=null&&u.tier==2)info=u.dead?"Wreck • blocks movement":Game.ContactName(u.role)+" • "+u.hp+"/"+u.max+" • T2 • "+(u.role=="ShockTank"?"MG watch "+(u.reaction==S.round?"used":"12"):u.enemy?notes[u.role].Split('|')[0]:u.Gun.rounds+" rds");
     if(game.Field&&game.FindPlans()>=0&&hover==O.job.data)info="Research data • 2 AP • win and extract carrier";
     if(game.Field&&!O.cache&&hover==O.job.cache)info=Game.SupplyNames[O.job.salvage-3]+" +"+O.job.salvage+" LP on victory • 1 AP"+(O.job.jammer&&O.job.patrol.Pending?" • cancels patrol":"");
     if(game.LinkLive&&hover==O.job.relay)info=game.LinkName+" • "+O.job.relayHP+" HP • Cut link or Sabotage";
@@ -130,13 +130,16 @@ namespace BattleClones {
   }
   string Hint(string key){
    switch(key){
-    case "Drive":return "Select the top left of the 3 × 2 hull • 8 squares • loud";
-    case "Cannon":return "Autocannon • T2 • 1 round • range 20";
+    case "Drive":return "Choose the hull’s top left • move "+game.Stride(game.APC)+" • loud";
+    case "Coax":return "MG • T1 • 6 rounds • +1 die • range 16";
+    case "Breech":return "Cycle the railgun for the next shot";
+    case "Rockets":return game.APC.kit.guns[1].rounds+" missiles left • range 30 • blast "+(game.APC.role=="Manticore"?"3":"2")+" • hits allies";
+    case "Cannon":return game.APC.role=="MBT"?"Shock • 2d6 • range 30 • once per round":game.APC.role=="Goliath"?"Piercing railgun • 3d6 • range 40":"Autocannon • T2 • 1 round • range 20";
     case "Salvo":return "Autocannon • T2 • 6 rounds • +1 die • range 20";
     case "Driver":case "Gunner":return "Move to an empty station";
-    case "Exit":return "Choose a highlighted square beside the APC";
+    case "Exit":return "Choose a highlighted square beside the hull";
     case "Board":return "Enter the first vacant station or ride as a passenger";
-    case "Patch":return "Tech • one attempt per APC • restore d6 Hull per hit";
+    case "Patch":return "Tech • one attempt per hull • restore d6 Hull per hit";
     case "Set up":return "Place a sentry beside the Tech. Fires at round end. Range 12.";
     case "Pack up":return "Select an adjacent sentry to carry it to the vault.";
     case "Shield":return "Negate up to 5 damage on the next hit. Two charges per operation.";
@@ -153,8 +156,7 @@ namespace BattleClones {
     case "Cool":return "Vent the beam laser before firing again.";
     case "Scan":return "Detect concealed contacts within 12. Three successes reveal them.";
     case "Boost":return "Free • +1 AP for d3 turns, then −1 die for d3 turns.";
-    case "Sneak":return "Move up to "+game.SneakRange(U)+" quietly • one square grants +1 stealth die";
-     case "Hide":return "Break contact in cover or outside enemy sight";
+    case "Sneak":return "Sneak "+game.SneakRange(U)+" • end in cover or tap yourself there to hide";
      case "Search":return "Use Control to spot hidden contacts within 8";
      case "Smoke":return "Block sight in radius 3 for d3+1 rounds";
      case "Sabotage":return "Fire at the distress link";
@@ -174,7 +176,7 @@ namespace BattleClones {
     case "Reload":return U.Gun.id=="grenadier"?"Load one loose grenade for 2 AP":U.Gun.spares+" spares. Discard remaining rounds.";
     case "Switch":return "Equip "+game.kit.weapons[U.kit.guns[1-U.kit.slot].id].name+".";
     case "Dodge":return "Cancel hits on the next incoming attack with Control.";
-    case "Stabilize":return "Adjacent bleeding ally • Control test • costs 1 gel.";
+    case "Stabilize":return "1 gel • Control to stabilize and put out flames.";
     case "Stimgel":return "Heal yourself or an adjacent clone for 1d6 + 3 HP.";
     case "Knife":return "Melee • 1d3 + successes • no ammunition.";
     case "Assist":return "Adjacent ally gains +1 die to disengage.";
@@ -191,7 +193,7 @@ namespace BattleClones {
     Txt(deploy?(game.Field?game.m.name.ToUpperInvariant():game.Inside?"VAULT ACCESS LIFT":"SOUTH LANDING ZONE"):S.phase=="won"?"YARD SECURE":"SQUAD LOST",240,y+16,26,deploy?white:S.phase=="won"?mint:red,"title");
     string body=deploy?"Choose a formation or select a clone and click a highlighted square.":S.phase=="won"?"“That’s the last of them. Take a breath, clones. I’ll keep watch.”":"“All four signals lost. I’ll remember your names.”";
     string risk=deploy?OpeningRisk():"";
-    if(deploy&&game.APC!=null)risk="Select a clone, then Drive or Gun to assign seats. Other clones start on foot.";
+    if(deploy&&game.APC!=null)risk=Game.Walker(game.APC)?"Select a clone and click Pilot. One pilot drives and fires.":"Select a clone, then Drive or Gun to assign seats. Other clones start on foot.";
     Txt(risk==""?body:risk,240,y+54,15,risk==""?white:amber,"normal",bw-248);
     if(deploy){
      Button(240,y+94,152,40,"01   /   CENTER",()=>game.Formation(0),false,"Keep the squad close",S.formation==0);
@@ -199,10 +201,10 @@ namespace BattleClones {
      if(game.APC==null)Txt("Wheel to zoom    •    Drag to pan",580,y+103,15,soft,"normal",bw-590);
      else{
       var crew=game.DropCrew();
-      for(int i=0;i<2;i++){
+      for(int i=0;i<crew.Length;i++){
        int k=i;
-       Button(569+i*196,y+94,188,40,(i==0?"DRIVE":"GUN")+"   /   "+crew[i].line.last,()=>{
-        if(U.frame)Notify("Battleframes cannot board the APC");else game.AssignPost(U,k);
+       Button(569+i*196,y+94,188,40,(crew.Length==1?"PILOT":i==0?"DRIVE":"GUN")+"   /   "+crew[i].line.last,()=>{
+        if(U.frame)Notify("Battleframes cannot board vehicles");else game.AssignPost(U,k);
        },false,"Select a clone, then assign this station",crew[i]==U);
       }
      }
@@ -242,8 +244,8 @@ namespace BattleClones {
    Txt(U.name,16,y+51,18,white,"title",225);
    if(U.Mounted){
     var hull=game.APC;
-    Txt("APC   /   "+U.station.ToUpperInvariant(),16,y+77,14,mint,"mono");
-    Txt(hull.hp+" HULL  •  "+hull.Gun.rounds+" RDS",16,y+99,14,amber,"mono");
+    Txt(hull.role.ToUpperInvariant()+" / "+(Game.Walker(hull)?"PILOT":U.station.ToUpperInvariant()),16,y+77,14,mint,"mono");
+    Txt(hull.hp+" HULL  •  "+hull.Gun.rounds+(hull.role=="APC"?"":" + "+hull.kit.guns[1].rounds)+" RDS",16,y+99,14,amber,"mono");
     Txt(game.Aboard(U)?"IN EVAC ZONE":"OUTSIDE EVAC",16,y+141,12,game.Aboard(U)?mint:amber,"mono");
    }else{
    Txt(gun.name,16,y+77,14,soft);
@@ -253,8 +255,8 @@ namespace BattleClones {
    else if(!U.Mounted&&U.kit.incendiary)Txt("INCENDIARY   /   "+U.kit.LooseOrLoaded+" LEFT",16,y+141,12,amber,"mono");
    else if(!U.Mounted&&U.role=="Tech"&&U.kit.gear=="Sentry")Txt(U.kit.packed.Count+" PACKED • "+(U.fieldAction?"TECH +1":"TECH USED"),16,y+141,12,amber,"mono");
    string[] menu=game.Menu(U);int cols=(menu.Length+1)/2;
-   double w=U.Mounted?Math.Min(209,(bw-222)/cols):(bw-222)/cols;
-   if(U.Mounted){double x=208+w*cols+12;Txt("TIER 2   /   UCMC",x,y+58,15,mint,"mono");Txt(U.station=="Driver"?"Pick the top left of the hull.":U.station=="Gunner"?"Salvo fires six rounds for +1 die.":"Exit beside the hull to use personal gear.",x,y+85,15,white,"normal",bw-x-12);Txt("Any part of the hull in the mint zone extracts all crew.",x,y+109,14,soft,"normal",bw-x-12,false,true);}
+   double w=U.Mounted?Math.Min(176,(bw-222)/cols):(bw-222)/cols;
+   if(U.Mounted){double x=208+w*cols+12;Txt("TIER 2   /   UCMC",x,y+58,15,mint,"mono");Txt(Game.Walker(game.APC)?(game.APC.breech?"Cycle the railgun for 2 AP.":"One pilot drives and fires."):U.station=="Driver"?"Pick the top left of the hull.":U.station=="Gunner"?game.APC.role=="MBT"?"Coax fires six MG rounds.":"Salvo spends six rounds.":"Exit beside the hull to use personal gear.",x,y+85,15,white,"normal",bw-x-12);Txt("Any part of the hull in the mint zone extracts all crew.",x,y+109,14,soft,"normal",bw-x-12,false,true);}
    if(menu.Length%2==1)Button(208+(cols-1)*w,y+103,w-6,47,"NEXT  ›",Cycle,false,"Tab   /   Next ready clone");
    for(int i=0;i<menu.Length;i++){
     string key=menu[i];int ap=Game.Cost(U,game.Role(U),key);
@@ -262,6 +264,9 @@ namespace BattleClones {
     bool selected=key==mode&&ours&&(U.ap>0||key=="Inject");
     string why=U.ap<=0&&key!="Inject"?"Select a ready clone":U.ap<ap?"Requires "+ap+" actions":!ours?"Enemy turn":"";
     if(Game.Immediate(key)&&why=="")why=game.Preview(U,key,U.pos).error;
+    if(U.Mounted&&(key=="Rockets"||key=="Cannon"&&game.APC.role=="MBT")&&game.APC.fired==S.round)why="Already fired this round";
+    if(U.Mounted&&(key=="Rockets"||key=="Coax")&&game.APC.kit.guns[1].rounds<(key=="Coax"?6:1))why="Insufficient ammo";
+    if(U.Mounted&&(key=="Cannon"||key=="Salvo")&&game.APC.Gun.rounds<(key=="Salvo"?6:1))why="Insufficient ammo";
     if((key=="Burst"&&U.Gun.rounds<gun.burst)||((key=="Spread"||key=="Fire"||key=="Aim")&&U.Gun.rounds==0))why="Insufficient ammo";
     if(U.Gun.id=="beam"&&U.kit.hot&&(key=="Fire"||key=="Aim"))why="Overheated • Cool first";
     if(key=="Reload"&&U.Gun.id=="grenadier"&&U.kit.frags==0)why="No loose grenades";
@@ -271,7 +276,7 @@ namespace BattleClones {
     Box(x,t,w-6,47,selected?"44392C":hot?"37434A":box,selected?amber:line,selected?1.6:1);
     bool system=key=="Plasma"||key=="Missile"||key=="Cloak"||key=="Shield"||key=="Inject"||key=="Dispense"||key=="Jet";
     string c=why!=""?"819098":selected?amber:system?Rig.Accent[U.rig]:white;
-    string label=(key=="Plans"?"Data":key)+(key=="Missile"?" ×"+U.kit.guns[1].rounds:system&&key!="Plasma"&&key!="Jet"?" ×"+U.charges:key=="Smoke"?" ×"+U.kit.smoke:key=="Throw"?" ×"+U.kit.frags:key=="Launch"?" ×"+(U.Gun.id=="grenadier"?U.Gun.rounds:U.kit.loaded):key=="Stimgel"?" ×"+U.kit.gel:"");
+    string label=(key=="Plans"?"Data":key=="Breech"?"Cycle rail":key=="Cannon"&&game.APC.role=="Goliath"?"Railgun":key=="Cannon"&&game.APC.role=="MBT"?"Shock":key)+(key=="Missile"?" ×"+U.kit.guns[1].rounds:system&&key!="Plasma"&&key!="Jet"?" ×"+U.charges:key=="Smoke"?" ×"+U.kit.smoke:key=="Throw"?" ×"+U.kit.frags:key=="Launch"?" ×"+(U.Gun.id=="grenadier"?U.Gun.rounds:U.kit.loaded):key=="Stimgel"?" ×"+U.kit.gel:"");
     if(w<104){}else if(key=="Set up"||key=="Pack up")Image("sentry.png",x+8,t+1,21,26);else Symbol(key,x+19,t+16,selected?amber:c);
     if(w<89&&label.Length>=9)label=label.Replace(" ×"," ").Replace("Stabilize","Stabil.").Replace("Dispense","Treat").Replace("Extinguish","Douse").Replace("Stimgel","Gel");
     Txt(label,x+(w<104?6:32),t+5,w<89?12:cols>6?13:14,c,"bold",w-(w<104?12:40));

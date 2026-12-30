@@ -34,6 +34,7 @@ namespace BattleClones {
   Order HostileOrder(Unit z,List<Unit> live){
    string r=z.role;
    if(!Field||r=="Raptor"||r=="Behemoth"||r=="Canine")return null;
+   if(z.tier==2||r=="Guard"||r=="Crab"||r=="Choir"||r=="Scorcher")return MetalAttack(z,live);
    var power=Ability(z,live);if(power!=null)return power;
    if(r!="Purifier"&&r!="Wight"&&r!="Vitarch"&&r!="Spider"&&r!="Pede")return Variant(z,live);
    int range=r=="Purifier"&&z.shots<10?20:r=="Wight"&&z.shots<12?18:r=="Vitarch"?10:1;
@@ -46,7 +47,7 @@ namespace BattleClones {
    int hits=Test(z,z.stats["Combat"]-(close||r=="Purifier"||r=="Vitarch"?0:b.Sight(z.pos,v.pos)),z.name+" • "+key);
    if(v.dodge>=0){hits-=v.dodge;v.dodge=-1;}
    if(hits>0){
-    int prior=v.hp;Damage(v,Die(close?3:6)+hits,z,r=="Vitarch");
+    int prior=v.hp;Damage(v,Die(close?3:6)+Extra(hits),z,r=="Vitarch");
     if(close&&r=="Wight"&&z.burn==0)z.hp=Math.Min(z.max,z.hp+prior-v.hp);
     if(v.Ready&&!v.Sentry&&!v.Vehicle){
      if(key=="Plasma")v.burn=1;

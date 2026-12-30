@@ -1,10 +1,29 @@
-BATTLE CLONES 2    /    FRONTIER PATROL    5.2
+BATTLE CLONES 2    /    FRONTIER PATROL    5.3
 
 Extract the Windows release ZIP, open the extracted folder and run Frontier Patrol.exe. Requires Windows x64 with .NET Framework 4.8. Keep Assets and Content beside the executable.
 
+HEAVY METAL    /    QUICK START
+
+Run Heavy Trials.cmd to start at Kestrel with every project online. Click GOLIATH / 12 LP on the manifest. Choose the enemy with the arrows beside TRIAL TARGET before selecting a vehicle. This practice patrol uses its own checkpoint. Relaunch for a fresh trial.
+
+On a normal patrol, open HEAVY SUPPORT on the manifest after project 08. One vehicle or walker can deploy if the landing zone has room. Multi-map assignments and interiors cannot carry your vehicle. Any confirmed Tier 2 contact brings one free anti-materiel rifle and one free LATW for that assignment.
+
+ 6 LP   APC          Driver + gunner, room for passengers. Cannon or six-round Salvo.
+ 9 LP   BATTLE TANK  Driver + gunner. Shock once per round. Coax spends six rounds.
+10 LP   MANTICORE    One pilot. Autocannon and twelve missiles. Fire one per round.
+12 LP   GOLIATH      One pilot. Piercing railgun, cycle for 2 AP. Four missile pairs.
+
+Select a clone, then PILOT, DRIVE or GUN on the deployment screen. Suited soldiers stay on foot. Walkers ignore rough ground. Rockets target a visible enemy and can also hit your own team. Exit to use personal gear or work an objective. Touch the mint zone with any part of the hull to bring everyone aboard it home.
+
+FIELD CHANGES
+
+Select a wounded clone on the manifest and press FULL HP / 1 LP. Treatment spends one LP immediately. Stress and trauma stay. Successful Stabilize now puts out fire.
+Switch costs 1 AP in either direction. Snipers can take Follow Through on promotion to get 1 AP back after an Aim kill. The first surviving success scores the hit. Three successes with a standard rifle deal 1d6+2 before armour.
+Sneak into cover to break tracking. Choose Sneak and target your own square to hide in place when out of clear view.
+
 POWERED INFANTRY    /    TRY THE SUITS
 
-Run Suit Trials.cmd for a practice rescue on Port Mercer. All seven projects are available. You start with a Starhammer and a Medic suit. Select either pilot and choose ARMOUR to change suits. Select STANDARD to free up a slot. Relaunch the trial to reset the scenario. Trials have their own checkpoint and never overwrite the normal patrol.
+Run Suit Trials.cmd for a practice rescue on Port Mercer. All nine projects are available. You start with a Starhammer and a Medic suit. Select either pilot and choose ARMOUR to change suits. Select STANDARD to free up a slot. Relaunch the trial to reset the scenario. Trials have their own checkpoint and never overwrite the normal patrol.
 
 Run Frontier Patrol.exe for a normal patrol. Project 07 unlocks all four suits together. Any two clones can wear suits on an outdoor drop. Two of the same model are allowed. Each pilot keeps their primary weapon and replaces their armour and sidearm. Leave two unsuited clones for the APC. Open FIELD GUIDE > SUITS in combat for a refresher.
 
@@ -15,9 +34,9 @@ Run Frontier Patrol.exe for a normal patrol. Project 07 unlocks all four suits t
 
 APPLIED RESEARCH    /    FIELD GUIDE
 
-Open TECHNOLOGY on the crew screen to see your seven projects. Find the violet data case on a mission marked RESEARCH DATA. Stand on or beside it, choose TAKE DATA and confirm for 2 AP. Win with that carrier aboard the final lift. Amber supplies are a separate pickup. You can bring both home.
+Open TECHNOLOGY on the crew screen to see your nine projects. Find the violet data case on a mission marked RESEARCH DATA. Stand on or beside it, choose TAKE DATA and confirm for 2 AP. Win with that carrier aboard the final lift. Amber supplies are a separate pickup. You can bring both home.
 
-The next project comes online automatically for the whole tour. Each successful recovery has a 15% chance of unlocking two consecutive projects. Research itself costs no LP. There are three opportunities in each block of four missions through mission 16. Missions 17, 18 and 19 each have a 50% chance of offering one more. Sites disappear once you have all seven projects.
+The next project comes online automatically for the whole tour. Each successful recovery has a 15% chance of unlocking two consecutive projects. Research itself costs no LP. There are three opportunities in each block of four missions through mission 16. Missions 17, 18 and 19 each have a 50% chance of offering one more. Sites disappear once you have all nine projects.
 
 Choose an assigned clone in the drop manifest. Select PRIMARY, SIDEARM, ARMOUR, AUXILIARY or GRENADES to compare options and see their costs. You can keep your starting weapons, flamer, combat shotgun, sentry or Tech kit, motion tracker, silencer, extra gel and smoke from the first drop. Snipers have a standard auto pistol.
 
@@ -28,6 +47,8 @@ Choose an assigned clone in the drop manifest. Select PRIMARY, SIDEARM, ARMOUR, 
 05   Incendiary Weapons       Psycho shotgun and incendiary grenades
 06   Cybernetic Surgery       Adrenal booster and subdermal armour
 07   Battleframe Fabrication  Grunt-X4, Starhammer-X55, Shadow-VX and Medic-MKII
+08   Heavy Vehicles           Combat APC and battle tank
+09   Battlemechs              Manticore and Goliath
 
 After project 05, switch any clone's entire frag supply to incendiary for 1 LP at issue. Throws, both launchers and the two extra grenades in the Grunt all use the chosen type. Other clones can keep frags. Smoke is separate. Fire can hurt your own squad as it crosses burning tiles, so keep a path back to the lift.
 
@@ -45,7 +66,7 @@ Clear all hostiles and extract. A three-unit patrol arrives in round five if you
 
 START
 New Campaign opens six personnel files. Select a clone, click a name to replace it and type. Tab switches fields. Roll Name randomizes the selected name. Roll All Names preserves roles. Pick a role for each soldier. Roles may repeat. Use minus to free a die, then plus to spend it. Assign exactly eight dice with 2–4 per stat. Choosing another role resets the preset. Use My Squad opens the review. Quick Start uses the original preset. Begin Tour commits the campaign.
-This build starts with a clean 5.2 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
+This build starts with a clean 5.3 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
 
 FIRE AND STEEL
 Choose an assigned clone in the manifest and click the primary weapon on the right. Every role can take a Combat Shotgun for free or a Flamer for 1 LP. After project 05, issue the Psycho incendiary auto shotgun for 2 LP per deployment.
@@ -64,7 +85,7 @@ Four clones deploy free, a fifth costs 1 LP and a sixth adds 2 LP. Choose an ass
 Salvage for 1 AP and win to collect LP. A marked signal-cut cache cancels a scheduled wave. Battleframe issue replaces the sidearm and armour. The clinic installs implants between missions. Body loss destroys them.
 
 INFILTRATION
-Read the landing type and reinforcement condition at briefing. Covert offers up to three approach rounds before the usual ten combat rounds. Contested and Hot start with opposed Command. Press N or click Noise to preview sound. Sneak spends 1 AP for three movement points, or four with Stealth Master. One step adds a die. Move normally in clear view and the observer spots you. Hide in cover. Break sight and relocate before pursuers investigate your last position.
+Read the landing type and reinforcement condition at briefing. Covert offers up to three approach rounds before the usual ten combat rounds. Contested and Hot start with opposed Command. Press N or click Noise to preview sound. Sneak spends 1 AP for three movement points, or four with Stealth Master. One step adds a die. Move normally in clear view and the observer spots you. Sneak in cover to hide. Break sight and relocate before pursuers investigate your last position.
 
 Attack to open combat. Heightened Senses can deny an ambush. A successful opening shot uses combat AP. An enemy initiative win holds the shot and waits for acknowledgement. Taking an objective or being spotted starts the combat clock.
 
@@ -85,4 +106,4 @@ Ten full rounds per generated battlefield. Leave early if ready. At the deadline
 Win at least 14 of 20 including the last evacuation. Seven failures or insufficient bodies ends the patrol.
 
 SAVE
-F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.2. Prior versions keep their saves separately.
+F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.3. Prior versions keep their saves separately.
