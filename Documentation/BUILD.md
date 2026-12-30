@@ -8,6 +8,12 @@ Run `Heavy Trials.cmd` or pass `--metal-trials` to Frontier Patrol.exe for an is
 
 Run `Suit Trials.cmd` or pass `--suit-trials` to Frontier Patrol.exe for a repeatable Web Line equipment trial in an isolated profile. Its manifest starts with projects online. The normal launch still starts a fresh watch with research at zero.
 
+## Patrol geography
+
+Content/frontier.json indexes the 18 maps, interior and night flags, clearances and follow-on pools. Content/site9.json through site17.json pair the new paintings in Assets with their 36 × 27 layouts. Site 6 uses pack.json. The Colony Dust vault uses vault.json. Maps use zero-based coordinates internally. The displayed coordinates start at 01.
+
+Patrol.cs chooses main assignments and validates infantry routes. Operations.cs chooses boss sites. Contacts.cs and Operation.cs check the terrain for large arrivals. Metal.cs tests approach routes with actual hull sizes. Production/FrontierTest.cs checks coverage and transfers. Verify.cs saves deployment views, briefings and a static contact sheet in the verification directory.
+
 ## Code guide
 
 - Metal.cs schedules heavy contacts, validates landing clearance and resolves new creature abilities. Heavy.cs handles vehicle stations and combat. MetalView.cs loads three standee sheets, the requisition screen and quick trial. Production/MetalTest.cs covers the new controls and personnel mechanics.

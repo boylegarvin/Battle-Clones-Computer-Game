@@ -1,4 +1,8 @@
-# Heavy Metal verification
+# New Frontiers verification
+
+Run the commands below in fresh test directories. The first nine PlayerCheck commands start ordinary campaigns on all nine new sites. The packaged checks also run Recovery, Shadow and Manticore. The other commands are available for regression testing. The WPF verifier opens each new briefing, restores the deployment checkpoint, checks initiative and writes Survey9–17, Site9–17 and New-Frontiers.png.
+
+The model sweep checks all 18 primary sites, all 400 follow-on choices over 100 patrols, actual transfers into boss battles on each new site, deployment with both formations, crowded entry points and vehicle clearance.
 
 The 5.3 checks exercise all 32 trial combinations, independent research and LP gates, one or two crew stations, wreck evacuation, ammunition, firing limits and every additional personnel change. The route sweep checks both formations on 100 ordinary watches and 100 Kestrel openers. The WPF verifier displays all 36 contact files and exercises the motor pool and medbay.
 
@@ -14,6 +18,15 @@ Run the following from PowerShell after building both tools.
 
 ```powershell
 Start-Process -FilePath '.\Frontier Patrol.exe' -ArgumentList '--verify TestRuns/Desktop' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/BlackHollow 9 fight,end,fight,end,fight,end,#Line,fight,end,fight,end,fight,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/Pandora 13 3-sneak,3-sneak,#Road,end,3-home,3-home,fight,end,fight,end,fight,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/DrownedCity 32 fight,end,fight,end,fight,end,#Defend,fight,end,fight,end,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/Nursery 124 fight,end,fight,end,fight,end,fight,end,fight,end,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/Kralos 5 fight,end,fight,end,fight,end,fight,end,fight,end,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/WhiteGrave 15 fight,end,fight,end,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/Erebus 7 fight,end,fight,end,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/Bastion 3 fight,end,fight,end,depart' -WindowStyle Hidden -Wait -PassThru
+Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/Warrens 24 fight,end,fight,end,depart' -WindowStyle Hidden -Wait -PassThru
 Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/FinalCrew 47 heavy,4-Aim-18-8,3-LATW-18-8,2-Salvo-18-8,2-Salvo-18-8,1-Drive-14-19,1-Exit-15-21,#Foot,end,1-Board,1-Drive-14-20,#Crew,depart' -WindowStyle Hidden -Wait -PassThru
 Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/FinalAssault 47 heavy,six,4-Aim-18-8,3-LATW-18-8,2-Salvo-18-8,2-Salvo-18-8,fight,end,fight,end,fight,#Three,end,fight,depart' -WindowStyle Hidden -Wait -PassThru
 Start-Process -FilePath '.\PlayerCheck.exe' -ArgumentList 'TestRuns/Hold 1 heavy,fight,end,fight,end,fight,end,fight,end,#Patrol,depart' -WindowStyle Hidden -Wait -PassThru

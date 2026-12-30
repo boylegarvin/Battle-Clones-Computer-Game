@@ -1,5 +1,23 @@
 # Battle Clones 2 · Frontier Patrol rules
 
+## New Frontiers · Stage 5.4
+
+Each of the first eighteen assignments begins at a distinct site. Assignment 19 returns to a previous battlefield with a new objective. Last Flight Out closes the watch at Kestrel. The four boss stages draw separately, avoiding the preceding landing and the next assignment. They can revisit a location earlier.
+
+| Site | Ground |
+| --- | --- |
+| Pandora IV | The colony gates and packing sheds flank a long road. |
+| Black Hollow | The mine and ore carts break up the approach along the tracks. |
+| Kralos IV | The mountain ridges split the pass into lanes. |
+| The White Grave | Wreckage shelters troops crossing the open snow. |
+| Erebus Prime | A broken convoy interrupts the desert road. |
+| The Nursery | Growth tanks divide an infested laboratory. Interior. |
+| Bastion Nine | Emplacements overlook the yard. Darkness helps concealment. |
+| The Drowned City | Canal bridges funnel movement. Shots can cross open water. |
+| The Warrens | Stone pillars and branching galleries break sight lines. Interior. |
+
+All maps use the same 36 × 27 grid. Low cover stops movement and protects against shots. Walls block sight. Rough ground costs two movement points. The Nursery, the Warrens, Lysander and Persephone are dark interiors. Pelagos admits a three-square-wide hull but excludes the four-square-wide battle tank. A suitable landing lane must also be clear for the chosen hull.
+
 ## Heavy Metal · Stage 5.3
 
 On the manifest, **Heavy Support** offers one hull on an outdoor, single-map assignment with space for it. Clearance depends on footprint, terrain, both squad formations, enemy positions and mission markers. Infantry Only releases the reservation. The cost is collected with the rest of the manifest. No vehicle persists to another map. **Heavy Trials.cmd** starts a separate practice patrol with both projects online. The arrows beside Trial Target cycle through the eight heavy opponents before selection.
@@ -180,13 +198,13 @@ One implant per body, two at level 3, no duplicates. The adrenal booster require
 
 ## Stage 4 campaign rulings
 
-Each tour stores its route when commissioned. A generated tour draws from nine sites and seven objectives. Colony Dust runs separately as a tutorial with its own checkpoint.
+Each tour stores its route when commissioned. A generated tour draws from eighteen sites and seven objectives. Colony Dust runs separately as a tutorial with its own checkpoint.
 
-Eight full-board paintings join the Vesper yard in the mission pool. The vault remains part of Colony Dust. Six frames of the transport indicator correspond to the six launches. Earlier results can shift the scheduled wave within rounds 4 to 6. Optional incidents on the ship let the crew recover 2 HP and one Stress per active body, or salvage 4 LP.
+Seventeen full-board paintings join the Vesper yard in the mission pool. The vault remains part of Colony Dust. Six frames of the transport indicator correspond to the six launches. Earlier results can shift the scheduled wave within rounds 4 to 6. Optional incidents on the ship let the crew recover 2 HP and one Stress per active body, or salvage 4 LP.
 
 A successful tour needs 14 wins including Last Flight Out. Seven failures, a failed finale or insufficient bodies to field four ends the watch. Kestrel launches one transport per qualifying defense round. Hold for six and extract. There is no fabrication after tour end.
 
-The fifth soldier adds 1 LP and the sixth adds 2 more. The surcharge applies once per deployment in all modes. The two Colony Dust boards share one manifest. Tagging an amber cache costs one action and pays only on success. Grunt-X4 research costs 12 LP and each outdoor issue costs 4 LP. One pilot gains armour, 3 HP, two extra frags, a gel, a jump and a flamer. A pod refills ready clones’ active weapons and supplies gel.
+The fifth soldier adds 1 LP and the sixth adds 2 more. The surcharge applies once per deployment in all modes. The two Colony Dust boards share one manifest. Tagging an amber cache costs one action and pays only on success. Project 07 unlocks the Grunt-X4 for 4 LP per outdoor deployment. A pod refills ready clones’ active weapons and supplies gel.
 
 ## Patrol operations
 

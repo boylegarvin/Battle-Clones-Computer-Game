@@ -21,8 +21,9 @@ namespace BattleClones {
    foreach(int i in picks){
     var j=T.route[i];int f=Array.IndexOf(front.forces,j.faction);
     string boss=new[]{"Behemoth","Nexus","Shaper","Queen"}[f];
-    var sites=new[]{new[]{6,2,5,8},new[]{2,5,6,8},new[]{8,0,4,1},new[]{3,8,6,1}}[f];
-    int k=sites.First(v=>v!=j.site&&v!=T.route[i+1].site);
+    var choice=new Random(s.seed^0x54B0^i);
+    int k=front.followOnSites[f].Where(v=>v!=j.site&&v!=T.route[i+1].site)
+     .OrderBy(v=>T.route.Count(t=>t.next!=null&&t.next.site==v)).ThenBy(v=>choice.Next()).First();
     string[] reveal={
      "The trail ends at a conversion plant. Something has torn the loading doors off their hinges. Kill the Behemoth before it reaches the ship.",
      "The last drone transmitted a wake command. An Exterminator has come online. Break the link by destroying the machine.",
@@ -37,15 +38,7 @@ namespace BattleClones {
     second.points=new[]{open.Where(p=>p/36>=7&&p/36<=12).OrderBy(p=>Math.Abs(route.cost[p]-14)).First()};
     open.Remove(second.points[0]);
     second.cache=open.First(q=>q/36>=13);
-    // The boss needs a continuous route from its initial footprint to the approach.
-    if(kit.roles[boss].size==2){
-     var mobile=new Unit{width=2,height=2};
-     int start=Enumerable.Range(0,board.N).First(p=>board.zone[p]&&board.Fit(mobile,p)>0);
-     mobile.pos=start;var reach=board.Paths(mobile,board.N*2);
-     open=open.OrderBy(q=>reach.cost[q]==int.MaxValue?1:0).ToList();
-     PlaceContacts(second,board,open);
-     if(reach.cost[second.starts[0]]==int.MaxValue)throw new Exception("Boss blocked at "+maps[k].name);
-    }else PlaceContacts(second,board,open);
+    PlaceContacts(second,board,open);
     j.next=second;
    }
   }

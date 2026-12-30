@@ -123,7 +123,8 @@ namespace BattleClones {
    if(Field&&!Family(J.faction).Contains(role))throw new InvalidOperationException("Foreign reinforcement");
    int origin=PointAt(m.entries[entry]);int size=kit.roles[role].size;
    var body=new Unit{width=size,height=size};
-   var spawn=Field&&size==1?EntryCell(origin):Enumerable.Range(0,b.N).Where(p=>p%b.W+size<=b.W&&p/b.W+size<=b.H&&b.Cells(body,p).All(a=>!b.Solid(a)&&At(a)==null))
+   var lane=Field&&size==2?new Board(m).LandingRoutes(body):null;
+   var spawn=Field&&size==1?EntryCell(origin):Enumerable.Range(0,b.N).Where(p=>(lane==null||lane.cost[p]!=int.MaxValue)&&p%b.W+size<=b.W&&p/b.W+size<=b.H&&b.Cells(body,p).All(a=>!b.Solid(a)&&At(a)==null))
     .OrderBy(p=>b.D(p,origin)).First();
    var u=Create(name,role,spawn,null);if(Field){u.home=spawn;u.interest=J.points.FirstOrDefault();if(J.points.Length==0)u.interest=J.cache;u.awareness=2;u.hidden=role=="Stalker"||role=="Assassin";UpdateSight();}else b.Index(s);if(!u.unseen)Log(name+" enters at "+b.Label(spawn));BurnGround(u,BurningTile(u,u.pos));return u;
   }

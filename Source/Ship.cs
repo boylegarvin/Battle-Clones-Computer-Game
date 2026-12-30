@@ -56,7 +56,7 @@ namespace BattleClones {
     Image("title.png",55,48,340,30.8);Txt("2",405,42,35,amber,"title");
     Txt("UCMC    /    MENTOR-CLASS STRIKE SHIP     +     "+O.ship.ToUpperInvariant(),56,101,16,white,"mono");
     double baseY=H-435;
-    Box(58,baseY,50,4,red);Txt("5.3   HEAVY METAL    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
+    Box(58,baseY,50,4,red);Txt("5.4   NEW FRONTIERS    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
     Txt("FRONTIER",51,baseY+53,91,white,"title");Txt("PATROL",51,baseY+139,91,white,"title");
     Txt("Twenty assignments. Six clone lines. One ride home.",60,baseY+242,19,white,"normal",570,false,true);
     Button(60,H-106,219,54,"NEW CAMPAIGN   ›",Proceed,true);

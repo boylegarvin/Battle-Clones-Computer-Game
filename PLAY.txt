@@ -1,8 +1,16 @@
-BATTLE CLONES 2    /    FRONTIER PATROL    5.3
+BATTLE CLONES 2    /    FRONTIER PATROL    5.4
 
 Extract the Windows release ZIP, open the extracted folder and run Frontier Patrol.exe. Requires Windows x64 with .NET Framework 4.8. Keep Assets and Content beside the executable.
 
-HEAVY METAL    /    QUICK START
+NEW FRONTIERS    /    QUICK START
+
+Choose NEW CAMPAIGN, then QUICK START for the default squad or USE MY SQUAD to make your own. Select BEGIN TOUR. All nine new sites including Pandora IV are in the normal rotation. Heavy Contact still starts at Kestrel.
+
+The first eighteen assignments each start on a different battlefield. A mission with a second drop can take you back to familiar territory sooner. Read the site report on the briefing. On deployment, compare the two squad formations and check the marked enemy approaches.
+
+The Nursery and the Warrens are interiors. Leave the heavy support and suits aboard. On Pelagos, the battle tank is too wide for the approach. The canals in the Drowned City block ground movement but allow fire across the water.
+
+HEAVY METAL    /    PRACTICE
 
 Run Heavy Trials.cmd to start at Kestrel with every project online. Click GOLIATH / 12 LP on the manifest. Choose the enemy with the arrows beside TRIAL TARGET before selecting a vehicle. This practice patrol uses its own checkpoint. Relaunch for a fresh trial.
 
@@ -66,7 +74,7 @@ Clear all hostiles and extract. A three-unit patrol arrives in round five if you
 
 START
 New Campaign opens six personnel files. Select a clone, click a name to replace it and type. Tab switches fields. Roll Name randomizes the selected name. Roll All Names preserves roles. Pick a role for each soldier. Roles may repeat. Use minus to free a die, then plus to spend it. Assign exactly eight dice with 2–4 per stat. Choosing another role resets the preset. Use My Squad opens the review. Quick Start uses the original preset. Begin Tour commits the campaign.
-This build starts with a clean 5.3 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
+This build starts with a clean 5.4 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
 
 FIRE AND STEEL
 Choose an assigned clone in the manifest and click the primary weapon on the right. Every role can take a Combat Shotgun for free or a Flamer for 1 LP. After project 05, issue the Psycho incendiary auto shotgun for 2 LP per deployment.
@@ -106,4 +114,4 @@ Ten full rounds per generated battlefield. Leave early if ready. At the deadline
 Win at least 14 of 20 including the last evacuation. Seven failures or insufficient bodies ends the patrol.
 
 SAVE
-F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.3. Prior versions keep their saves separately.
+F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.4. Prior versions keep their saves separately.

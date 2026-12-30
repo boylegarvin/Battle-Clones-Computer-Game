@@ -1,4 +1,4 @@
-BATTLE CLONES 2   /   STAGE 5.3
+BATTLE CLONES 2   /   STAGE 5.4
 Fight. Die. Repeat.
 
 Battle Clones by David Boyle. Written in 2026.
@@ -36,3 +36,5 @@ Applied Research adds eight equipment and field data illustrations created with 
 Powered Infantry adapts David Boyle’s four example battleframes from the Complete Edition. The new standee atlas was created with OpenAI image generation using the existing Grunt-X4 and Medic standees as visual references.
 
 Heavy Metal includes three new standee sheets created with OpenAI image generation for the digital edition. The vehicles, walker systems and opposition draw on David Boyle’s Battle Clones universe. The compact footprints, variants and campaign encounter profiles are digital adaptations.
+
+New Frontiers includes nine original battlefield illustrations created with OpenAI image generation for this edition. Locations, tactical layouts and site reports draw on David Boyle's Battle Clones universe.

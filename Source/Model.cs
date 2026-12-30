@@ -33,7 +33,7 @@ namespace BattleClones {
  }
  public class Mission {
   public int width,height;
-  public string id,floor,name,objective,transmission;
+  public string id,floor,name,objective,transmission,detail,echo;
   public int[][] zones,formations,doors,interactions,hazards,exits,entries,coverEdges;
   public object[][] terrain;
   public Line[] squad;
@@ -113,7 +113,7 @@ namespace BattleClones {
  }
  public static class Files {
   public static string Root=AppDomain.CurrentDomain.BaseDirectory;
-  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.3");
+  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.4");
   public static JavaScriptSerializer Json=new JavaScriptSerializer(){MaxJsonLength=16777216};
   // CLR reflection can reorder fields between serializations. Compare keys and
   // values recursively while retaining the exact order of turns, units and rolls.

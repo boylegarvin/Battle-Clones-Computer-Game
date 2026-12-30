@@ -40,10 +40,12 @@ namespace BattleClones {
    var starts=new List<int>();
    // Rotate through three approaches without sacrificing footprint safety.
    int lane=j.forecast%3;
+   Routes large=null;
    foreach(var r in j.enemies){
     int w=kit.roles[r].size;
     var body=new Unit{width=w,height=w};
-    Func<int,bool> fits=q=>board.Cells(body,q).All(v=>!board.Solid(v)&&!taken.Contains(v)&&zone.All(z=>board.D(v,z)>=8));
+    if(w==2&&large==null)large=board.LandingRoutes(body);
+    Func<int,bool> fits=q=>(w!=2||large.cost[q]!=int.MaxValue)&&board.Cells(body,q).All(v=>!board.Solid(v)&&!taken.Contains(v)&&zone.All(z=>board.D(v,z)>=8));
     int p=0;
     if(j.faction=="Convergence"&&j.boss==null){
      // Start most machines behind cover. They must manoeuvre to acquire the landing zone.

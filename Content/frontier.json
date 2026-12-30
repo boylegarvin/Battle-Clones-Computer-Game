@@ -63,7 +63,17 @@
   "Glasswood",
   "Persephone",
   "Kestrel",
-  "Vesper-3", "Pelagos", "Orison"
+  "Vesper-3", "Pelagos", "Orison",
+  "Pandora IV", "Black Hollow", "Kralos IV", "The White Grave", "Erebus Prime", "The Nursery", "Bastion Nine", "The Drowned City", "The Warrens"
+ ],
+ "interiors":[0,4,14,17],
+ "darkSites":[0,4,14,15,17],
+ "maxHullWidth":[0,4,4,4,0,4,4,3,4,4,4,4,4,4,0,4,4,0],
+ "followOnSites":[
+  [6,2,5,8,9,10,11,13,17],
+  [2,5,6,8,10,12,13,15,16],
+  [8,0,4,1,11,12,14,15,16],
+  [3,8,6,1,9,10,14,16,17]
  ],
  "stories": [
   "A colony badge opened the perimeter at dawn. Its owner died two winters ago.",

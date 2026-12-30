@@ -4,15 +4,19 @@
 
 Command six clone lines on a twenty-mission patrol of human space. Choose who drops, what they carry and when to call the lift. A veteran can earn another body. A squad caught outside the evacuation zone when the clock runs out stays behind.
 
-**[Download Heavy Metal for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.3/Battle-Clones-5.3-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.3) · [Player guide](PLAY.txt)
+**[Download New Frontiers for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.4/Battle-Clones-5.4-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.4) · [Player guide](PLAY.txt)
 
-![Heavy support selection at Kestrel Terminal.](Documentation/Heavy-Metal.png)
+![The nine new patrol sites, from Pandora IV to the Warrens.](Documentation/New-Frontiers.png)
 
-## Play Stage 5.3
+## Play Stage 5.4
 
 Extract the entire Windows ZIP and run **Frontier Patrol.exe**. Keep `Assets` and `Content` beside it. The game runs offline on 64-bit Windows with .NET Framework 4.8.
 
-**Play Heavy Metal now.** Run **Heavy Trials.cmd**. Click **Goliath / 12 LP** at the top of the manifest. Choose a vehicle or walker and use the arrows beside Trial Target to pick one of eight heavy opponents. This launcher has its own checkpoints.
+**New Campaign → Quick Start → Begin Tour** drops the default squad into the expanded patrol. Choose **Use My Squad** to configure your own clones. Start a fresh watch for 5.4.
+
+The first eighteen assignments take you to eighteen different primary sites. The four two-stage operations can bring you back to familiar ground earlier. Look for the site report on the briefing. On Pandora IV, the gate opens onto a wide road between fortified buildings. At the Drowned City, the canals stop movement but leave a clear shot across the water. The Nursery and the Warrens take the fight indoors.
+
+**Heavy Metal practice.** Run **Heavy Trials.cmd**. Click **Goliath / 12 LP** at the top of the manifest. Choose a vehicle or walker and use the arrows beside Trial Target to pick one of eight heavy opponents. This launcher has its own checkpoints.
 
 On patrol, recover project 08 for the combat APC (6 LP) and battle tank (9 LP), then project 09 for the Manticore (10 LP) and Goliath (12 LP). Choose one on an eligible outdoor drop. Select your crew at deployment. The walkers need one pilot. The tank and APC each use a driver and a gunner.
 
@@ -20,7 +24,7 @@ On patrol, recover project 08 for the combat APC (6 LP) and battle tank (9 LP), 
 
 **Earn the suits on patrol.** Project 07 unlocks all four battleframes. On an outdoor deployment, choose any two pilots. Grunt-X4, Shadow-VX and Medic-MKII cost 4 LP each. Starhammer-X55 costs 6 LP. See the in-game Field Guide under **Suits** for the controls.
 
-This release uses a separate 5.3 checkpoint. Start a new watch and open **Technology** in Ship’s company. Look for the violet data case on a briefing. Win with its carrier aboard to unlock the next project, with a 15% chance of a second. Research costs no LP. The manifest shows issue costs, launcher ammunition and each clone’s grenade choice.
+Open **Technology** in Ship’s company. Look for the violet data case on a briefing. Win with its carrier aboard to unlock the next project, with a 15% chance of a second. Research costs no LP. The manifest shows issue costs, launcher ammunition and each clone’s grenade choice.
 
 - **New Campaign → Heavy Contact** starts a full patrol with an armoured engagement at Kestrel Terminal. Choose the Heavy Contact button on the squad builder, then Begin Tour.
 - **New Campaign → Quick Start** takes the default squad on a procedural patrol. Use My Squad lets you name and configure the team yourself.

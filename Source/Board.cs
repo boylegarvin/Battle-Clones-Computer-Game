@@ -50,6 +50,12 @@ namespace BattleClones {
    }
    return c;
   }
+  // Called on empty terrain, so temporary troop positions never disconnect a lane.
+  public Routes LandingRoutes(Unit body){
+   int start=Enumerable.Range(0,N).First(p=>zone[p]&&Fit(body,p)>0);
+   body.pos=start;
+   return Paths(body,N*2);
+  }
   // Bounded integral edge weights allow a bucket queue with stable direction ties.
   public Routes Paths(Unit u,int limit,bool fog=false){
    var r=new Routes{cost=Enumerable.Repeat(int.MaxValue,N).ToArray(),prior=new int[N]};

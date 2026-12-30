@@ -57,7 +57,7 @@ namespace BattleClones {
    if(v.kit.armour=="wraith")pool++;
    if(v.Has("Stealth Specialist"))pool++;
    if(v.Has("Stealth Master"))pool++;
-   if(b.smoke[at]>0||b.terrain[at]=="fence"||Field&&(J.site==0||J.site==4))pool++;
+   if(b.smoke[at]>0||b.terrain[at]=="fence"||Field&&front.darkSites.Contains(J.site))pool++;
    return pool;
   }
   public int Detection(Unit u){

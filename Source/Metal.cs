@@ -22,6 +22,12 @@ namespace BattleClones {
    Op.asset=id;J.driver=J.gunner=null;return true;
   }
   public static int HeavyChance(int n){return n<4||n>=20?0:n<=5?5:n<=10?15:n<=15?30:45;}
+  static bool Approach(Board board,Unit hull){
+   var route=board.Paths(hull,board.N*2);
+   // Check a playable approach for this exact cross-section, including
+   // diagonal clearance. A roomy but isolated landing pad isn't enough.
+   return Enumerable.Range(0,board.N).Any(q=>q/board.W<=12&&route.cost[q]!=int.MaxValue);
+  }
   void PlanMetal(bool demo){
    // Independent rolls keep infantry, logistics and research plans reproducible.
    var rng=new Random(s.seed^0x5a3b);
@@ -35,7 +41,10 @@ namespace BattleClones {
      }
      if(rng.Next(100)<HeavyChance(i+1))j.heavy=family[7+rng.Next(2)];
     }
-    bool eligible=j.site!=0&&j.site!=4&&j.next==null&&j.boss==null;
+    int maxWidth=front.maxHullWidth[j.site];
+    if(j.heavy!=null&&j.faction=="Convergence"&&kit.roles[j.heavy].span>maxWidth)
+     j.heavy=maxWidth>=kit.roles["SiegeWalker"].span?"SiegeWalker":null;
+    bool eligible=maxWidth>0&&j.next==null&&j.boss==null;
     if(!eligible&&j.heavy==null)continue;
     var map=maps[j.site];var board=new Board(map);
     var reserved=new HashSet<int>(j.points.Concat(new[]{j.data,j.cache,j.relay}));
@@ -49,8 +58,9 @@ namespace BattleClones {
     int axle=board.P(rows[0][0],rows[0][1]);
     if(j.heavy!=null&&j.tank<0){
      var r=kit.roles[j.heavy];var enemy=new Unit{width=r.span,height=r.size};
+     var approach=board.LandingRoutes(enemy);
      int nest=Enumerable.Range(0,board.N).Where(p=>p/board.W>=3&&p/board.W<=12&&board.D(p,axle)>=12&&
-      board.Fit(enemy,p)>0&&board.Cells(enemy,p).All(q=>!reserved.Contains(q)&&!board.zone[q]))
+      approach.cost[p]!=int.MaxValue&&board.Fit(enemy,p)>0&&board.Cells(enemy,p).All(q=>!reserved.Contains(q)&&!board.zone[q]))
       .OrderBy(p=>Math.Abs(board.D(axle,p)-16)+Math.Abs(axle%board.W-p%board.W))
       .FirstOrDefault(p=>{enemy.pos=p;return board.Paths(enemy,r.stride).cost.Count(d=>d<=r.stride)>=6;});
      if(nest>0)j.tank=nest;else j.heavy=null;
@@ -59,9 +69,10 @@ namespace BattleClones {
     if(j.heavy!=null)foreach(int p in board.Cells(new Unit{width=kit.roles[j.heavy].span,height=2},j.tank))reserved.Add(p);
     for(int k=0;k<3;k++){
      var hull=new Unit{width=kit.roles[Assets[k]].span,height=2};
+     if(hull.width>maxWidth)continue;
      int park=Enumerable.Range(0,board.N).Where(p=>board.D(p,axle)<=7&&board.Fit(hull,p)>0&&
       board.Cells(hull,p).All(q=>!reserved.Contains(q))&&board.Cells(hull,p).Any(q=>board.zone[q]))
-      .OrderBy(p=>board.D(axle,p)).FirstOrDefault(p=>{hull.pos=p;return board.Paths(hull,6).cost.Count(d=>d<=6)>=10;});
+      .OrderBy(p=>board.D(axle,p)).FirstOrDefault(p=>{hull.pos=p;return Approach(board,hull);});
      j.parks[k]=park==0?-1:park;
     }
     if(j.issued)j.parks[0]=j.apc;

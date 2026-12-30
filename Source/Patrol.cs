@@ -10,7 +10,7 @@ namespace BattleClones {
  }
  public class Job {
   public Wave patrol=new Wave(),response=new Wave(),distress=new Wave();
-  public string driver,gunner,heavy;
+  public string driver,gunner,heavy,trace;
   public bool issued;
   public int[] parks={-1,-1,-1,-1};
   public int apc=-1,tank=-1;
@@ -31,7 +31,8 @@ namespace BattleClones {
  }
  public class Frontier {
   public string[] kinds,forces,stories,locations,second,voices;
-  public int[] fees;
+  public int[] fees,interiors,darkSites,maxHullWidth;
+  public int[][] followOnSites;
   public string[][] concepts;
  }
  public partial class Game {
@@ -41,7 +42,7 @@ namespace BattleClones {
   public Job J{get{return Op==null?null:Op.job;}}
   public bool Field{get{return J!=null;}}
   public string ActName{get{return Op.number==20?"FINALE":Op.number>15?"CRISIS":Op.number>10?"ATTRITION":Op.number>5?"ESCALATION":"DEPLOYMENT";}}
-  public bool Outdoor{get{return !Inside&&(!Field||J.site!=0&&J.site!=4);}}
+  public bool Outdoor{get{return !Inside&&(!Field||!front.interiors.Contains(J.site));}}
   public int Fee{get{int n=Op.chosen.Count(x=>x);return n<5?0:n==5?1:3;}}
   public bool AtCache(Unit u){return Field&&!Op.cache&&b.D(u.pos,J.cache)<=1&&b.Sight(u.pos,J.cache)>=0;}
   public bool Carry{get{return Field&&(J.kind=="Recover"||J.kind=="Rescue");}}
@@ -68,7 +69,8 @@ namespace BattleClones {
    if(maps!=null)return;
    string dir=Path.Combine(Files.Root,"Content");if(!Directory.Exists(dir))dir="Content";
    front=Files.Read<Frontier>(Path.Combine(dir,"frontier.json"));
-   maps=Enumerable.Range(0,9).Select(i=>i==6?yard:Files.Read<Mission>(Path.Combine(dir,"site"+i+".json"))).ToArray();
+   if(front.maxHullWidth.Length!=front.locations.Length)throw new InvalidDataException("Missing landing clearance");
+   maps=Enumerable.Range(0,front.locations.Length).Select(i=>i==6?yard:Files.Read<Mission>(Path.Combine(dir,"site"+i+".json"))).ToArray();
   }
   public static string Outcome(int number,int wins,int losses,bool won,bool stranded){
    if(number>=20)return won&&wins>=14?"Tour complete":"Finale lost";
@@ -79,13 +81,17 @@ namespace BattleClones {
    if(heavy){site=5;task=4;force=1;}
    Library();T.patrol=true;T.opener=dust;
    var rnd=new Random(s.seed^33475);
+   // The opener draws one of the two survey sectors. Subsequent landings
+   // prefer unvisited ground across both sectors. Kestrel hosts the finale.
+   int sector=maps.Length/2;
+   int opening=new Random(s.seed^0x5401).Next(2)==0?sector:0;
    int last=-1;var visits=new int[maps.Length];
    int offset=rnd.Next(19);
    var kinds=new System.Collections.Generic.List<int>();
    var forces=new System.Collections.Generic.List<int>();
    int vitarch=15+rnd.Next(5);
    for(int n=1;n<=20;n++){
-    var choices=Enumerable.Range(0,maps.Length).Where(v=>v!=last&&(n!=19||v!=5)).OrderBy(v=>visits[v]).ThenBy(v=>rnd.Next());
+    var choices=(n==1?Enumerable.Range(opening,sector):Enumerable.Range(0,maps.Length)).Where(v=>v!=last&&(n!=19||v!=5)).OrderBy(v=>visits[v]).ThenBy(v=>rnd.Next());
     int k=n==20?5:n==1&&dust?6:n==1&&site>=0?site:choices.First();
     if(kinds.Count==0)kinds.AddRange(Enumerable.Range(0,7).OrderBy(v=>rnd.Next()));
     int index=n==1&&site>=0?task:kinds[0];kinds.Remove(index);
@@ -148,7 +154,7 @@ namespace BattleClones {
      bool clear=e.result=="Mission complete";
      if(Op.number<20){
       string[] traces={"The specimen vault has thawed. A trail of wet prints stops at the surgical door.","The clinic has opened again. Its waiting room is full of unattended radios.","The furnace is cold. Someone has routed the fuel line into a buried tanker.","New crystal is growing in the boot prints we left on the bank.","The mess tables are set for six. Our names are on the place cards.","The terminal has become a shelter. Suitcases are stacked against the glass.","The drilling crew have found a second shaft under the rig.","The turbine stopped at dawn. The submarine is still tied up, running on its batteries.","The survey stakes have all moved. Each one is exactly a metre closer to the gate."};
-      if(J.visited==1)J.hook=J.hook+" "+traces[J.site];
+      if(J.visited==1)J.trace=maps[J.site].echo??(J.site<traces.Length?traces[J.site]:null);
      }
      if(Op.number<20&&J.patrol.enabled)J.patrol.round=Math.Max(4,Math.Min(6,J.patrol.round+(clear&&!Defense?1:-1)));
     }

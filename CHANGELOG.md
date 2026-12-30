@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4 · New Frontiers](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.4)
+
+- Nine new illustrations and terrain layouts double the patrol library. Each is 36 × 27 with two squad formations, three reinforcement approaches, an evacuation zone and its own site reports.
+- Primary assignments visit all eighteen locations before the return trip and Kestrel finale. Four boss stages also draw from the expanded library. The Colony Dust vault remains separate.
+- Landing checks account for hull width and routes through the terrain. Large contacts need a path to the approach. Pelagos excludes the battle tank. The Nursery and the Warrens use interior rules.
+- The campaign starts in a separate 5.4 checkpoint folder.
+
 ## [5.3 · Heavy Metal](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.3)
 
 - Projects 08 and 09 unlock a combat APC, battle tank, Manticore and Goliath. Assign crew, drive, fire, repair and extract on existing maps. Heavy Trials starts a separate watch with a selectable opponent.

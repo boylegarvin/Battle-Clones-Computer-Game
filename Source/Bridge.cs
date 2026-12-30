@@ -52,8 +52,17 @@ namespace BattleClones {
     Box(24,91,360,38,"F411171C");
     Txt("UCMC  /  SURVEY "+O.number.ToString("00"),38,101,16,mint,"mono",165);
     Box(209,99,1,22,line);
-    Txt(O.job.visited>0?"REVISIT":"FIRST LANDING",226,101,16,white,"mono",150);
+    Txt(game.BossStage?"SECOND DROP":O.job.visited>0?"REVISIT":"FIRST LANDING",226,101,16,white,"mono",150);
     if(O.number==20)Image("shuttle.png",w/2-82,H/2-120,164,180);
+   }
+   if(!start&&!end&&O.number<20){
+    string report=O.job.trace??(game.m.detail!=null?game.m.transmission:null);
+    if(!string.IsNullOrEmpty(report)){
+     double top=H-271;
+     Box(25,top,w-52,103,"EB0A141B");Box(25,top,4,103,mint);
+     Txt((game.m.detail??"Follow-up survey").ToUpperInvariant()+"    /    "+(game.Outdoor?"SURFACE":"INTERIOR"),44,top+10,15,mint,"mono",w-86);
+     Txt(report,44,top+35,16,white,"normal",w-90,false,true);
+    }
    }
    Txt(start?"FRONTIER PATROL":end?"END OF WATCH":game.m.name.ToUpperInvariant(),30,H-158,36,white,"title",w-40);
    Txt(O.ship.ToUpperInvariant()+"     /     WATCH "+S.seed+"     /     "+T.won+" WON   "+T.failed+" LOST",32,H-106,16,mint,"mono");

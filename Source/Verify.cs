@@ -13,6 +13,26 @@ namespace BattleClones {
    bmp.Render(scene);var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(bmp));
    using(var stream=File.Create(file+".png"))encoder.Save(stream);
   }
+  // Static release illustration. This only runs during the desktop checks.
+  void SurveySheet(string dir){
+   const int width=1800,height=1512;
+   var scene=new DrawingVisual();RenderOptions.SetBitmapScalingMode(scene,BitmapScalingMode.HighQuality);
+   var previous=d;
+   using(var dc=scene.RenderOpen()){
+    d=dc;Box(0,0,width,height,"0C1217");
+    for(int i=0;i<9;i++){
+     var site=game.maps[9+i];int x=i%3*600+12,y=i/3*504+12;
+     Image(site.floor,x,y,576,432);
+     Txt((i+10).ToString(),x,y+443,23,amber,"mono");
+     Txt(site.name.ToUpperInvariant(),x+53,y+443,22,white,"title");
+     Txt(game.front.interiors.Contains(i+9)?"INTERIOR":"SURFACE",x+477,y+446,18,mint,"mono");
+    }
+    d=previous;
+   }
+   var bmp=new RenderTargetBitmap(width,height,96,96,PixelFormats.Pbgra32);
+   bmp.Render(scene);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(bmp));
+   using(var f=File.Create(dir+"New-Frontiers.png"))png.Save(f);
+  }
   void Require(bool ok,string message){if(!ok)throw new Exception(message);}
   void ClickAt(double x,double y){
    var t=buttons.LastOrDefault(b=>b.Item1.Contains(new Point(x,y)));
@@ -227,6 +247,20 @@ namespace BattleClones {
     Require(game.DropCrew().Length==1,"pilot");ClickAt(W-162,H-46);
     Require(game.Crew("Driver")!=null&&game.Crew("Gunner")==null,"solo mech");
     output.WriteLine("PASS Heavy Trials selector, eight targets, medbay, Manticore checkpoint and pilot");
+    int[] patrolSeeds={13,9,5,15,7,124,3,32,24};
+    for(int i=0;i<patrolSeeds.Length;i++){
+     int id=i+9;
+     New(patrolSeeds[i]);BeginWatch("patrol");ConfirmNew();Capture(dir+"Roster");ClickAt(W-460,H-57);
+     Require(O.screen=="course"&&game.J.site==id,"survey "+id);
+     Proceed();Proceed();Capture(dir+"Survey"+id);
+     Require(O.screen=="brief","briefing "+id);
+     Proceed();Proceed();Require(O.screen=="drop","manifest "+id);
+     Restore();Proceed();Require(game.J.site==id&&game.m==game.maps[id],"restored site "+id);
+     Capture(dir+"Site"+id,1920,1080);
+     Deploy();CheckInitiative();Locked();
+     output.WriteLine("PASS "+game.m.name+" / patrol "+patrolSeeds[i]+" / briefing, checkpoint, deployment and initiative");
+    }
+    SurveySheet(dir);
     output.WriteLine("PASS");
    }
   }

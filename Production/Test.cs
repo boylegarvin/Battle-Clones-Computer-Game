@@ -122,7 +122,7 @@ partial class Functional {
   g=Create();g.T.research=3;g.Op.alt[0]=g.Op.alt[1]=true;u=Landing(g);
   Check(u.kit.frags==4&&u.kit.loaded==0&&g.s.units[1].kit.frags==2&&g.s.units[1].kit.loaded==0,"Carbine swap preserves both class allowances");
   g=Create();g.Op.extra[0]=2;Check(!g.Prepare(),"Retired extra frag cannot be requisitioned");
-  g=Create();g.T.route[0]=Game.Copy(g.T.route.First(j=>j.site!=0&&j.site!=4));g.T.route[0].visited=0;g.Assign();
+  g=Create();g.T.route[0]=Game.Copy(g.T.route.First(j=>!g.front.interiors.Contains(j.site)));g.T.route[0].visited=0;g.Assign();
   g.T.research=7;g.Op.frames[0]=Rig.Grunt;u=Landing(g);
   Check(u.frame&&u.kit.frags==4&&u.kit.loaded==2&&g.Squad.Sum(a=>a.kit.frags+a.kit.loaded)==12,"Grunt-X4 adds two loose grenades once");
   g=Lane();g.StartContact(true);u=g.Selected;int aim=u.pos+10;
@@ -280,9 +280,10 @@ partial class Functional {
   Check(g.Promote(0,1,"Rapid Reload")&&g.T.seats[0].line.level==4&&!g.Eligible(g.T.seats[0]),"Final promotion on third assignment, cap four");
   g=Create();g.Op.screen="technology";
   Check(!g.Research()&&Enumerable.Range(0,7).All(i=>!g.Online(i)),"All seven projects require data, no LP shortcut");
+  int[] follow=new int[18];
   int layouts=0;var late=new int[3];var mixes=new bool[8];
   for(int seed=1;seed<=100;seed++){
-   var route=Create(seed).T.route;var offers=route.Where(j=>j.data>=0).ToArray();
+   var watch=Create(seed);SurveyRoute(watch,follow);var route=watch.T.route;var offers=route.Where(j=>j.data>=0).ToArray();
    if(route.Count(j=>j.landing=="Covert")!=10||route.Count(j=>j.landing=="Contested")!=6||route.Count(j=>j.landing=="Hot")!=4)throw new Exception("Mission mix");
    foreach(var j in route.Take(19).SelectMany(j=>j.next==null?new[]{j}:new[]{j,j.next})){
     if(j.salvage<3||j.salvage>10||j.forecast==6&&j.salvage<8)throw new Exception("Supply schedule");
@@ -340,7 +341,7 @@ partial class Functional {
   Check(g.BossStage&&g.Op.grenades==2&&g.T.journal.Count==0,"No mid-operation billing or promotion");
   g.Op.screen="";g.Deploy();g.s.phase="squad";g.Op.grenades++;u.kills=4;Return(g);
   Check(g.Op.grenadeCost==1&&g.T.seats[0].line.XP==4&&g.Eligible(g.T.seats[0]),"Two maps combine grenade use, objective XP and kills");
-  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();Powered();HeavyMetal();
+  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();Powered();HeavyMetal();NewFrontiers(follow);
   Console.WriteLine("Functional checks complete");
  }
 }
