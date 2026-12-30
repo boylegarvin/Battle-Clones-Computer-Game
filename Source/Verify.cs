@@ -103,6 +103,33 @@ namespace BattleClones {
    Require(O.lp==lp-3&&T.seats[bio].implants.Contains("Subdermal"),"install unlocked implant");
    Capture(dir+"Implant");Restore();
   }
+  void VerifyFrames(string dir){
+   SuitTrials();
+   Require(game.Suits==2&&game.Price==10&&game.FindPlans()==-1,"trial setup");
+   Capture(dir+"SuitTrials");ClickAt(W-230,369);Capture(dir+"PoweredInfantry");
+   ClickAt(W/2+114,H/2);Require(O.frames[0]==Rig.Shadow&&game.Price==8,"replace X55 with Shadow");
+   Capture(dir+"Change");ClickAt(138,366);Capture(dir+"Third");ClickAt(W-230,369);Capture(dir+"Limit");
+   ClickAt(W/2-410,H/2);Require(modal=="equipment"&&O.frames[2]==0,"third pilot blocked");Cancel();
+   Capture(dir+"Reserve");ClickAt(135,213);Capture(dir+"Shadow");ClickAt(W-250,326);Capture(dir+"BuiltIn");Cancel();
+   Proceed();Require(O.screen=="drop","frame checkpoint");Restore();Proceed();
+   Require(S.units[0].rig==Rig.Shadow&&S.units[1].rig==Rig.Medic&&S.units[0].max==14,"pilot restore");
+   game.Deploy();S.phase="squad";modal="";banner=null;game.alerts.Clear();
+   var a=S.units[0];var m=S.units[1];a.ap=m.ap=2;
+   Select(0);zoom=1.16;cx=6;cy=20;
+   Choose("Cloak");Commit();Require(a.cloaked&&a.charges==1,"cloak");
+   Capture(dir+"Cloaked");Choose("Sneak");Capture(dir+"SilentApproach");Cancel();
+   a.hp-=6;m.pos=Enumerable.Range(0,B.N).First(q=>B.Adj(m,q,a)&&B.Fit(m,q,true)>0);B.Index(S);
+   Select(1);Choose("Dispense");Tap(a.pos);Require(pending!=null&&pending.key=="Dispense","dispense target");
+   Capture(dir+"Dispenser");Commit();Require(a.hp>8&&m.charges==4&&m.ap==1,"stimgel dispenser");
+   SuitTrials();game.SelectSuit(1,Rig.Grunt);Proceed();Restore();Proceed();game.Deploy();S.phase="squad";modal="";banner=null;game.alerts.Clear();
+   a=S.units[0];m=S.units[1];a.ap=m.ap=2;Select(0);Choose("Shield");Commit();
+   Require(a.shield&&a.charges==1,"shield button");zoom=.88;cx=8;cy=18;
+   int target=Enumerable.Range(0,B.N).Where(q=>B.D(a.pos,q)>=6&&B.D(a.pos,q)<=11&&game.Preview(a,"Missile",q).Valid).OrderBy(q=>Math.Abs(q%B.W-9)+Math.Abs(q/B.W-14)).First();
+   Choose("Missile");Tap(target);Capture(dir+"Missile");Commit();
+   Require(a.missileFired&&a.kit.guns[1].rounds==1&&O.grenades==0,"missile action");
+   Select(1);m.hp-=5;m.ap=0;Choose("Inject");Capture(dir+"Injector");ClickAt(bw-65,H-141);
+   Require(m.hp>m.max-5&&m.charges==1&&m.ap==0,"free injector after last action");
+  }
   public void Verify(string dir){
    dir=Path.GetFullPath(dir)+Path.DirectorySeparatorChar;testFolder=dir;
    using(var output=new StreamWriter(dir+"verification.txt")){
@@ -142,7 +169,7 @@ namespace BattleClones {
     int move=Enumerable.Range(0,B.N).First(q=>game.Preview(U,"Move",q).Valid);
     Tap(move);Capture(dir+"Noise");Cancel();noiseView=false;
     Choose("Sneak");Capture(dir+"Sneak");Cancel();
-    ShowModal("help");Capture(dir+"Help");ClickAt(W/2+200,H/2-301);Capture(dir+"Stealth");ClickAt(W/2-160,H/2-301);Capture(dir+"SteelGuide");ClickAt(W/2,H/2-301);Require(scroll==3,"armour guide");Capture(dir+"HeavyGuide");Cancel();
+    ShowModal("help");Capture(dir+"Help");ClickAt(W/2+200,H/2-301);Capture(dir+"Stealth");ClickAt(W/2-160,H/2-301);Capture(dir+"SteelGuide");ClickAt(W/2,H/2-301);Require(scroll==3,"armour guide");Capture(dir+"HeavyGuide");ClickAt(W/2+286,H/2-301);Require(scroll==4,"suit guide");Capture(dir+"SuitGuide");Cancel();
     Select(1);Require(U.kit.smoke==2,"two smoke issued");Choose("Smoke");Tap(U.pos);Commit();Capture(dir+"Smoke");
     Require(B.smoke[U.pos]>=2&&U.kit.smoke==1,"smoke committed");
     game.J.insertion=3;
@@ -185,6 +212,8 @@ namespace BattleClones {
     Capture(dir+"NewDriver");ClickAt(831,H-48);Require(game.DropCrew()[1].role=="Heavy","swap to gunner");
     Capture(dir+"NewGunner");ClickAt(W-162,H-46);Require(game.Crew("Gunner").role=="Heavy","crew embarked");
     output.WriteLine("PASS Heavy Contact opener, driver, seat exchange and mounted gunner");
+    VerifyFrames(dir);
+    output.WriteLine("PASS suit trials, two slots, equipment swap, checkpoint, Shadow cloak, Medic treatment, Starhammer shield and missile, free Grunt injection");
     output.WriteLine("PASS");
    }
   }

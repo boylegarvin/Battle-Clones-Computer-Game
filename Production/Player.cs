@@ -66,7 +66,7 @@ namespace BattleClones {
    if(target>=0)BoardPress(target);
    Require(pending!=null&&pending.key==key,key+" not pending "+notice+" "+mode);
    report.WriteLine("  "+U.name+"  "+key+" "+(target<0?"":B.Label(target)));
-   if((key=="Drive"||key=="Salvo"||key=="LATW"||key=="Exit"||key=="Aim")&&S.round<=2)Snap(key);
+   if((key=="Missile"||key=="Cloak"||key=="Shield"||key=="Dispense"||key=="Drive"||key=="Salvo"||key=="LATW"||key=="Exit"||key=="Aim")&&S.round<=2)Snap(key);
    int logs=S.events.Count;Press(bw-64,H-141);Require(S.events.Count>logs&&pending==null,"Still pending");
    AcknowledgeAndWait();
   }
@@ -99,7 +99,7 @@ namespace BattleClones {
     for(int i=0;i<4&&ours&&!Scene&&U==v&&v.ap>0;i++){
      if(v.prone){OrderClick("Stand");continue;}
      var attacks=from z in game.Visible.OrderByDescending(z=>z.Vehicle&&(v.Gun.id=="amr"||v.Mounted)).ThenBy(z=>game.Distance(v,z)).ThenBy(z=>z.hp)
-      from key in new[]{"Salvo","Spread","Burst","Fire","Aim","Knife"}
+      from key in new[]{"Salvo","Spread","Burst","Fire","Aim","Plasma","Knife"}
       let intent=game.Preview(v,key,z.pos) where intent.Valid&&!intent.cone.Any(p=>game.Squad.Any(f=>f.pos==p)) select new{z,key};
      var attack=attacks.FirstOrDefault();
      if(attack!=null){OrderClick(attack.key,attack.z.pos);continue;}
@@ -115,6 +115,15 @@ namespace BattleClones {
    runFolder=dir;report=log;New(seed);Paint();
    bool recover=script.Contains(",3-Plans,");
    bool heavy=script.StartsWith("heavy,");if(heavy)script=script.Substring(6);
+   bool trial=script.StartsWith("suits,")||script.StartsWith("stealth,");
+   if(trial){
+    SuitTrials();Snap("TrialStart");bool second=script.StartsWith("stealth,");
+    script=script.Substring(script.IndexOf(',')+1);
+    Press(W-260,370);Snap("Frames");Press(W/2+(second?114:-140),H/2);
+    Press(120,288);Press(W-260,370);Press(W/2+(second?-400:380),H/2);
+    Require(game.Suits==2&&O.frames[0]==(second?Rig.Shadow:Rig.Hammer)&&O.frames[1]==(second?Rig.Grunt:Rig.Medic),"frame pair");
+    report.WriteLine("Suit trials • "+Rig.Name[O.frames[0]]+" + "+Rig.Name[O.frames[1]]+" • "+game.Price+" LP");
+   }else{
    Press(132,H-82);if(heavy)Snap("Builder");Press(heavy?466:W-440,H-55);Press(W-450,H-55);Press(W-161,H-57);
    Require(O.screen=="brief","briefing");Snap("Briefing");report.WriteLine("Watch "+S.seed+" • "+game.Assignment+" • "+game.m.name);
    Press(W-445,H-60);Require(O.screen=="kit","manifest");
@@ -137,6 +146,7 @@ namespace BattleClones {
     Press(W-320,283);Press(W/2,H/2+1);
     Require(game.Primary(1)=="shotgun","shotgun primary");
    }
+   }
    Snap("Manifest");
    Press(W-165,H-55);if(heavy)Snap("Drop");Press(W-438,H-55);Require(deploy&&!Scene,"deployment");
    if(heavy)Snap("Deploy");Press(W-162,H-46);AcknowledgeAndWait();Snap("Landing");Describe();
@@ -150,7 +160,15 @@ namespace BattleClones {
     else if(token=="depart")Depart();
     else{
      var args=token.Split('-');Pick(int.Parse(args[0]));
-     if(args[1]=="goal")Go(game.J.points[game.J.progress]);
+     if(args[1]=="rocket"){
+      var targets=from p in Enumerable.Range(0,B.N)
+        where game.Preview(U,"Missile",p).Valid&&OnBoard(Center(p))
+        let hits=game.Blast(p,3).Where(z=>!z.unseen).ToList()
+        where hits.All(z=>z.enemy)
+        orderby hits.Count descending,B.D(p,B.P(10,11)) select p;
+      OrderClick("Missile",targets.First());
+     }
+     else if(args[1]=="goal")Go(game.J.points[game.J.progress]);
      else if(args[1]=="sneak")Go(game.J.data,true);
      else if(args[1]=="plans")Go(game.J.data);
      else if(args[1]=="cache")Go(game.J.cache);
@@ -162,6 +180,7 @@ namespace BattleClones {
     }
     Describe();
    }
+   if(trial&&script.EndsWith(",depart"))Require(O.screen=="report"&&S.phase=="won"&&O.evac.Count==4&&T.research==7,"trial rescue and evacuation");
    if(recover&&script.EndsWith(",depart"))Require(O.screen=="report"&&O.delivered&&T.research==(seed==2?2:O.discoveriesMade),"research recovery");
    if(O.screen=="report"){
     int research=T.research;report.WriteLine("Research projects online "+research+" / gained "+O.discoveriesMade);

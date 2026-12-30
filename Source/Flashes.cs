@@ -31,6 +31,27 @@ namespace BattleClones {
   }
   bool WeaponFlash(Order o,Point a,Point v,double t){
    var rng=new Random(733);double unit=cell;
+   if(o.key=="Shield"||o.key=="Cloak"||o.key=="Inject"||o.key=="Dispense"){
+    bool heal=o.key=="Inject"||o.key=="Dispense";
+    string tint=heal?mint:o.key=="Cloak"?"C89AFF":"85E1FF";
+    double r=unit*(.29+.6*t);
+    Oval(v.X,v.Y,r,r,null,tint,3);
+    if(heal){Box(v.X-3,v.Y-14,6,28,tint);Box(v.X-14,v.Y-3,28,6,tint);}
+    else Oval(v.X,v.Y,r*.77,r*.77,null,tint,1);
+    return true;
+   }
+   if(o.weapon=="plasma"||o.weapon=="pulse"||o.weapon=="blaster"){
+    string tint=o.weapon=="blaster"?"D6AEFF":o.weapon=="pulse"?"72FFE1":"79DFFF";
+    int bolts=o.ammo>1?3:1;
+    for(int i=0;i<bolts;i++){
+     double f=Math.Max(0,Math.Min(1,1.8*t-.19*i)),g=Math.Max(0,f-(o.weapon=="plasma"?.9:.35));
+     var tail=a+(v-a)*g;var head=a+(v-a)*f;
+     Line(tail.X,tail.Y,head.X,head.Y,tint,o.weapon=="plasma"?8:3);
+     Line(tail.X,tail.Y,head.X,head.Y,white,1.4);
+     if(f==1)Oval(v.X,v.Y,t*unit*.38,t*unit*.38,null,tint,2);
+    }
+    return true;
+   }
    if(o.key=="Jet"){
     var p=Moving(o.actor);
     for(int i=0;i<32;i++){

@@ -25,7 +25,6 @@ namespace BattleClones {
   public string boss;
   public bool jammer,timeout;
   public int limit=10;
-  public int pilot=-1;
   public bool supply;
  }
  public class Frontier {
@@ -196,10 +195,6 @@ namespace BattleClones {
     Spawn(r,ContactName(r)+" "+name+" "+w.round+"-"+(i+1),(offset+i)%m.entries.Length);
    }
    UpdateSight();
-  }
-  public void Suit(Unit u){
-   u.frame=true;u.kit.frags+=2;u.max+=3;u.hp+=3;u.kit.armour="frame";u.kit.gel++;
-   u.kit.guns[1]=new Gun{id="flamer",rounds=10};
   }
   public void Refill(){
    foreach(var u in Squad.Where(v=>v.Ready)){if(u.Gun.id!="grenadier")u.Gun.rounds=kit.weapons[u.Gun.id].capacity;u.kit.gel++;}

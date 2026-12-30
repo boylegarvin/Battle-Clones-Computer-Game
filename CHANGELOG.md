@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.2 · Powered Infantry](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.2)
+
+- Project 07 unlocks four illustrated battleframes for up to two pilots per outdoor deployment. Issue costs 4 LP per suit or 6 LP for a Starhammer.
+- Equip a Starhammer with micromissiles, a plasma blade, an energy shield and stabilizers. Use a Shadow for silent infiltration or a Medic for mobile support. The Grunt gains two self-injections and retains its jet, flamer and extra grenades.
+- Review the armour and weapon profiles in Technology and Field Guide. The manifest displays temporary pilot HP and issue cost.
+- Launch Suit Trials for a practice rescue with all four patterns available in a separate profile. The normal game starts with a fresh 5.2 checkpoint.
+
 ## [5.1 · Applied Research](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.1)
 
 - Recover generic data and win with the carrier aboard to unlock seven projects in sequence. Research is free. Each recovery has a 15% chance of a second project.

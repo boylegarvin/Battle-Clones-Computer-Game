@@ -4,7 +4,7 @@ namespace BattleClones {
  public partial class Game {
   public const int Sidearms=0,Ordnance=1,Energy=2,Armour=3,Incendiaries=4,SurgeryTech=5,Frames=6;
   public static readonly string[] Projects={"Advanced Sidearms","Specialist Ordnance","Directed Energy Weapons","Advanced Armour","Incendiary Weapons","Cybernetic Surgery","Battleframe Fabrication"};
-  public static readonly string[] Grants={"Auto pistol and grenade pistol","LATW and anti-materiel rifle","Laser carbine and heavy beam laser","Wraith suit and Tortoise armour","Psycho shotgun and incendiary grenades","Adrenal and subdermal implants","Grunt-X4 infantry suit"};
+  public static readonly string[] Grants={"Auto pistol and grenade pistol","LATW and anti-materiel rifle","Laser carbine and heavy beam laser","Wraith suit and Tortoise armour","Psycho shotgun and incendiary grenades","Adrenal and subdermal implants","Grunt, Starhammer, Shadow and Medic"};
   public bool Online(int id){return T!=null&&id>=0&&id<Projects.Length&&T.research>id;}
   public int FindPlans(){
    return !Field||BossStage||Op.number>=20||Op.plan>=0||T.research>=Projects.Length?-1:J.data;
@@ -80,9 +80,9 @@ namespace BattleClones {
    string pick=Op.special[i];
    return (string.IsNullOrEmpty(pick)||!Op.alt[i]&&(pick=="amr"&&AntiIssue||pick=="shotgun"||pick=="flamer"||pick=="psycho"&&Online(Incendiaries)))&&
     (!Op.alt[i]||role!="Sniper"&&Online(Energy))&&
-    (!Op.auto[i]||role!="Sniper"&&!Op.grenadier[i]&&Online(Sidearms)&&J.pilot!=i)&&
-    (!Op.grenadier[i]||Online(Sidearms)&&J.pilot!=i)&&(!Op.incendiary[i]||Online(Incendiaries))&&
-    (!Op.wraith[i]||Online(Armour)&&role=="Sniper"&&J.pilot!=i)&&Op.extra[i]!=2&&Op.extra[i]>=0&&Op.extra[i]<=7&&(!Op.shells[i]||Online(Armour)&&role=="Heavy"&&J.pilot!=i)&&
+    (!Op.auto[i]||role!="Sniper"&&!Op.grenadier[i]&&Online(Sidearms)&&Op.frames[i]==0)&&
+    (!Op.grenadier[i]||Online(Sidearms)&&Op.frames[i]==0)&&(!Op.incendiary[i]||Online(Incendiaries))&&
+    (!Op.wraith[i]||Online(Armour)&&role=="Sniper"&&Op.frames[i]==0)&&Op.extra[i]!=2&&Op.extra[i]>=0&&Op.extra[i]<=7&&(!Op.shells[i]||Online(Armour)&&role=="Heavy"&&Op.frames[i]==0)&&
     (Op.extra[i]!=6||role!="Heavy"&&!Op.alt[i]&&string.IsNullOrEmpty(pick));
   }
   public void Equip(int i,Unit u){

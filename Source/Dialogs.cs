@@ -102,7 +102,7 @@ namespace BattleClones {
     if(scroll==3){
      topics=new[]{"01   /   CREW","02   /   DRIVE","03   /   CANNON","04   /   TIER 2","05   /   NEXUS","06   /   REPAIR","07   /   EVAC"};
      body=new[]{
-      "At deployment, select a clone and click Drive or Gun to change the crew. On foot, Board beside the APC for 1 AP. Exit to a clear square for 1 AP. Grunt suits stay outside.",
+      "At deployment, select a clone and click Drive or Gun to change the crew. On foot, Board beside the APC for 1 AP. Exit to a clear square for 1 AP. Battleframes stay outside.",
       "The driver moves the 3 × 2 APC up to eight squares for 1 AP. Pick its top left corner. Rough ground costs double and needs a Control success. Driving and firing raise the alarm.",
       "Use the gunner’s Combat. Cannon fires once at range 20. Salvo uses six rounds for +1 die. Both cost 1 AP. There are 72 rounds. Use a free station for 1 AP after another clone leaves.",
       "The autocannon, LATW and anti-materiel rifle are T2. Against infantry, lose a die but double damage and ignore armour. Against vehicles, halve T1 damage before armour. The rifle needs Aim.",
@@ -111,9 +111,22 @@ namespace BattleClones {
       "Any part of the APC in the mint zone extracts all riders. Check the driver’s EVAC indicator. Leave the vehicle to work sites, collect supplies, use personal weapons or give medical aid."
      };
     }
+    if(scroll==4){
+     topics=new[]{"01   /   ISSUE","02   /   ARMOUR","03   /   GRUNT-X4","04   /   STARHAMMER","05   /   SHADOW-VX","06   /   MEDIC-MKII","07   /   ENDURANCE"};
+     body=new[]{
+      "Project 07 unlocks all four suits. In the manifest select Armour. Assign any two clones on an outdoor mission. A frame replaces their armour and sidearm. Select Standard to remove it.",
+      "A frame adds HP but stays Tier 1. Armour 2/5 blocks a hit on a 5 or 6 and reduces other hits by two. Tier 2 fire bypasses armour. Suits cannot board the APC.",
+      "4 LP. Switch to a flamer with ten fuel. Jet once up to twelve spaces. Inject twice for free, each restoring d6+3 HP. Two extra grenades use your selected type.",
+      "6 LP. Missile fires once per round, twice per mission, up to 18 squares for 2d6 in radius 3. Plasma replaces Knife. Shield absorbs up to five damage from the next hit, twice. No heavy weapon penalty.",
+      "4 LP. Cloak twice for 1 AP each. An attack or damage ends it. Footsteps can still draw attention. Switch to a silent 20-shot blaster with range 16. Aim gains an extra die on either gun.",
+      "4 LP. Switch to a 30-round pulse rifle with Burst and range 20. Dispense five treatments to adjacent allies for 1 AP each. Bleeding allies need Stabilize and a gel pack. The scanner adds one die.",
+      "Equipment costs and suit charges apply across both maps of a major operation. Supply pods cannot replace missiles or ability charges. Suit HP above normal maximum is removed on return."
+     };
+    }
     Button(x+378,y+17,160,34,scroll==3?"‹   ORDERS":"HEAVY CONTACT",()=>scroll=scroll==3?0:3);
     Button(x+192,y+17,172,34,scroll==2?"‹   BASIC ORDERS":"FIRE & STEEL",()=>scroll=scroll==2?0:2);
-    Button(x+w-369,y+17,244,34,infiltration?"‹   BASIC ORDERS":"STEALTH & SIGNALS   ›",()=>scroll=infiltration?0:1);
+    Button(x+550,y+17,143,34,infiltration?"‹   ORDERS":"STEALTH",()=>scroll=infiltration?0:1);
+    Button(x+705,y+17,92,34,scroll==4?"‹ BACK":"SUITS",()=>scroll=scroll==4?0:4);
     for(int i=0;i<topics.Length;i++){
      Txt(topics[i],x+24,y+90+i*75,15,amber,"title");
      Txt(body[i],x+200,y+86+i*75,15,white,"normal",685,false,true);

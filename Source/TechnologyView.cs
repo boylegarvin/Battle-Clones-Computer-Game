@@ -27,7 +27,7 @@ namespace BattleClones {
    "One suit hides a heat signature. The other is for when that fails.",
    "The foundry has a new incendiary mix. Leave yourselves a way back to the lift.",
    "The surgical bay is online. Remember, the implant stays with this body.",
-   "The first Grunt is out of the mould. I suggest testing the jets outside."};
+   "Four frame patterns online. Pick two pilots and leave room for them on the lift."};
   void Technology(){
    double x=W-605;int id=projectIndex;
    Txt("Applied Research",31,84,34,white,"title");
@@ -45,7 +45,8 @@ namespace BattleClones {
    }
    Box(x,68,605,H-171,panel);
    bool surgery=id==Game.SurgeryTech&&game.Online(id);
-   if(surgery){
+   if(id==Game.Frames)FrameCatalogue(x);
+   else if(surgery){
     Box(x,68,605,134,"0A151C");Plate(id,x+380,68,178);
     x+=31;Txt("MEDICAL   /   "+O.lp+" LP",x,105,15,mint,"mono");
     Txt("Cybernetic Surgery",x,138,29,white,"title");
@@ -69,14 +70,13 @@ namespace BattleClones {
      "Laser carbine   /   Free     •     Range 20. Silent, with an extra die on Aim. Replaces a standard assault rifle.\n\nHeavy beam laser   /   2 LP     •     Heavies only. Range 30, 2d6 damage. Cool for 1 AP after a miss.",
      "Wraith suit   /   1 LP     •     Sniper. Move one extra square and gain a die on stealth checks.\n\nTortoise armour   /   1 LP     •     Heavy. Negate hits on 5 or 6. Footsteps carry farther.",
      "Psycho auto shotgun   /   2 LP     •     Incendiary burst with double damage at one square.\n\nIncendiary grenades   /   1 LP per clone     •     Replace every frag in the loadout. Burning ground lasts d3 rounds. Smoke is separate.",
-     "Adrenal booster or reinforced subdermal armour   /   3 LP each. Install here between missions.\n\nOne slot to start, two at level 3. A replacement body comes without its predecessor’s implants.",
-     "Grunt-X4   /   4 LP     •     One suit on outdoor drops. Gain 3 HP, armour 2/6, jump jets, extra gel and two extra grenades of the selected type.\n\nA flamer replaces the sidearm. The suit cannot board an APC."};
+     "Adrenal booster or reinforced subdermal armour   /   3 LP each. Install here between missions.\n\nOne slot to start, two at level 3. A replacement body comes without its predecessor’s implants."};
     Box(x,68,605,236,"06111A");Plate(id,x+145,68,314);
     x+=31;Txt("UCMC   /   PROJECT 0"+(id+1)+"     •     "+(game.Online(id)?"OPERATIONAL":id==T.research?"NEXT BREAKTHROUGH":"LOCKED"),x,323,15,game.Online(id)?mint:amber,"mono");
     Txt(Game.Projects[id],x,355,30,white,"title",548);
     Txt(info[id],x,413,17,white,"normal",532,false,true);
     Line(x,568,x+535,568,line);
-    Txt(game.Online(id)?id==Game.Frames&&!game.Outdoor?"Indoor mission • suit unavailable on this drop.":"Select equipment in the drop manifest. Issue costs apply at launch.":"Research is automatic. No LP required. The purple data case is separate from amber supplies.",x,582,15,soft,"normal",526,false,true);
+    Txt(game.Online(id)?"Select equipment in the drop manifest. Issue costs apply at launch.":"Research is automatic. No LP required. The purple data case is separate from amber supplies.",x,582,15,soft,"normal",526,false,true);
    }
    Line(30,H-103,W-30,H-103,line);
    Button(31,H-80,198,47,"‹   CREW",()=>{confirmation="";O.screen="bay";});

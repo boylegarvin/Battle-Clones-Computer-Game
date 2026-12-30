@@ -63,7 +63,7 @@ namespace BattleClones {
    u.pos=p;b.Index(s);UpdateSight();return true;
   }
   public int Stride(Unit u){return Role(u).stride+(u.kit.armour=="wraith"?1:0)-(u.implants.Contains("Subdermal")?1:0);}
-  public bool Engaged(Unit u){return Visible.Any(v=>b.Adj(u,u.pos,v));}
+  public bool Engaged(Unit u){return !u.cloaked&&Visible.Any(v=>b.Adj(u,u.pos,v));}
   public bool Hunter(Unit u){return u.role=="Canine"&&Pack.Any(v=>v.role=="Canine"&&v!=u&&Distance(u,v)<=Role(u).packRadius);}
   public int Distance(Unit a,Unit v){return b.Cells(a,a.pos).Min(x=>b.Cells(v,v.pos).Min(y=>b.D(x,y)));}
   public int Penalty(Unit u){return (u.weak>0?1:0)+(u.shock>0?1:0)+(u.trauma?1:0)+(u.crash>0?1:0);}
@@ -71,11 +71,11 @@ namespace BattleClones {
    if(p<0)yield break;
    foreach(var u in s.units)if(!u.dead&&!u.Mounted&&u.buried==0&&b.Cells(u,u.pos).Any(x=>b.D(x,p)<=radius&&b.Physical(p,x)>=0))yield return u;
   }
-  public static bool Immediate(string key){return new[]{"Board","Driver","Gunner","Patch","Extinguish","Hold","Release","Sabotage","Cut link","Hide","Search","Cool","Scan","Boost","Dodge","Reload","Switch","Stand","Load tube"}.Contains(key);}
+  public static bool Immediate(string key){return new[]{"Inject","Cloak","Shield","Board","Driver","Gunner","Patch","Extinguish","Hold","Release","Sabotage","Cut link","Hide","Search","Cool","Scan","Boost","Dodge","Reload","Switch","Stand","Load tube"}.Contains(key);}
   public static bool Walk(string key){return key=="Move"||key=="Break"||key=="Force"||key=="Sneak";}
-  public static bool Explosive(string key){return key=="Throw"||key=="Launch"||key=="LATW";}
+  public static bool Explosive(string key){return key=="Missile"||key=="Throw"||key=="Launch"||key=="LATW";}
   public static int Cost(Unit u,Role r,string key){
-   if(key=="Boost"||key=="Release"||key=="Hold")return 0;
+   if(key=="Inject"||key=="Boost"||key=="Release"||key=="Hold")return 0;
    if(key=="Cut link"||key=="Sabotage"&&(u.Gun.id=="sniper"||u.Gun.id=="amr"))return 2;
    if(key=="Patch"||key=="Plans")return 2;
    if(key=="Set up"||key=="Pack up")return u.fieldAction?1:2;
@@ -92,7 +92,7 @@ namespace BattleClones {
     if(CanPatch(u,hull))a.Add("Patch");
    }
    if(Field){
-    if(!Engaged(u))a.Add("Hide");if(!u.kit.tracker)a.Add("Search");
+    if(!u.cloaked&&!Engaged(u))a.Add("Hide");if(!u.kit.tracker)a.Add("Search");
     if(u.kit.smoke>0)a.Add("Smoke");
     if(AtLink(u))a.Add("Cut link");
     if(LinkLive&&u.Gun.id!="grenadier")a.Add("Sabotage");
@@ -107,12 +107,23 @@ namespace BattleClones {
    if(u.burn>0)a.Add("Extinguish");if(u.Gun.id=="shotgun")a.Add("Spread");
    if(u.Gun.id=="grenadier"){if(u.Gun.rounds>0)a.Add("Launch");}
    else if(!gun.aimOnly)a.Add("Fire");if(gun.burst>0)a.Add("Burst");
-   if(u.Gun.id!="flamer"&&u.Gun.id!="grenadier")a.Add("Aim");a.Add("Knife");
+   if(u.Gun.id!="flamer"&&u.Gun.id!="grenadier")a.Add("Aim");a.Add(u.rig==Rig.Hammer?"Plasma":"Knife");
    if(u.kit.frags>0)a.Add("Throw");
    if(u.Gun.id=="rifle"&&(u.kit.loaded>0||u.kit.frags>0))a.Add(u.kit.loaded>0?"Launch":"Load tube");
-   a.AddRange(new[]{"Dodge","Stimgel","Stabilize","Reload","Switch"});
+   a.AddRange(new[]{"Dodge","Stimgel","Stabilize"});
+   if(u.kit.slot==0||!u.frame)a.Add("Reload");
+   if(u.rig!=Rig.Hammer)a.Add("Switch");
    if(!u.prone&&!Engaged(u))a.Add("Sneak");
-   if(u.frame&&!u.jet&&!u.prone)a.Add("Jet");
+   if(u.rig==Rig.Grunt){
+    if(!u.jet&&!u.prone)a.Add("Jet");
+    if(u.charges>0)a.Add("Inject");
+   }
+   if(u.rig==Rig.Hammer){
+    if(u.kit.guns[1].rounds>0&&!u.missileFired)a.Add("Missile");
+    if(u.charges>0&&!u.shield)a.Add("Shield");
+   }
+   if(u.rig==Rig.Shadow&&!u.cloaked&&u.charges>0)a.Add("Cloak");
+   if(u.rig==Rig.Medic&&u.charges>0)a.Add("Dispense");
    if(u.kit.packed.Count>0)a.Add("Set up");
    if(u.role=="Tech"&&Guns.Any(v=>v.owner==u.id))a.Add("Pack up");
    if(u.kit.rocket)a.Add("LATW");
@@ -130,6 +141,12 @@ namespace BattleClones {
    if(!u.enemy&&Special(key))return SpecialPreview(o);
    if(!u.enemy&&!Menu(u).Contains(key))return o.No("Action unavailable");
    if(Immediate(key)){
+    if(key=="Cloak")o.info="Invisible until attack or damage • "+u.charges+" uses left";
+    if(key=="Shield")o.info="Absorb 5 damage from the next hit • "+u.charges+" charges";
+    if(key=="Inject"){
+     if(u.hp>=u.max)return o.No("Already at full health");
+     o.info="Restore d6+3 HP to self • "+u.charges+" injections left";
+    }
     if((key=="Hold"||key=="Release")&&u.ap==0)return o.No("Select a ready operator");
     if(key=="Hold"||key=="Release")o.info=key=="Hold"?"Sentries hold fire":"Weapons free from the first combat round";
     if(key=="Hide"){if(!CanHide(u))return o.No("Break sight or find cover");o.pool=SneakDice(u,u.pos,false);o.info="Lose pursuers in cover";}
@@ -143,7 +160,7 @@ namespace BattleClones {
      int cover=b.Sight(u.pos,J.relay);
      if(cover<0||b.D(u.pos,J.relay)>gun.range)return o.No("No shot on "+LinkName);
      if(u.Gun.rounds<1||u.Gun.id=="beam"&&k.hot)return o.No("Weapon not ready");
-     o.pool=u.stats["Combat"]-Penalty(u)-cover+(u.Gun.id=="sniper"?2:0)-(u.Gun.id=="amr"&&u.role!="Heavy"?1:0);
+     o.pool=u.stats["Combat"]-Penalty(u)-cover+(u.Gun.id=="sniper"?2:0)-(u.Gun.id=="amr"&&u.role!="Heavy"&&u.rig!=Rig.Hammer?1:0);
      if(o.pool<=0)return o.No("No dice");
      o.info="Shoot "+LinkName+" • "+J.relayHP+" HP";
     }
@@ -185,30 +202,31 @@ namespace BattleClones {
     }
     return o;
    }
-   if(key=="Stimgel"||key=="Stabilize"||key=="Assist"||key=="Rally"){
+   if(key=="Dispense"||key=="Stimgel"||key=="Stabilize"||key=="Assist"||key=="Rally"){
     if(v==null||v.Sentry||v.Vehicle||v.enemy||(u!=v&&!b.Adj(u,u.pos,v)))return o.No("Select an adjacent clone");
     if(key=="Assist"||key=="Rally"){
      if(v==u||!v.Ready||(key=="Assist"?(!Engaged(v)||v.assisted):v.broken<=0))return o.No("No eligible ally here");
      o.info=key=="Assist"?"+1 Control to disengage":"Command to end mental break";return o;
     }
-    if(k.gel==0)return o.No("Out of Stimgel");
+    if(key=="Dispense"&&v==u)return o.No("Select a wounded adjacent ally");
+    if(key!="Dispense"&&k.gel==0)return o.No("Out of Stimgel");
     if(key=="Stabilize"){
      if(v.hp!=0)return o.No("Target must be bleeding");
-     o.pool=u.stats["Control"]+r.aid-Penalty(u);o.info=o.pool+"d6 Control • restore 1 HP, prone + stunned";
+     o.pool=u.stats["Control"]+r.aid-Penalty(u)+(u.rig==Rig.Medic?1:0);o.info=o.pool+"d6 Control"+(u.rig==Rig.Medic?" (scanner +1)":"")+" • restore 1 HP, prone + stunned";
     }else{
      if(!v.Ready)return o.No("Use Stabilize for bleeding");
      if(v.hp>=v.max)return o.No("Already at full health");
-     o.info=u.Has("Field Medic")?"Restore 1d6 + 5 HP":"Restore 1d6 + 3 HP";
+     o.info=(key=="Dispense"?"Suit dispenser • ":"")+(u.Has("Field Medic")?"Restore 1d6 + 5 HP":"Restore 1d6 + 3 HP");
     }
     return o;
    }
    if(!u.enemy&&ConeOrder(u,key))return ConePreview(o);
-   bool frag=Explosive(key),tube=key=="Launch",melee=key=="Knife"||u.enemy;
+   bool frag=Explosive(key),tube=key=="Launch",melee=key=="Knife"||key=="Plasma"||u.enemy;
    if(!frag&&(v==null||v.dead||v.enemy==u.enemy))return o.No("Select a hostile");
    if(frag&&b.Solid(p))return o.No("Aim at open ground");
    bool pistol=tube&&u.Gun.id=="grenadier";
-   if(frag&&key!="LATW"&&(pistol?u.Gun.rounds:tube?k.loaded:k.frags)<=0)return o.No("No grenades");
-   o.weapon=u.enemy?key.ToLowerInvariant():key=="LATW"?"latw":melee?"blade":frag?(k.incendiary?"incendiary":"frag"):u.Gun.id;
+   if(frag&&key!="LATW"&&key!="Missile"&&(pistol?u.Gun.rounds:tube?k.loaded:k.frags)<=0)return o.No("No grenades");
+   o.weapon=u.enemy?key.ToLowerInvariant():key=="LATW"?"latw":key=="Missile"?"missile":key=="Plasma"?"plasma":melee?"blade":frag?(k.incendiary?"incendiary":"frag"):u.Gun.id;
    var w=kit.weapons[o.weapon];
    o.from=b.Cells(u,u.pos).OrderBy(a=>b.Sight(a,p)<0?1000:b.D(a,p)).First();
    o.range=b.D(o.from,p);
@@ -221,10 +239,11 @@ namespace BattleClones {
    o.Mod(-Penalty(u),"stress");
    if(u.enemy&&Hunter(u))o.Mod(1,"Pack Hunter");
    if(frag){
-    if(!tube&&key!="LATW"){o.Mod(r.throwBonus,"Heavy");if(o.range>6)o.Mod(-1,"long throw");}
+    if(!tube&&key!="LATW"&&key!="Missile"){o.Mod(r.throwBonus,"Heavy");if(o.range>6)o.Mod(-1,"long throw");}
     var hits=Blast(p,w.blast).Where(t=>!t.unseen).ToList();
     o.info=hits.Count(z=>z.enemy)+" hostiles / "+hits.Count(z=>!z.enemy)+" allies • "+Math.Round(100*Math.Pow(2.0/3,Math.Max(0,o.pool)*(u.reroll>0?2:1)))+"% scatter d"+(tube?3:6);
     if(o.weapon=="incendiary")o.info="FIRE d3 rounds • "+o.info;
+    if(key=="Missile")o.info="2d6 • blast 3 • "+hits.Count(z=>z.enemy)+" hostiles / "+hits.Count(z=>!z.enemy)+" allies • no scatter";
     if(key=="LATW")o.info=hits.Count(z=>z.enemy)+" hostiles / "+hits.Count(z=>!z.enemy)+" allies • d6+1 • no scatter";
    }else if(!melee){
     o.ammo=key=="Burst"?w.burst:1;
@@ -232,13 +251,15 @@ namespace BattleClones {
     if(o.weapon=="beam"&&k.hot)return o.No("Overheated • Cool for 1 AP");
     if(o.weapon=="carbine"&&key=="Aim")o.Mod(1,"laser");
     if(o.weapon=="rifle")o.Mod(r.rifle,"Assault");
-    if(w.heavy&&!r.heavy)o.Mod(-1,"heavy");
+    if(w.heavy&&!r.heavy&&u.rig!=Rig.Hammer)o.Mod(-1,"heavy");
     if(key=="Burst")o.Mod(u.Has("Burst Mastery")?2:1,"burst");
     if(o.range==1)o.Mod(1,"point-blank");
     o.Mod(-o.cover,"cover");
-    if(key=="Aim"){o.Mod(1,"aim");if(o.weapon=="sniper")o.Mod(1,"scope");}
+    if(key=="Aim"){o.Mod(1,"aim");if(u.rig==Rig.Shadow)o.Mod(1,"targeting");if(o.weapon=="sniper")o.Mod(1,"scope");}
    }
    if(!frag)o.info=w.dice+"d"+w.sides+(w.aimOnly?" + 3 per success":" + successes");
+   if(o.weapon=="plasma")o.info="d3 + hits • ignores armour • Control or burn";
+   if(o.weapon=="blaster")o.info="d6 + hits • no position reveal";
    if(o.weapon=="amr")o.info="T2 • d6+2 + hits";
    if(w.tier>1&&(v==null||v.tier<2))o.Mod(-1,"vs T1");
    if(w.tier==2&&!frag&&v.tier==1)o.info+=" • ×2 bypass";

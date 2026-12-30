@@ -1,5 +1,25 @@
 # Battle Clones 2 · Frontier Patrol rules
 
+## Powered Infantry · Stage 5.2
+
+The four examples on pages 74–76 of the Complete Edition unlock together at project 07. In Armour choose up to two assigned pilots on an outdoor deployment. Any class can use any pattern, including duplicate suits. Picking a frame replaces the sidearm and all existing armour. The primary, class abilities, implants, auxiliary slot and grenade selection remain. A pilot cannot ride in the APC. In a four-clone team the two other clones crew it.
+
+| Frame | Issue | Health | Armour | Integrated weapon |
+| --- | ---: | ---: | ---: | --- |
+| Grunt-X4 | 4 LP | +3 | 2/6 | Flamer, 10 fuel, six-square cone |
+| Starhammer-X55 | 6 LP | +6 | 2/5 | Two micromissiles and a plasma blade |
+| Shadow-VX | 4 LP | +2 | 1/6 | Silent blaster, 20 charges, range 16 |
+| Medic-MKII | 4 LP | +4 | 1/6 | Pulse rifle, 30 rounds, range 20, six-round burst |
+
+Armour X/Y negates a hit on a d6 roll of Y or higher. Otherwise it subtracts X damage. The clone remains Tier 1 and gains current and maximum HP for this operation. On return, health is capped at the ordinary maximum. Prices, ammunition and ability charges apply across both maps of a major operation. Supply pods do not restore missiles or ability charges. Integrated guns have no spare magazines. Use Switch for the Grunt, Shadow and Medic weapons.
+
+- **Grunt.** Jet once for 1 AP up to 12 squares. Inject twice for 0 AP to heal the wearer d6+3 HP. The pilot retains the extra gel pack, ten fuel and two additional offensive grenades from the digital edition.
+- **Starhammer.** Select Missile directly for 1 AP. A successful Combat roll deals a single 2d6 roll across a radius of three, up to 18 squares away. Friendly fire applies. A miss spends the missile without scatter. One launch per round. Plasma replaces Knife, deals d3 plus successes, bypasses worn armour and can ignite on failed Control. Stabilizers cancel the heavy weapon handling penalty. Shield costs 1 AP, lasts until the next damaging hit and absorbs up to five after tier scaling, before armour. Two charges. It cannot stack or block ongoing burning or poison.
+- **Shadow.** Cloak for 1 AP twice per operation. This clears sighting records and prevents direct targeting and tank reactions. Movement remains audible. An attack or actual HP loss ends the cloak. The blaster deals d6 plus successes without revealing the firing position. Aim gains an extra die with either weapon.
+- **Medic.** A pulse rifle hit deals d6 plus successes. Dispense for 1 AP heals a wounded conscious adjacent ally using one of five suit treatments. A bleeding ally needs Stabilize and a personal gel pack. The diagnostic scanner adds one die to that medical Control test.
+
+The optional Suit Trials launcher opens the Web Line manifest with all projects online in an isolated profile. Regular patrols retain the campaign research sequence.
+
 For Stage 5.1 see [Applied Research](#applied-research--stage-51), [grenades](#grenades) and [cybernetics](#cybernetics).
 
 ## Stage 5.0 · Heavy Contact
@@ -20,7 +40,7 @@ The Complete Edition’s anti-materiel rifle, scale rules and Heavy Asset Operat
 
 Movement uses the existing board. The APC moves eight per driver action and the tank moves five. Neither rotates. Every square must fit, including both sides of diagonal moves. Difficult ground costs double. The driver rolls Control on a rough route. Failure consumes the action. Driving and autocannon fire trigger alarms.
 
-Two clones start aboard. Select a clone and click Drive or Gun at deployment to assign either seat. An adjacent, standing, unengaged clone can Board for 1 AP unless burning or in a Grunt-X4. Fill the driver, gunner and passenger spaces in that order. Change to a vacant station or Exit for 1 AP. Riders cannot use personal weapons or work sites. A blast hits the vehicle once and leaves riders protected.
+Two clones start aboard. Select a clone and click Drive or Gun at deployment to assign either seat. An adjacent, standing, unengaged clone can Board for 1 AP unless burning or wearing a battleframe. Fill the driver, gunner and passenger spaces in that order. Change to a vacant station or Exit for 1 AP. Riders cannot use personal weapons or work sites. A blast hits the vehicle once and leaves riders protected.
 
 A Tech beside or in an operating APC can spend 2 AP on one repair attempt per drop. Roll Control with technical and kit bonuses, restoring d6 Hull per success. At zero Hull a wreck blocks movement. The game resolves a single explosion check on immediate evacuation in place of tracking later attacks on a disabled vehicle. On a 1, each rider takes d6 damage and tests Control with one extra die against burning. Any hull square inside EVAC counts for everyone still on board when the lift departs. Disabled vehicles stay behind.
 
@@ -105,7 +125,7 @@ Pages 62–67, 76, 84–85, 110 and 116 inform equipment, surgery, salvage and a
 | 4 | Advanced Armour | Wraith suit for a Sniper or Tortoise armour for a Heavy for 1 LP. |
 | 5 | Incendiary Weapons | Psycho shotgun for 2 LP. All incendiary grenades for 1 LP per clone. |
 | 6 | Cybernetic Surgery | Adrenal or subdermal implant for 3 LP per installation. |
-| 7 | Battleframe Fabrication | One outdoor Grunt-X4 for 4 LP. It replaces armour and sidearm. |
+| 7 | Battleframe Fabrication | Up to two outdoor suits, 4 LP each or 6 LP for Starhammer. |
 
 The laser carbine has 30 charges, range 20 and an extra aimed die. The heavy beam laser has 10 charges, range 30, 2d6 and bypasses worn armour. A zero-success roll requires 1 AP to cool. The auto pistol holds 20 rounds with a three-round burst. Wraith armour adds one movement and reduces damage by one only on a six.
 

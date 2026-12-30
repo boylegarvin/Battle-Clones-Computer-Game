@@ -123,7 +123,7 @@ partial class Functional {
   Check(u.kit.frags==4&&u.kit.loaded==0&&g.s.units[1].kit.frags==2&&g.s.units[1].kit.loaded==0,"Carbine swap preserves both class allowances");
   g=Create();g.Op.extra[0]=2;Check(!g.Prepare(),"Retired extra frag cannot be requisitioned");
   g=Create();g.T.route[0]=Game.Copy(g.T.route.First(j=>j.site!=0&&j.site!=4));g.T.route[0].visited=0;g.Assign();
-  g.T.research=7;g.J.pilot=0;u=Landing(g);
+  g.T.research=7;g.Op.frames[0]=Rig.Grunt;u=Landing(g);
   Check(u.frame&&u.kit.frags==4&&u.kit.loaded==2&&g.Squad.Sum(a=>a.kit.frags+a.kit.loaded)==12,"Grunt-X4 adds two loose grenades once");
   g=Lane();g.StartContact(true);u=g.Selected;int aim=u.pos+10;
   Check(g.Preview(u,"Sneak",u.pos+3).Valid&&!g.Preview(u,"Sneak",u.pos+4).Valid,"Sneak range three");
@@ -316,7 +316,7 @@ partial class Functional {
   Check(g.Op.delivered&&g.Op.earned>=3&&g.T.seats[0].line.XP==1&&g.T.seats[1].line.XP==1,"Independent plans and salvage rewards with individual XP");
   g.Dock();g.Op.screen="technology";
   Check(g.Online(0)&&g.T.research<=2,"Automatic research survives docking");
-  g.T.research=7;g.J.site=2;g.J.pilot=0;
+  g.T.research=7;g.J.site=2;g.Op.frames[0]=Rig.Grunt;
   Check(g.Online(Game.Frames)&&g.Prepare()&&g.Squad.First().frame,"Fabrication authorizes outdoor issue");
   g=Create();u=Landing(g);g.J.data=u.pos;g.Act(g.Preview(u,"Plans",u.pos));u.pos=g.J.starts[0];Return(g);
   Check(!g.Op.delivered&&g.T.research==0,"Lost plans carrier grants no research");
@@ -340,7 +340,7 @@ partial class Functional {
   Check(g.BossStage&&g.Op.grenades==2&&g.T.journal.Count==0,"No mid-operation billing or promotion");
   g.Op.screen="";g.Deploy();g.s.phase="squad";g.Op.grenades++;u.kills=4;Return(g);
   Check(g.Op.grenadeCost==1&&g.T.seats[0].line.XP==4&&g.Eligible(g.T.seats[0]),"Two maps combine grenade use, objective XP and kills");
-  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();
+  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();Powered();
   Console.WriteLine("Functional checks complete");
  }
 }

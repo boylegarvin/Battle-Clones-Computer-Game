@@ -39,11 +39,11 @@ namespace BattleClones {
   }
   void Image(string file,double x,double y,double w,double h){d.DrawImage(art[file],new Rect(x,y,w,h));}
   void Portrait(Unit u,double x,double y,double w,double h){
-   var file=u.frame?"frame.png":(u.line!=null&&u.line.sprite!=null?u.line.sprite:game.Role(u).sprite)+".png";var a=art[file];
+   var file=u.frame?"rig"+u.rig:(u.line!=null&&u.line.sprite!=null?u.line.sprite:game.Role(u).sprite)+".png";var a=art[file];
    d.PushClip(new RectangleGeometry(new Rect(x,y,w,h)));
    Box(x,y,w,h,"38424A");
-   double height=h*2.3,width=height*a.PixelWidth/a.PixelHeight;
-   Image(file,x+w*.5-width*(u.role=="Assault"?.45:u.role=="Heavy"?.43:.57),y+1,width,height);
+   double height=h*(u.frame?1.49:2.3),width=height*a.PixelWidth/a.PixelHeight;
+   Image(file,x+w*.5-width*(u.frame?.50:u.role=="Assault"?.45:u.role=="Heavy"?.43:.57),y+1,width,height);
    d.Pop();
   }
   void Hit(double x,double y,double w,double h,Action action,string help=""){
@@ -127,7 +127,7 @@ namespace BattleClones {
     if(Game.Explosive(o.key)){
      int rad=game.kit.weapons[o.weapon].blast;
      for(int j=0;j<B.N;j++)if(B.D(j,o.cell)<=rad&&B.Physical(o.cell,j)>=0)Tile(j,o.weapon=="incendiary"?"A8F07616":"69ED3726","96FFBB86");
-     if(o.key!="LATW")for(int j=1;j<=6;j++)for(int r=1;r<=(o.key=="Launch"?3:6);r++){
+     if(o.key!="LATW"&&o.key!="Missile")for(int j=1;j<=6;j++)for(int r=1;r<=(o.key=="Launch"?3:6);r++){
       int q=game.Scatter(o.cell,j,r);if(q<0)break;var t=Center(q);Oval(t.X,t.Y,3,3,amber,ink);
      }
     }
@@ -147,7 +147,7 @@ namespace BattleClones {
     if(u.width>1){BigStandee(u);continue;}
     string c=selected?amber:u.enemy?red:u.Ready?mint:"FFD2B0";
     if(selected)Tile(u.pos,"46FFC062",amber,2.5);
-    var file=u.frame?"frame.png":(u.line!=null&&u.line.sprite!=null?u.line.sprite:game.Role(u).sprite)+".png";var a=art[file];
+    var file=u.frame?"rig"+u.rig:(u.line!=null&&u.line.sprite!=null?u.line.sprite:game.Role(u).sprite)+".png";var a=art[file];
     double height=cell*.95*Math.Min(1,(double)a.PixelHeight/a.PixelWidth),width=height*a.PixelWidth/a.PixelHeight;
     if(flash!=null&&flash.actor==u&&u.enemy)Oval(x,y,cell*.55,cell*.55,null,amber,2);
     if(!u.Ready){height*=.55;width*=.55;}
@@ -156,9 +156,10 @@ namespace BattleClones {
     Oval(x,foot+2,cell*.48,cell*.2,dark,dark,2);
     Oval(x,foot,cell*.43,cell*.11,panel,c,2.5);
     bool fade=hover==u.pos;
-    if(u.hidden)d.PushOpacity(.72);if(fade)d.PushOpacity(hover==u.pos?.91:.45);
+    if(u.shield||u.cloaked)Oval(x,y,cell*.51,cell*.51,u.shield?"3330BBFF":"369477FE",u.shield?"6ECCFF":"CDA5FF",2);
+    if(u.hidden||u.cloaked)d.PushOpacity(u.cloaked?.50:.72);if(fade)d.PushOpacity(hover==u.pos?.91:.45);
     Image(file,x-width/2,foot-height,width,height);
-    if(fade)d.Pop();if(u.hidden)d.Pop();
+    if(fade)d.Pop();if(u.hidden||u.cloaked)d.Pop();
    }
    foreach(var u in living){
     if(u.width>1)continue;

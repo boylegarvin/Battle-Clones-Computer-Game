@@ -50,7 +50,7 @@ namespace BattleClones {
    }
   }
   void Transition(){
-   alerts.Clear();var second=J.next;second.supply=J.supply;second.pilot=J.pilot;
+   alerts.Clear();var second=J.next;second.supply=J.supply;
    Op.firstReward=Op.cache?J.salvage:0;
    Op.firstWaves=WaveReport(J);
    foreach(var v in Squad){

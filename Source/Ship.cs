@@ -56,7 +56,7 @@ namespace BattleClones {
     Image("title.png",55,48,340,30.8);Txt("2",405,42,35,amber,"title");
     Txt("UCMC    /    MENTOR-CLASS STRIKE SHIP     +     "+O.ship.ToUpperInvariant(),56,101,16,white,"mono");
     double baseY=H-435;
-    Box(58,baseY,50,4,red);Txt("5.1   APPLIED RESEARCH    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
+    Box(58,baseY,50,4,red);Txt("5.2   POWERED INFANTRY    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
     Txt("FRONTIER",51,baseY+53,91,white,"title");Txt("PATROL",51,baseY+139,91,white,"title");
     Txt("Twenty assignments. Six clone lines. One ride home.",60,baseY+242,19,white,"normal",570,false,true);
     Button(60,H-106,219,54,"NEW CAMPAIGN   ›",Proceed,true);
@@ -112,16 +112,16 @@ namespace BattleClones {
   void Loadout(){
    double x=W-428;
    Cover("clonegearingup.jpg",x,68,428,222);Shade(x,195,428,95,"0011171C","FF11171C",90);
-   Txt("DROP MANIFEST",32,94,30,white,"title");
-   Txt(game.Field?"Select a soldier to review weapons, armour, grenades and auxiliary gear.":"Choose 4–6 clones. Select the Tech to swap the kit for a sentry.",33,137,16,soft,"normal");
+   Txt(suitTrials?"SUIT TRIALS   /   DROP MANIFEST":"DROP MANIFEST",32,94,30,white,"title");
+   Txt(suitTrials?"Choose any two suits under Armour. The trial uses a separate checkpoint.":game.Field?"Select a soldier to review weapons, armour, grenades and auxiliary gear.":"Choose 4–6 clones. Select the Tech to swap the kit for a sentry.",33,137,16,soft,"normal");
    int count=O.chosen.Count(z=>z);
    Txt(count+" / 6   ASSIGNED",x-191,106,18,count>=4?mint:red,"mono");
    for(int i=0;i<6;i++){
     int n=i;var seat=T.seats[i];var l=seat.line;var r=game.kit.roles[l.role];double t=179+i*75;
     Box(30,t,x-58,67,bio==i?"303A40":panel,bio==i?amber:line);
-    Portrait(new Unit{role=l.role,line=l},34,t+3,63,61);
-    Txt((game.Field&&O.job.pilot==i?"X4  ":"")+Game.Name(l),112,t+9,17,white,"bold",175);
-    Txt(l.role.ToUpperInvariant()+" / "+seat.hp+" HP",112,t+36,14,soft,"mono");
+    Portrait(new Unit{role=l.role,line=l,rig=O.frames[i]},34,t+3,63,61);
+    Txt((game.Field&&O.frames[i]!=0?Rig.Code[O.frames[i]]+"  ":"")+Game.Name(l),112,t+9,17,white,"bold",175);
+    Txt(l.role.ToUpperInvariant()+" / "+(seat.hp+Rig.Health[O.frames[i]])+" HP",112,t+36,14,O.frames[i]!=0?Rig.Accent[O.frames[i]]:soft,"mono");
     Txt(game.Field?(l.role=="Tech"&&game.HasSentry(i)?"Sentry + "+game.kit.weapons[game.Primary(i)].name:game.kit.weapons[game.Primary(i)].name):l.role=="Tech"?(O.turret?"Sentry equipped":"Tech kit   /   Change ›"):game.kit.weapons[r.primary].name,294,t+9,15,l.role=="Tech"?mint:white,"normal",x-699);
     Txt("LV "+l.level+"    STRESS "+l.stress+"/"+Game.Limit(l),294,t+36,13,seat.trauma?red:soft,"mono");
     if(seat.lost||game.Eligible(seat)){
@@ -141,7 +141,7 @@ namespace BattleClones {
      }
      O.extra[n]=j;
     },false,O.extra[i]==5?"Control +1 • detect, count or locate within 12":O.extra[i]==6?"Silent primary • only Snipers keep bonus damage":O.extra[i]==7?"Two smoke grenades • block sight for 2–4 rounds":"Auxiliary gear • one slot per clone",O.extra[i]>0);
-    Button(x-189,t+13,144,41,O.chosen[i]?"ASSIGNED":"RESERVE",()=>{O.chosen[n]=!O.chosen[n];bio=n;if(!O.chosen[n]){O.extra[n]=0;O.special[n]="";O.incendiary[n]=O.grenadier[n]=O.alt[n]=O.auto[n]=O.shells[n]=O.sentries[n]=O.wraith[n]=false;if(game.Field&&O.job.pilot==n)O.job.pilot=-1;}},false,"Toggle deployment",O.chosen[i]);
+    Button(x-189,t+13,144,41,O.chosen[i]?"ASSIGNED":"RESERVE",()=>{O.chosen[n]=!O.chosen[n];bio=n;if(!O.chosen[n]){O.extra[n]=0;O.special[n]="";O.incendiary[n]=O.grenadier[n]=O.alt[n]=O.auto[n]=O.shells[n]=O.sentries[n]=O.wraith[n]=false;O.frames[n]=0;}},false,"Toggle deployment",O.chosen[i]);
    }
    var member=T.seats[bio];var person=member.line;var role=game.kit.roles[person.role];
    x+=25;

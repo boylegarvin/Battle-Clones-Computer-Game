@@ -87,13 +87,13 @@ namespace BattleClones {
     Txt(v.role.ToUpperInvariant(),x+109,y+29,13,soft,"mono");
     string st=game.CarrierStatus(v);
     if(st=="")st=game.Visibility(v);
-    if(st!="")Txt(st,x+184,y+28,12,v.Mounted||st=="HIDDEN"?mint:st=="CONCEALED"?amber:red,"bold",118);
+    if(st!="")Txt(st,x+184,y+28,12,v.Mounted||v.shield||v.cloaked||st=="HIDDEN"?mint:st=="CONCEALED"?amber:red,"bold",118);
     else Txt(v.Gun.rounds+" / "+game.kit.weapons[v.Gun.id].capacity,x+230,y+29,13,soft,"mono");
     for(int j=0;j<Math.Max(2,v.ap);j++)Box(x+249+17*j,y+12,14,9,v.ap>j?mint:ink);
     Box(x+89,y+56,132,6,dark);Box(x+89,y+56,132*v.hp/v.max,6,v.hp<=3?red:mint);
     Txt(v.hp+"/"+v.max+" HP",x+230,y+50,13,white,"mono");
     Hit(x+13,y,292,75,()=>{if(S.phase!="pack")Select(i);},
-     v.role+"   •   "+(st==""?"Ready":st)+"   •   Stress "+v.line.stress+"/"+Game.Limit(v.line)+"   •   "+v.kit.gel+" gel");
+     (v.frame?Rig.Name[v.rig]+"   •   ":"")+v.role+"   •   "+(st==""?"Ready":st)+"   •   Stress "+v.line.stress+"/"+Game.Limit(v.line)+"   •   "+v.kit.gel+" gel");
     y+=82;
    }
    y+=4;
@@ -139,6 +139,12 @@ namespace BattleClones {
     case "Patch":return "Tech • one attempt per APC • restore d6 Hull per hit";
     case "Set up":return "Place a sentry beside the Tech. Fires at round end. Range 12.";
     case "Pack up":return "Select an adjacent sentry to carry it to the vault.";
+    case "Shield":return "Negate up to 5 damage on the next hit. Two charges per operation.";
+    case "Missile":return "18 squares • blast 3 • 2d6 • one per round • allies can be hit";
+    case "Plasma":return "Melee • d3 + successes • ignore armour • Control or burn";
+    case "Cloak":return "Invisible until attack or damage. Enemies can still hear you.";
+    case "Inject":return "Restore d6+3 HP to yourself. Free • two per operation.";
+    case "Dispense":return "Treat an adjacent ally for d6+3 HP. Uses suit gel.";
     case "Jet":return "Jump 12 spaces over cover once per drop.";
     case "Work":return game.Requirement;
     case "Strike":return "Choose a visible target. 5 LP + 5 SP, splash radius 1.";
@@ -196,7 +202,7 @@ namespace BattleClones {
       for(int i=0;i<2;i++){
        int k=i;
        Button(569+i*196,y+94,188,40,(i==0?"DRIVE":"GUN")+"   /   "+crew[i].line.last,()=>{
-        if(U.frame)Notify("A Grunt-X4 will not fit in the APC");else game.AssignPost(U,k);
+        if(U.frame)Notify("Battleframes cannot board the APC");else game.AssignPost(U,k);
        },false,"Select a clone, then assign this station",crew[i]==U);
       }
      }
@@ -210,7 +216,7 @@ namespace BattleClones {
    if(S.phase=="pack"){
     Txt((game.Field?game.J.faction:"Remade")+"  /  "+game.Visible.Count()+" visible",17,y+10,15,red);
     Txt(readout,245,y+9,16,white,"normal",bw-260);
-   }else if(U.ap==0)Txt(game.Squad.Any(z=>z.ap>0)?"Select another clone with actions left.":"No actions left. End the turn to continue.",18,y+10,15,amber);
+   }else if(U.ap==0&&pending==null)Txt(game.Squad.Any(z=>z.ap>0)?"Select another clone with actions left.":"No actions left. End the turn to continue.",18,y+10,15,amber);
    else{
     string label=(mode=="Work"?game.Verb:mode=="Plans"?"Data":mode).ToUpperInvariant()+"   /   "+(o!=null&&o.Valid?o.ap:Game.Cost(U,game.Role(U),mode))+" AP";
     if(o!=null&&o.Valid&&o.key!=mode)label=o.key.ToUpperInvariant()+"   /   "+o.ap+" AP";
@@ -243,7 +249,8 @@ namespace BattleClones {
    Txt(gun.name,16,y+77,14,soft);
    Txt(U.Gun.id=="grenadier"?U.Gun.rounds+" LOADED • "+U.kit.frags+" LOOSE":U.Gun.rounds+" / "+gun.capacity+"   •   "+U.Gun.spares+" SPARE",16,y+99,14,amber,"mono");}
    Txt("STRESS "+U.line.stress+"/"+Game.Limit(U.line)+"   "+U.ap+" AP",16,y+120,14,mint,"mono");
-   if(!U.Mounted&&U.kit.incendiary)Txt("INCENDIARY   /   "+U.kit.LooseOrLoaded+" LEFT",16,y+141,12,amber,"mono");
+   if(U.frame)Txt(Game.FrameState(U)+(U.kit.incendiary?" • INC":""),16,y+141,12,Rig.Accent[U.rig],"mono",188);
+   else if(!U.Mounted&&U.kit.incendiary)Txt("INCENDIARY   /   "+U.kit.LooseOrLoaded+" LEFT",16,y+141,12,amber,"mono");
    else if(!U.Mounted&&U.role=="Tech"&&U.kit.gear=="Sentry")Txt(U.kit.packed.Count+" PACKED • "+(U.fieldAction?"TECH +1":"TECH USED"),16,y+141,12,amber,"mono");
    string[] menu=game.Menu(U);int cols=(menu.Length+1)/2;
    double w=U.Mounted?Math.Min(209,(bw-222)/cols):(bw-222)/cols;
@@ -252,8 +259,8 @@ namespace BattleClones {
    for(int i=0;i<menu.Length;i++){
     string key=menu[i];int ap=Game.Cost(U,game.Role(U),key);
     double x=208+i%cols*w,t=y+49+(i/cols)*54;
-    bool selected=key==mode&&ours&&U.ap>0;
-    string why=U.ap<=0?"Select a ready clone":U.ap<ap?"Requires "+ap+" actions":!ours?"Enemy turn":"";
+    bool selected=key==mode&&ours&&(U.ap>0||key=="Inject");
+    string why=U.ap<=0&&key!="Inject"?"Select a ready clone":U.ap<ap?"Requires "+ap+" actions":!ours?"Enemy turn":"";
     if(Game.Immediate(key)&&why=="")why=game.Preview(U,key,U.pos).error;
     if((key=="Burst"&&U.Gun.rounds<gun.burst)||((key=="Spread"||key=="Fire"||key=="Aim")&&U.Gun.rounds==0))why="Insufficient ammo";
     if(U.Gun.id=="beam"&&U.kit.hot&&(key=="Fire"||key=="Aim"))why="Overheated • Cool first";
@@ -262,11 +269,13 @@ namespace BattleClones {
     if((key=="Stimgel"||key=="Stabilize")&&U.kit.gel==0)why="Out of Stimgel";
     bool hot=new Rect(x,t,w-6,47).Contains(pointer);
     Box(x,t,w-6,47,selected?"44392C":hot?"37434A":box,selected?amber:line,selected?1.6:1);
-    string c=why!=""?"819098":selected?amber:white;
-    string label=(key=="Plans"?"Data":key)+(key=="Smoke"?" ×"+U.kit.smoke:key=="Throw"?" ×"+U.kit.frags:key=="Launch"?" ×"+(U.Gun.id=="grenadier"?U.Gun.rounds:U.kit.loaded):key=="Stimgel"?" ×"+U.kit.gel:"");
+    bool system=key=="Plasma"||key=="Missile"||key=="Cloak"||key=="Shield"||key=="Inject"||key=="Dispense"||key=="Jet";
+    string c=why!=""?"819098":selected?amber:system?Rig.Accent[U.rig]:white;
+    string label=(key=="Plans"?"Data":key)+(key=="Missile"?" ×"+U.kit.guns[1].rounds:system&&key!="Plasma"&&key!="Jet"?" ×"+U.charges:key=="Smoke"?" ×"+U.kit.smoke:key=="Throw"?" ×"+U.kit.frags:key=="Launch"?" ×"+(U.Gun.id=="grenadier"?U.Gun.rounds:U.kit.loaded):key=="Stimgel"?" ×"+U.kit.gel:"");
     if(w<104){}else if(key=="Set up"||key=="Pack up")Image("sentry.png",x+8,t+1,21,26);else Symbol(key,x+19,t+16,selected?amber:c);
-    Txt(label,x+(w<104?7:32),t+5,cols>6?13:14,c,"bold",w-(w<104?14:40));
-    for(int j=0;j<ap;j++)Box(x+11+j*13,t+31,10,6,why==""?amber:"62717A");
+    if(w<89&&label.Length>=9)label=label.Replace(" ×"," ").Replace("Stabilize","Stabil.").Replace("Dispense","Treat").Replace("Extinguish","Douse").Replace("Stimgel","Gel");
+    Txt(label,x+(w<104?6:32),t+5,w<89?12:cols>6?13:14,c,"bold",w-(w<104?12:40));
+    for(int j=0;j<ap&&w>=83;j++)Box(x+11+j*13,t+31,10,6,why==""?amber:"62717A");
     Txt(ap+" AP",x+w-48,t+25,12,c,"mono");
     Hit(x,t,w-6,47,()=>{if(why=="")Choose(key);else Notify(why);},why!=""?why:Hint(key));
    }

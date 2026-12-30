@@ -156,7 +156,7 @@ namespace BattleClones {
   Order Investigate(Unit z){
    bool call=z.caller&&LinkLive&&J.alarm;
    if(z.buried>0){
-    if(Inserting||z.awareness==0&&s.round<6&&!Squad.Any(v=>v.Ready&&Distance(z,v)<=4)){z.ap=0;return null;}
+    if(Inserting||z.awareness==0&&s.round<6&&!Squad.Any(v=>v.Ready&&!v.cloaked&&Distance(z,v)<=4)){z.ap=0;return null;}
     z.buried=0;z.hidden=false;return Use(z,z,"Surface");
    }
    if(!call&&z.awareness>0&&z.interest>=0&&b.D(z.pos,z.interest)<=2){
@@ -183,7 +183,7 @@ namespace BattleClones {
    if(end==start)return null;
    var stepsTaken=routes.Path(end);Travel(z,stepsTaken);end=z.pos;
    if(!z.Ready){Finish();return null;}
-   foreach(var v in Ground.Where(t=>Sighted(z,t.pos)&&b.D(z.pos,t.pos)<=6)){
+   foreach(var v in Ground.Where(t=>!t.cloaked&&Sighted(z,t.pos)&&b.D(z.pos,t.pos)<=6)){
     if(Distance(z,v)<=1||Beats(z,v,v.pos,false,0))Spot(z,v);
    }
    return new Order{key=call?"Signal run":patrol?"Patrol":"Investigate",actor=z,from=start,cell=end,path=routes.Path(end)};

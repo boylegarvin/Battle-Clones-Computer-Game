@@ -12,6 +12,7 @@ namespace BattleClones {
   public string[] prefix,suffix,mentors,voices,quirks,hello,win,retreat,wipe;
  }
  public class Operation {
+  public int[] frames=new int[6];
   public string[] special=new string[6];
   public string firstWaves="";
   public System.Collections.Generic.List<string> discoveries=new System.Collections.Generic.List<string>();
@@ -58,21 +59,21 @@ namespace BattleClones {
    Op.voice=cosmetic.Next(spec.mentors.Length);
    Op.ship=spec.prefix[cosmetic.Next(spec.prefix.Length)]+" "+spec.suffix[cosmetic.Next(spec.suffix.Length)];
   }
-  public int CostOf(int i){return (Field?(WeaponCost(i)+(Op.auto[i]||Op.grenadier[i]?1:0)+(Op.incendiary[i]?1:0)+(J.pilot!=i&&(Op.shells[i]||Op.wraith[i])?1:0)):0)+AuxCost(i);}
+  public int CostOf(int i){return (Field?(WeaponCost(i)+(Op.auto[i]||Op.grenadier[i]?1:0)+(Op.incendiary[i]?1:0)+(Op.shells[i]||Op.wraith[i]?1:0)+Rig.Cost[Op.frames[i]]):0)+AuxCost(i);}
   int AuxCost(int i){return Op.extra[i]==4?2:Op.extra[i]==3?(Field&&J.tank>=0?0:spec.rocketCost):Op.extra[i]==0?0:1;}
-  public int Price{get{return Fee+(Field&&J.pilot>=0?4:0)+Enumerable.Range(0,6).Where(i=>Op.chosen[i]).Sum(i=>CostOf(i));}}
+  public int Price{get{return Fee+Enumerable.Range(0,6).Where(i=>Op.chosen[i]).Sum(i=>CostOf(i));}}
   public bool Prepare(){
    if(Field&&T.seats.Any(a=>a.line.level==1&&!ValidStats(a.line.stats)))return false;
    if(T!=null&&Enumerable.Range(0,6).Any(i=>Op.chosen[i]&&(T.seats[i].lost||Eligible(T.seats[i])||Op.extra[i]==3&&!CanRocket)))return false;
    if(Enumerable.Range(0,6).Any(i=>Op.extra[i]==4&&(!HasSentry(i)||!Op.chosen[i]||(T==null?spec.roster[i]:T.seats[i].line).role!="Tech")))return false;
    if(Field&&Enumerable.Range(0,6).Any(i=>Op.chosen[i]&&!IssueOK(i)))return false;
-   if(Field&&J.pilot>=0&&(!Online(Frames)||!Outdoor||!Op.chosen[J.pilot]))return false;
+   if(Field&&!ValidFrames())return false;
    if(Op.extra.Contains(2)||Op.locked||Op.chosen.Count(x=>x)<4||Price>Op.lp||Op.extra.Count(z=>z==3)>spec.rocketLimit)return false;
    s.units.Clear();
    for(int i=0;i<6;i++)if(Op.chosen[i]){
     var l=Copy(T==null?spec.roster[i]:T.seats[i].line);
     var u=Create(l.id+"-"+l.iteration,l.role,0,l);
-    FitCrew(i,u);if(Field)Equip(i,u);if(Field&&J.pilot==i)Suit(u);
+    FitCrew(i,u);if(Field){Equip(i,u);Suit(u,Op.frames[i]);}
     if(HasSentry(i)&&u.role=="Tech")IssueTurrets(u,Op.extra[i]==4?2:1);
     if(Op.extra[i]==1)u.kit.gel++;
     if(Op.extra[i]==3)u.kit.rocket=true;

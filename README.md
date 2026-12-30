@@ -4,15 +4,19 @@
 
 Command six clone lines on a twenty-mission patrol of human space. Choose who drops, what they carry and when to call the lift. A veteran can earn another body. A squad caught outside the evacuation zone when the clock runs out stays behind.
 
-**[Download Applied Research for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.1/Battle-Clones-5.1-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.1) · [Player guide](PLAY.txt)
+**[Download Powered Infantry for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.2/Battle-Clones-5.2-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.2) · [Player guide](PLAY.txt)
 
-![Applied Research with five projects online and incendiary weapons selected.](Documentation/Applied-Research.png)
+![Four powered infantry suits with the Starhammer selected in the armour manifest.](Documentation/Powered-Infantry.png)
 
-## Play Stage 5.1
+## Play Stage 5.2
 
 Extract the entire Windows ZIP and run **Frontier Patrol.exe**. Keep `Assets` and `Content` beside it. The game runs offline on 64-bit Windows with .NET Framework 4.8.
 
-This release uses a separate 5.1 checkpoint. Start a new watch and open **Technology** in Ship’s company. Look for the violet data case on a briefing. Win with its carrier aboard to unlock the next project, with a 15% chance of a second. Research costs no LP. The manifest shows issue costs, launcher ammunition and each clone’s grenade choice.
+**Try the suits immediately.** Run **Suit Trials.cmd** for a rescue mission on Port Mercer with all seven projects unlocked. It has a separate save folder. Select a soldier and click **Armour** to change either pilot or select Standard to free a slot. Relaunch for another trial.
+
+**Earn the suits on patrol.** Project 07 unlocks all four battleframes. On an outdoor deployment, choose any two pilots. Grunt-X4, Shadow-VX and Medic-MKII cost 4 LP each. Starhammer-X55 costs 6 LP. See the in-game Field Guide under **Suits** for the controls.
+
+This release uses a separate 5.2 checkpoint. Start a new watch and open **Technology** in Ship’s company. Look for the violet data case on a briefing. Win with its carrier aboard to unlock the next project, with a 15% chance of a second. Research costs no LP. The manifest shows issue costs, launcher ammunition and each clone’s grenade choice.
 
 - **New Campaign → Heavy Contact** starts a full patrol with an armoured engagement at Kestrel Terminal. Choose the Heavy Contact button on the squad builder, then Begin Tour.
 - **New Campaign → Quick Start** takes the default squad on a procedural patrol. Use My Squad lets you name and configure the team yourself.

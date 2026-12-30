@@ -1,6 +1,17 @@
-BATTLE CLONES 2    /    FRONTIER PATROL    5.1
+BATTLE CLONES 2    /    FRONTIER PATROL    5.2
 
 Extract the Windows release ZIP, open the extracted folder and run Frontier Patrol.exe. Requires Windows x64 with .NET Framework 4.8. Keep Assets and Content beside the executable.
+
+POWERED INFANTRY    /    TRY THE SUITS
+
+Run Suit Trials.cmd for a practice rescue on Port Mercer. All seven projects are available. You start with a Starhammer and a Medic suit. Select either pilot and choose ARMOUR to change suits. Select STANDARD to free up a slot. Relaunch the trial to reset the scenario. Trials have their own checkpoint and never overwrite the normal patrol.
+
+Run Frontier Patrol.exe for a normal patrol. Project 07 unlocks all four suits together. Any two clones can wear suits on an outdoor drop. Two of the same model are allowed. Each pilot keeps their primary weapon and replaces their armour and sidearm. Leave two unsuited clones for the APC. Open FIELD GUIDE > SUITS in combat for a refresher.
+
+4 LP   GRUNT-X4      Switch to a flamer. Jet 12 squares once. Inject twice for free self-healing, even at zero AP. Two extra grenades.
+6 LP   STARHAMMER    Use Missile and Plasma directly. Two missiles, one per round. Shield absorbs up to five damage from the next hit and has two charges. Heavy weapons have no handling penalty.
+4 LP   SHADOW-VX     Cloak twice. Footsteps can still be heard. Attacking ends the cloak. Switch to a silent blaster to keep your position secret. Aim gains an extra die.
+4 LP   MEDIC-MKII    Switch to the pulse rifle. Dispense five treatments to adjacent allies. Use Stabilize on bleeding clones. The scanner adds one die.
 
 APPLIED RESEARCH    /    FIELD GUIDE
 
@@ -16,7 +27,7 @@ Choose an assigned clone in the drop manifest. Select PRIMARY, SIDEARM, ARMOUR, 
 04   Advanced Armour          Wraith suit and Tortoise armour
 05   Incendiary Weapons       Psycho shotgun and incendiary grenades
 06   Cybernetic Surgery       Adrenal booster and subdermal armour
-07   Battleframe Fabrication  Grunt-X4 infantry suit
+07   Battleframe Fabrication  Grunt-X4, Starhammer-X55, Shadow-VX and Medic-MKII
 
 After project 05, switch any clone's entire frag supply to incendiary for 1 LP at issue. Throws, both launchers and the two extra grenades in the Grunt all use the chosen type. Other clones can keep frags. Smoke is separate. Fire can hurt your own squad as it crosses burning tiles, so keep a path back to the lift.
 
@@ -34,7 +45,7 @@ Clear all hostiles and extract. A three-unit patrol arrives in round five if you
 
 START
 New Campaign opens six personnel files. Select a clone, click a name to replace it and type. Tab switches fields. Roll Name randomizes the selected name. Roll All Names preserves roles. Pick a role for each soldier. Roles may repeat. Use minus to free a die, then plus to spend it. Assign exactly eight dice with 2–4 per stat. Choosing another role resets the preset. Use My Squad opens the review. Quick Start uses the original preset. Begin Tour commits the campaign.
-This build starts with a clean 5.1 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
+This build starts with a clean 5.2 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
 
 FIRE AND STEEL
 Choose an assigned clone in the manifest and click the primary weapon on the right. Every role can take a Combat Shotgun for free or a Flamer for 1 LP. After project 05, issue the Psycho incendiary auto shotgun for 2 LP per deployment.
@@ -50,7 +61,7 @@ Reserve duty heals all HP, removes one Stress and clears temporary effects. Repl
 
 EQUIPMENT
 Four clones deploy free, a fifth costs 1 LP and a sixth adds 2 LP. Choose an assigned soldier, then use the equipment slots on the right. A Tech can bring a free turret or a Tech kit. Two Techs can make different choices. Pack guns before transfer. Assault carries four offensive grenades and other roles carry two. A Grunt-X4 adds two. The grenade pistol takes one first, then the assault rifle takes up to two. Only loose grenades can be thrown. Reload an empty pistol with one loose grenade or an empty rifle tube with up to two for 2 AP. The second battlefield carries forward the same ammunition. After each assignment the ship charges 1 LP for each complete set of three grenades used, including launched rounds and misses. Rockets do not count.
-Salvage for 1 AP and win to collect LP. A marked signal-cut cache cancels a scheduled wave. Outdoor Grunt-X4 issue replaces the sidearm and armour. The clinic installs implants between missions. Body loss destroys them.
+Salvage for 1 AP and win to collect LP. A marked signal-cut cache cancels a scheduled wave. Battleframe issue replaces the sidearm and armour. The clinic installs implants between missions. Body loss destroys them.
 
 INFILTRATION
 Read the landing type and reinforcement condition at briefing. Covert offers up to three approach rounds before the usual ten combat rounds. Contested and Hot start with opposed Command. Press N or click Noise to preview sound. Sneak spends 1 AP for three movement points, or four with Stealth Master. One step adds a die. Move normally in clear view and the observer spots you. Hide in cover. Break sight and relocate before pursuers investigate your last position.
@@ -74,4 +85,4 @@ Ten full rounds per generated battlefield. Leave early if ready. At the deadline
 Win at least 14 of 20 including the last evacuation. Seven failures or insufficient bodies ends the patrol.
 
 SAVE
-F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.1. Prior versions keep their saves separately.
+F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.2. Prior versions keep their saves separately.

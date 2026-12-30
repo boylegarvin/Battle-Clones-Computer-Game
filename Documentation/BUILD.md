@@ -4,7 +4,11 @@ Use Windows x64 and .NET Framework 4.8. Run build.cmd from the repository root t
 
 Run test.cmd for functional model tests. For a desktop check run "Frontier Patrol.exe" --verify TestRuns\Desktop from the repository root with a fresh destination. The window closes automatically. Check verification.txt and look for error.txt. The verifier uses a private profile in the destination. Never use a player profile as a verification directory.
 
+Run `Suit Trials.cmd` or pass `--suit-trials` to Frontier Patrol.exe for a repeatable Web Line equipment trial in an isolated profile. Its manifest starts with projects online. The normal launch still starts a fresh watch with research at zero.
+
 ## Code guide
+
+- Battleframes.cs defines issue, stats and suit systems. FrameView.cs loads the atlas and displays the armour selector and research catalogue. Orders.cs, Combat.cs, Stealth.cs and Heavy.cs handle turn costs, effects, detection and vehicle interactions. Production/SuitTest.cs verifies the four profiles.
 
 - Heavy.cs handles placement, crew, transport, reactions, vehicle damage and the tank AI. Orders.cs, Combat.cs, Board.cs and Content/kit.json implement the attack and footprint rules. Production/HeavyTest.cs contains the vehicle fixtures.
 - CompanyView.cs handles the squad editor. Ship.cs, Bridge.cs and Crew.cs handle menus, manifests, progression and reports.

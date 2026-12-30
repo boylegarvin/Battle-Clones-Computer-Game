@@ -1,21 +1,25 @@
-# Applied Research · Stage 5.1 verification
+# Powered Infantry · Stage 5.2 verification
 
-## Patrol through the player interface
+## Port Mercer rescue through the Windows interface
 
-**Web Line, watch 2, Port Mercer.** Ivo-1 Vega scanned, sneaked to the violet case and spent both actions securing it. Ada-1 Ross reached the survivor and broke away from a Star Spider. All four clones escaped on round eight. Vega received one objective XP for delivering the data. The team recovered no amber salvage. Advanced Sidearms and Specialist Ordnance unlocked together for 0 LP. The Technology screen showed both online and Directed Energy Weapons next. Restoring the checkpoint returned to assignment two with both unlocks intact. The replay used 184 interface clicks.
+The optional Suit Trials launcher opens Web Line with all patterns unlocked. Both pairings below played the same mission from its manifest using the normal action buttons, target selection, initiative and evacuation controls. The script skips animation waits and uses the game’s dice.
 
-**Heavy Contact, watch 47, Kestrel Terminal.** The six-clone run spent 5 LP including the additional anti-materiel rifle. It cleared the field and evacuated all six on round four, including a bleeding Tech. The squad left the data case behind. Research stayed at zero after extraction and checkpoint restore. The replay used 115 interface clicks.
+| Pilots | Cost | Outcome |
+| --- | ---: | --- |
+| Jensen in the Starhammer, Park in the Medic | 10 LP | Survivor rescued and all four extracted on round eight. No contacts remaining. |
+| Jensen in the Shadow, Park in the Grunt | 8 LP | Survivor rescued and all four extracted on round eight. Two contacts remaining. |
 
-Three more replays covered leaving and reboarding the APC, a round-five patrol and an enemy-first start. These deliberate withdrawals returned to assignment two. See [the replay commands](TESTING.md).
+**Starhammer and Medic.** Jensen fired a missile in each of two rounds. His shield absorbed three damage and he used the plasma blade against a Star Spider. Park fired the pulse rifle and needed three attempts to secure the survivor. An earlier attempt at the mission ended in a withdrawal after the squad left with the battlefield cleared but the survivor still on site. The successful replay took 179 clicks.
+
+**Shadow and Grunt.** Jensen cloaked and sneaked, switched to the blaster and opened fire without disclosing his position. Park jumped to the far side of cover, used an injector, engaged the spider beside the objective and rescued the survivor. The successful replay took 145 clicks.
+
+Both successful runs reloaded the next checkpoint with seven projects online. Five further replays exercise the standard patrol, the double research breakthrough and armoured deployments. See [the scripts](TESTING.md).
 
 ## Controlled checks
 
-- 179 functional checks. The schedule test generated 100 watches, inspected all 1,200 early sites and checked placement against the cache, spawns and objectives. All three late missions produced both outcomes. Armoured layout tests covered 100 opening encounters and 125 later encounters.
-- Checked the exact 15% threshold, one-project cap at the end of the sequence, withdrawal with data, loss of the courier, two-map transfer, dock and removal of future sites.
-- Verified mixed squad loadouts with a single type per clone, a Medic with no loose grenades and a Grunt-X4 carrying two extra incendiaries. Pistol reload requires one loose grenade and 2 AP. Supply drops cannot manufacture grenades.
-- Checked the ignition roll, ground fire duration, a friendly crossing, hostile turn damage and expiry.
-- The desktop verifier uses prepared situations to exercise the equipment picker, pre-drop restore, targeting, a double unlock of the final projects, implant installation and checkpoint, plus the existing campaign and tutorial checks.
+- 226 functional checks, including all 16 ordered pairs, duplicate suits, unequipped reserves, fees for a six-clone team, insufficient LP, indoor and locked issue, and APC crew availability.
+- Verified armour profiles, Tier 2 damage, shields, missile limits, the blade, heavy weapon handling, cloak detection, tank reactions, firing range, medical dice, charge use, temporary health and two-map carryover.
+- The Windows verifier also tests the armour selector and two-slot limit, restores the manifest, activates all four sets of suit controls and checks the field guide. Controlled cases can set positions, injuries or research state.
+- The existing route and research tests still include 100 generated watches and 1,200 early research sites.
 
-## Limits
-
-The interface replays use the Windows game controls and skip animation waits. The controlled tests can set research level or position units. This pass checks mechanics and continuity. It does not measure difficulty, weapon balance or the typical mission on which a player completes the programme. No 5.0 save migration is included.
+This pass checks functionality and selected encounters. The two rescue runs do not establish full-tour balance. Version 5.2 uses its own profile and does not migrate older saves.

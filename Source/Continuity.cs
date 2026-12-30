@@ -85,7 +85,7 @@ namespace BattleClones {
    if(Op.paid)Settle();
   }
   public void Recommend(){
-   Op.incendiary=new bool[6];Op.grenadier=new bool[6];Op.chosen=new bool[6];Op.extra=new int[6];Op.alt=new bool[6];Op.special=new string[6];Op.auto=new bool[6];Op.wraith=new bool[6];Op.sentries=new bool[6];Op.shells=new bool[6];
+   Op.frames=new int[6];Op.incendiary=new bool[6];Op.grenadier=new bool[6];Op.chosen=new bool[6];Op.extra=new int[6];Op.alt=new bool[6];Op.special=new string[6];Op.auto=new bool[6];Op.wraith=new bool[6];Op.sentries=new bool[6];Op.shells=new bool[6];
    foreach(int i in Enumerable.Range(0,6).Where(i=>!T.seats[i].lost)
      .OrderByDescending(i=>T.seats[i].line.role=="Tech"||T.seats[i].line.role=="Medic")
      .ThenByDescending(i=>(double)T.seats[i].hp/Maximum(T.seats[i].line)).ThenBy(i=>T.seats[i].line.stress).Take(4))Op.chosen[i]=true;

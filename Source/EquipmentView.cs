@@ -20,17 +20,17 @@ namespace BattleClones {
   }
   string LP(int p){return p==0?"FREE":p+" LP";}
   void ManifestCard(double x,Seat seat){
-   int i=bio;var l=seat.line;bool suit=O.job.pilot==i,tech=l.role=="Tech";
+   int i=bio;var l=seat.line;int rig=O.frames[i];bool suit=rig!=0,tech=l.role=="Tech";
    var r=game.kit.roles[l.role];string gun=game.Primary(i);
-   int side=O.grenadier[i]?1:0,total=r.grenades+(suit?2:0),tube=gun=="rifle"?Math.Min(2,total-side):0;
+   int side=O.grenadier[i]?1:0,total=r.grenades+(rig==Rig.Grunt?2:0),tube=gun=="rifle"?Math.Min(2,total-side):0;
    Shade(x-25,110,428,121,"001A2229","FF1A2229",90);
    Box(x-25,229,428,H-339,panel);
    Txt(Game.Name(l),x,160,25,white,"title",375);
    Txt(l.role.ToUpperInvariant()+"  /  LV "+l.level+"    CMB "+l.stats[0]+"  CTL "+l.stats[1]+"  CMD "+l.stats[2],x,198,15,mint,"mono");
-   Txt(O.chosen[i]?"EQUIPMENT    /    "+(game.CostOf(i)+(suit?4:0))+" LP":"RESERVE    /    ASSIGN TO EQUIP",x,235,14,amber,"mono");
+   Txt(O.chosen[i]?"EQUIPMENT    /    "+game.CostOf(i)+" LP":"RESERVE    /    ASSIGN TO EQUIP",x,235,14,amber,"mono");
    SlotRow(x,264,"Primary",game.kit.weapons[gun].name,LP(game.WeaponCost(i)));
-   SlotRow(x,308,"Sidearm",suit?"Frame flamer":side>0?"Grenade pistol":l.role=="Sniper"||O.auto[i]?"Auto pistol":"Pistol",LP(side+(O.auto[i]?1:0)));
-   SlotRow(x,352,"Armour",suit?"Grunt-X4":O.wraith[i]?"Wraith suit":O.shells[i]?"Tortoise":"Standard",LP(suit?4:O.wraith[i]||O.shells[i]?1:0));
+   SlotRow(x,308,"Sidearm",suit?game.kit.weapons[Rig.Weapon[rig]].name:side>0?"Grenade pistol":l.role=="Sniper"||O.auto[i]?"Auto pistol":"Pistol",LP(side+(O.auto[i]?1:0)));
+   SlotRow(x,352,"Armour",suit?Rig.Name[rig]:O.wraith[i]?"Wraith suit":O.shells[i]?"Tortoise":"Standard",LP(suit?Rig.Cost[rig]:O.wraith[i]||O.shells[i]?1:0));
    int aux=O.extra[i];SlotRow(x,396,"Auxiliary",AuxLabels[aux],aux==3&&O.job.tank>=0?"ISSUED":LP(aux==0?0:aux==3||aux==4?2:1));
    SlotRow(x,440,"Grenades",(O.incendiary[i]?"Incendiary":"Frag")+" × "+total,LP(O.incendiary[i]?1:0));
    Txt((total-tube-side)+" LOOSE    /    "+tube+" RIFLE    /    "+side+" PISTOL",x,490,14,amber,"mono");
@@ -38,10 +38,11 @@ namespace BattleClones {
    if(tech){
     Button(x,563,177,44,"TECH KIT",()=>{O.sentries[i]=false;if(O.extra[i]==4)O.extra[i]=0;},false,"+1 die on technical tests",!game.HasSentry(i));
     Button(x+187,563,192,44,"SENTRY   /   FREE",()=>O.sentries[i]=true,false,"Deploy a portable sentry instead of the kit",game.HasSentry(i));
-   }else Txt(suit?"Suit replaces worn armour and sidearm. Two additional grenades included.":"Select a slot for statistics, issue costs and research requirements.",x,563,15,soft,"normal",376,false,true);
+   }else Txt(suit?Rig.Systems[rig]:"Select a slot for statistics, issue costs and research requirements.",x,554,15,soft,"normal",376,false,true);
   }
   void EquipmentChoices(){
-   int i=bio;var l=T.seats[i].line;bool sniper=l.role=="Sniper",suit=O.job.pilot==i;
+   int i=bio;var l=T.seats[i].line;bool sniper=l.role=="Sniper",suit=O.frames[i]!=0;
+   if(category=="Armour"){ArmourChoices(i);return;}
    double x=W/2-384,y=H/2-300;
    Box(0,0,W,H,"DA070C10");Box(x,y,768,600,panel,line);Box(x,y,768,4,amber);
    Txt(category.ToUpperInvariant()+"   /   "+Game.Name(l),x+24,y+19,23,white,"title",604);
@@ -68,26 +69,27 @@ namespace BattleClones {
     return;
    }
    if(category=="Sidearm"){
-    if(suit)row("Battleframe flamer","Part of the Grunt-X4. Change armour to use other sidearms.","FREE",true,"",()=>{});
+    if(suit)row(game.kit.weapons[Rig.Weapon[O.frames[i]]].name,"Integrated in the "+Rig.Name[O.frames[i]]+". Change armour to use other sidearms.","FREE",true,"",()=>{});
     else{
      row(sniper?"Auto pistol":"Standard pistol",sniper?"Sniper entitlement • burst spends three rounds.":"Range 8 • 15 rounds • d3 damage.","FREE",!O.auto[i]&&!O.grenadier[i],"",()=>O.auto[i]=O.grenadier[i]=false);
      if(!sniper)row("Auto pistol","Range 8 • 20 rounds • three-round burst adds one die.","1 LP",O.auto[i],need(Game.Sidearms),()=>{O.auto[i]=true;O.grenadier[i]=false;});
      row("Grenade pistol","Range 12 • blast 3 • one loaded grenade • reload costs 2 AP.","1 LP",O.grenadier[i],need(Game.Sidearms),()=>{O.grenadier[i]=true;O.auto[i]=false;});
     }
-   }else if(category=="Armour"){
-    Action clear=()=>{O.wraith[i]=O.shells[i]=false;if(suit)O.job.pilot=-1;};
-    row("Standard combat armour","Standard protection • full movement.","FREE",!suit&&!O.wraith[i]&&!O.shells[i],"",clear);
-    if(sniper)row("Wraith suit","Sniper • extra movement and one die on stealth checks.","1 LP",O.wraith[i],need(Game.Armour),()=>{clear();O.wraith[i]=true;});
-    if(l.role=="Heavy")row("Tortoise armour","Heavy • ignore hits on 5–6 • steps carry farther.","1 LP",O.shells[i],need(Game.Armour),()=>{clear();O.shells[i]=true;});
-    row("Grunt-X4 infantry suit","+3 HP • 12-square jump • flamer replaces sidearm • two extra grenades.","4 LP",suit,!game.Online(Game.Frames)?need(Game.Frames):!game.Outdoor?"Outdoor missions only":O.job.pilot>=0&&!suit?"Remove the current Grunt-X4 first":"",()=>{clear();O.auto[i]=O.grenadier[i]=false;O.job.pilot=i;});
    }else{
     row("Fragmentation","d6 + successes • radius 3 • adjacent friendlies can be hit.","FREE",!O.incendiary[i],"",()=>O.incendiary[i]=false);
     row("Incendiary","d6 • radius 3 • Control or burn • ground burns for d3 rounds.","1 LP",O.incendiary[i],need(Game.Incendiaries),()=>O.incendiary[i]=true);
    }
-   int panelId=category=="Grenades"?4:category=="Sidearm"?0:suit?6:3;
+   if(suit&&category=="Sidearm"){
+    int id=O.frames[i];Image("rig"+id,x+54,y+319,233,233);
+    Txt(Rig.Name[id],x+327,y+344,22,Rig.Accent[id],"title");
+    Txt(Rig.Systems[id],x+327,y+392,17,white,"normal",380,false,true);
+    Txt(id==Rig.Hammer?"Use Missile and Plasma directly.":"Use Switch to equip this weapon.",x+327,y+504,16,mint);
+    return;
+   }
+   int panelId=category=="Grenades"?4:0;
    Plate(panelId,x+25,y+358,276);
-   Txt(category=="Grenades"?"ONE TYPE PER CLONE":category=="Sidearm"?"SHARED AMMUNITION":"SINGLE ARMOUR SLOT",x+327,y+380,17,amber,"mono");
-   Txt(category=="Grenades"?"Choose the type for this clone’s entire allocation, including launchers and the two extra grenades in a Grunt-X4. Smoke uses its own supply.":category=="Sidearm"?"The grenade pistol takes one grenade from your allocation. The rifle tube takes up to two of the remainder. Only loose rounds can be thrown or reloaded.":"Wraith and Tortoise are specialist armour. The Grunt-X4 is available to any role on an outdoor mission, once per team.",x+327,y+420,17,white,"normal",390,false,true);
+   Txt(category=="Grenades"?"ONE TYPE PER CLONE":"SHARED AMMUNITION",x+327,y+380,17,amber,"mono");
+   Txt(category=="Grenades"?"Choose the type for this clone’s entire allocation, including launchers and the two extra grenades in a Grunt-X4. Smoke uses its own supply.":"The grenade pistol takes one grenade from your allocation. The rifle tube takes up to two of the remainder. Only loose rounds can be thrown or reloaded.",x+327,y+420,17,white,"normal",390,false,true);
   }
  }
 }

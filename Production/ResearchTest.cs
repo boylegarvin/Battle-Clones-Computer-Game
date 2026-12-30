@@ -52,7 +52,7 @@ partial class Functional {
   Check(z.hp<hp&&hp-z.hp<=3,"Burning ground hurts a stationary hostile on its turn");
   g.End();for(int i=1;i<duration;i++){g.End();g.End();}
   Check(b.activeFire==0&&b.fire.All(n=>n==0)&&b.fireSource.All(u=>u==null),"Ground fire and ownership expire on schedule");
-  g=Create();g.J.site=2;g.T.research=7;g.J.pilot=0;g.Op.incendiary[0]=true;
+  g=Create();g.J.site=2;g.T.research=7;g.Op.frames[0]=Rig.Grunt;g.Op.incendiary[0]=true;
   a=Landing(g);Check(a.frame&&a.kit.incendiary&&a.kit.LooseOrLoaded==6&&a.kit.guns[1].id=="flamer","Frame adds two matching incendiaries and supplies its own sidearm");
  }
 }

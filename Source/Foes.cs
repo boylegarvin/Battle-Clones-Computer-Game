@@ -17,7 +17,7 @@ namespace BattleClones {
    }else{
     foreach(var u in Squad.Where(z=>z.Ready).ToList()){
      if(u.weak>0)u.weak--;
-     if(u.poison>0){u.poison--;Log("Venom • "+u.name);Damage(u,1,null,true);}
+     if(u.poison>0){u.poison--;Log("Venom • "+u.name);Damage(u,1,null,true,attack:false);}
      if(u.Ready&&u.burn>0)Scorch(u);
     }
    }

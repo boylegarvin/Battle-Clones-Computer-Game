@@ -205,11 +205,11 @@ namespace BattleClones {
     b.Cells(tank,tank.pos).Any(q=>b.D(q,p)<=12&&b.Sight(q,p)>=0);
   }
   public bool ReactionRisk(Order o){
-   if(o==null||!o.Valid||!Field||J.tank<0||!(Walk(o.key)||o.key=="Drive"||o.key=="Jet"||o.key=="Exit"))return false;
+   if(o==null||!o.Valid||o.actor.cloaked||!Field||J.tank<0||!(Walk(o.key)||o.key=="Drive"||o.key=="Jet"||o.key=="Exit"))return false;
    return Visible.Any(z=>z.Vehicle&&b.Cells(o.key=="Drive"?APC:o.actor,o.cell).Any(q=>ReactionZone(z,q)));
   }
   void Overwatch(Order o){
-   if(o.key=="Drive"&&o.path.Count==0)return;
+   if(o.actor.cloaked||o.key=="Drive"&&o.path.Count==0)return;
    var v=o.actor.Mounted?APC:o.actor;
    foreach(var z in Pack.Where(e=>e.Vehicle&&e.reaction!=s.round&&e.Ready).ToArray()){
     if(!v.Ready||Distance(z,v)>12)continue;
@@ -218,7 +218,7 @@ namespace BattleClones {
    }
   }
   Order TankAction(Unit z){
-   var targets=Ground.Where(v=>v.Vehicle||z.spotted.Contains(v.id)).OrderByDescending(v=>v.Vehicle&&Crew("Driver")!=null)
+   var targets=Ground.Where(v=>v.Vehicle||!v.cloaked&&z.spotted.Contains(v.id)).OrderByDescending(v=>v.Vehicle&&Crew("Driver")!=null)
      .ThenBy(v=>Distance(z,v)).ToList();
    foreach(var v in targets){
     if(v.Vehicle&&z.fired==s.round&&targets.Any(t=>!t.Vehicle))continue;

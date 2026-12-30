@@ -70,7 +70,7 @@ namespace BattleClones {
   void BurnGround(Unit v,int q){
    if(q<0||!v.Ready)return;
    Log(v.name+" • burning ground at "+b.Label(q));
-   Damage(v,Die(3),b.fireSource[q],true);
+   Damage(v,Die(3),b.fireSource[q],true,attack:false);
   }
   void FireStart(bool enemy){
    if(b.activeFire==0)return;
@@ -112,7 +112,7 @@ namespace BattleClones {
   }
   void Scorch(Unit v){
    var source=string.IsNullOrEmpty(v.igniter)?null:s.units.FirstOrDefault(t=>t.id==v.igniter);
-   Log("Burning • "+v.name);Damage(v,Die(3),source,true,v.cauterized);
+   Log("Burning • "+v.name);Damage(v,Die(3),source,true,v.cauterized,attack:false);
    if(!v.Ready){v.burn=0;v.igniter=null;v.cauterized=false;}
   }
  }

@@ -44,7 +44,7 @@ namespace BattleClones {
    if(Field)UpdateSight();
    Log((Inserting?"Infiltration "+J.insertion:"Round "+s.round)+(pack?"  /  "+(Field?J.faction:"Remade")+" advance":"  /  Squad active"));
    foreach(var u in s.units.Where(z=>z.enemy==pack)){
-    u.searched=false;u.fieldAction=u.Ready&&u.role=="Tech";
+    u.missileFired=false;u.searched=false;u.fieldAction=u.Ready&&u.role=="Tech";
     u.ap=u.Ready&&!u.Sentry?Role(u).actions+(u.surge>0?1:0):0;u.dodge=-1;
     if(!u.Ready)continue;
     if(u.panic&&Test(u,u.stats["Command"]-Penalty(u)-Aura(u)+(u.Has("Unshakable Will")?1:0),u.name+" • panic check")>0)u.panic=false;
@@ -112,15 +112,19 @@ namespace BattleClones {
    Log(u.name+(u.enemy?" eliminated":" • KIA"));
    if(!u.enemy)foreach(var z in Squad.Where(v=>v.Ready&&b.Sight(v.pos,u.pos)>=0))Stress(z);
   }
-  public void Damage(Unit u,int raw,Unit source,bool pierce=false,bool flame=false,int tier=1){
+  public void Damage(Unit u,int raw,Unit source,bool pierce=false,bool flame=false,int tier=1,bool attack=true){
    if(u.dead||u.Mounted||Field&&u.buried>0)return;
    if(Field&&u.enemy&&source!=null&&!source.enemy&&source.Ready){
     var firing=source.Mounted?APC:source;
     u.awareness=2;u.interest=Silent(firing)?u.pos:firing.pos;u.hidden=false;
-    if(Sighted(u,firing.pos)&&(!Silent(firing)||Distance(u,firing)<=2))Spot(u,firing);
+    if(firing.Gun.id!="blaster"&&Sighted(u,firing.pos)&&(!Silent(firing)||Distance(u,firing)<=2))Spot(u,firing);
    }
    if(tier>u.tier){raw*=2;pierce=true;Log("T2 → T1 • double • bypass armour");}
    if(tier<u.tier){raw/=2;pierce=false;Log("T1 → T2 • half before armour");}
+   if(u.shield&&attack&&raw>0){
+    u.shield=false;Log(u.name+" • energy shield absorbs "+Math.Min(5,raw));
+    raw=Math.Max(0,raw-5);if(raw==0)return;
+   }
    if(u.role=="Assassin")raw=Math.Max(0,raw-1);
    int dmg=raw;var armour=kit.armour[pierce?"none":u.kit.armour];string save="no armour";
    if(armour.Length>0){int d=Die();dmg=Math.Max(0,dmg-armour[d-1]);save="armour ["+d+"]";}
@@ -129,7 +133,7 @@ namespace BattleClones {
    if(dmg==0||u.dead)return;
    if(u.Vehicle){HullHit(u,dmg,source);return;}
    if(u.Sentry){u.hp=Math.Max(0,u.hp-dmg);if(u.hp==0){u.dead=true;b.Index(s);Log(u.name+" destroyed");}return;}
-   u.hidden=false;u.injured=true;
+   Uncloak(u);u.hidden=false;u.injured=true;
    if(u.hp>0&&u.hp<=dmg&&u.line!=null&&source!=null&&source.enemy)source.slain++;
    if(u.hp==0){Kill(u,source);return;}
    u.hp=Math.Max(0,u.hp-dmg);
@@ -156,15 +160,16 @@ namespace BattleClones {
   }
   public int lastImpact=-1;
   void Explode(Order o){
-   var u=o.actor;bool tube=o.key=="Launch";s.throws++;if(Field&&o.key!="LATW")Op.grenades++;
-   if(o.key=="LATW")u.kit.rocket=false;else if(tube&&u.Gun.id=="grenadier")u.Gun.rounds--;else if(tube)u.kit.loaded--;else u.kit.frags--;
+   var u=o.actor;bool tube=o.key=="Launch",missile=o.key=="Missile";
+   if(!missile){s.throws++;if(Field&&o.key!="LATW")Op.grenades++;}
+   if(missile){u.kit.guns[1].rounds--;u.missileFired=true;}else if(o.key=="LATW")u.kit.rocket=false;else if(tube&&u.Gun.id=="grenadier")u.Gun.rounds--;else if(tube)u.kit.loaded--;else u.kit.frags--;
    int n=Test(u,o.pool,o.mods),p=o.cell;
-   if(o.key=="LATW"&&n==0){Log("Rocket missed");return;}
+   if((o.key=="LATW"||missile)&&n==0){Log(missile?"Missile missed":"Rocket missed");return;}
    if(n==0){
     int d=Die(),l=Die(tube?3:6);p=Scatter(p,d,l);
     Log("Scatter ["+d+"] "+new[]{"N","NE","E","S","SW","W"}[d-1]+" ["+l+"] → "+b.Label(p));
    }
-   lastImpact=p;var w=kit.weapons[o.weapon];bool fire=o.weapon=="incendiary";int dmg=DamageRoll(w,fire?0:n),before=Pack.Count();
+   lastImpact=p;var w=kit.weapons[o.weapon];bool fire=o.weapon=="incendiary";int dmg=DamageRoll(w,fire||missile?0:n),before=Pack.Count();
    Noise(p,24);
    if(LinkLive&&p>=0&&b.D(p,J.relay)<=w.blast&&b.Physical(p,J.relay)>=0)HitLink(dmg);
    var targets=Blast(p,w.blast).ToList();
@@ -189,7 +194,7 @@ namespace BattleClones {
    int harm=DamageRoll(w,bonus);
    if(o.weapon=="psycho"&&o.range==1)harm*=2;
    Damage(v,harm,u,w.pierce,false,w.tier);
-   if(o.weapon=="psycho")Ignite(v,u,false);
+   if(o.weapon=="psycho"||o.weapon=="plasma")Ignite(v,u,false);
    if(!v.Vehicle&&!v.Sentry&&v.Ready&&(o.key=="Pounce"||o.key=="Gore")&&Test(v,v.stats["Control"]-Penalty(v),"Resist "+o.key)==0){
     if(o.key=="Pounce"){v.stun=true;Log(v.name+" stunned for next activation");}
     else Knockback(u,v);
@@ -206,11 +211,16 @@ namespace BattleClones {
     StartContact(!J.contact&&!J.alarm);
     if(s.phase!="squad"||u.ap<o.ap){Log("Opening attack held • no ammunition spent");return true;}
    }
+   if(u.cloaked&&Hostile(o.key))Uncloak(u);
    u.ap-=o.ap;Log(u.name+" • "+o.key+" −"+o.ap+" AP"+(v!=null&&!Immediate(o.key)?" → "+v.name:""));
    if(CrewAction(o.key)){CrewOrder(o);AfterOrder(o);Finish();return true;}
    if(Intercept(o)){if(Finish())return true;if(Inserting)StartContact(false);return true;}
    if(Special(o.key)){ExecuteSpecial(o);AfterOrder(o);Finish();return true;}
    switch(o.key){
+    case "Inject":u.charges--;Heal(u,u,true);break;
+    case "Dispense":u.charges--;Heal(v,u,false);break;
+    case "Cloak":EngageCloak(u);break;
+    case "Shield":u.charges--;u.shield=true;Log(u.name+" • energy shield active");break;
     case "Extinguish":Douse(u);break;
     case "Cool":k.hot=false;Log("Beam ready");break;
     case "Boost":u.boosted=true;u.surge=Die(3);u.ap++;Log(u.name+" • adrenal boost for "+u.surge+" turns");break;
@@ -239,13 +249,12 @@ namespace BattleClones {
     case "Reload":if(u.Gun.id=="grenadier"){k.frags--;u.Gun.rounds=1;break;}u.Gun.spares--;u.Gun.rounds=kit.weapons[u.Gun.id].capacity;break;
     case "Load tube":k.loaded=Math.Min(2,k.frags);k.frags-=k.loaded;break;
     case "Switch":k.slot=1-k.slot;break;
-    case "Stimgel":
-     k.gel--;int d=Die(),boost=u.Has("Field Medic")?5:3,heal=Math.Min(v.max-v.hp,d+boost);v.hp+=heal;Log(v.name+" • Stimgel ["+d+"] + "+boost+" → "+heal+" HP restored");break;
+    case "Stimgel":k.gel--;Heal(v,u,false);break;
     case "Stabilize":
-     k.gel--;if(Test(u,o.pool,"Control "+u.stats["Control"]+" +"+Role(u).aid+" aid")>0){
+     k.gel--;if(Test(u,o.pool,"Control "+u.stats["Control"]+" +"+Role(u).aid+" aid"+(u.rig==Rig.Medic?" +1 scanner":""))>0){
       v.rescued=true;v.rescuer=u.name;v.hp=1;v.stun=v.prone=true;Log(v.name+" stable • 1 HP, prone and stunned");
      }else Log("Rescue failed • still bleeding");break;
-    case "LATW":case "Throw":case "Launch":Explode(o);break;
+    case "Missile":case "LATW":case "Throw":case "Launch":Explode(o);break;
     default:if(o.cone.Count>0)ConeAttack(o);else Attack(o);break;
    }
    AfterOrder(o);Finish();return true;
@@ -279,7 +288,7 @@ namespace BattleClones {
    if(u.burn>0&&!u.triedFire&&FireControl(u)>0&&(u.hp<=4||u.stats["Control"]>=2||!Squad.Any(v=>v.Ready&&!v.Mounted&&b.Adj(u,u.pos,v)))){
     u.ap--;u.triedFire=true;Douse(u);return new Order{actor=u,key="Extinguish",cell=u.pos,from=u.pos};
    }
-   var live=Ground.Where(v=>!Field||u.spotted.Contains(v.id)&&Sighted(u,v.pos)).ToList();
+   var live=Ground.Where(v=>!Field||!v.cloaked&&u.spotted.Contains(v.id)&&Sighted(u,v.pos)).ToList();
    if(Field&&(Inserting||live.Count==0||u.buried>0||u.caller&&LinkLive&&J.alarm))return Investigate(u);
    var special=HostileOrder(u,live);if(special!=null)return special;
    var near=live.Where(v=>b.Adj(u,u.pos,v)).ToList();

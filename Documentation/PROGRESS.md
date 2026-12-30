@@ -1,7 +1,7 @@
-# Frontier Patrol 5.1
+# Frontier Patrol 5.2
 
-Applied Research adds seven sequenced projects to the existing 20-mission patrol. Each recovery is independent of LP salvage. The crew can use a new project at the next manifest. Cybernetic Surgery opens the clinic. Battleframe Fabrication authorizes the existing Grunt-X4.
+Powered Infantry completes the four battleframes in the base campaign. Battleframe Fabrication unlocks all four at once. Two pilots per outdoor drop are allowed. The Grunt, Shadow and Medic each cost 4 LP and the Starhammer costs 6 LP. The optional Suit Trials launcher provides immediate practice with a separate checkpoint.
 
-The five equipment categories are primary weapon, sidearm, armour, auxiliary and grenades. See [the rules](../RULES.md) for costs and allocation. [BUILD.md](BUILD.md) describes the implementation. [TESTING.md](TESTING.md) reproduces the interface checks.
+See [the rules](../RULES.md) for equipment and abilities, [the build notes](BUILD.md) for the implementation, and [the replay guide](TESTING.md) for test scenarios.
 
-Heavy Contact remains available as an optional opener. The APC and tank retain their mission rules. Further battleframes, vehicle research, battlemechs and expanded maps are outside this release. Campaign balance remains open for player testing.
+The APC and NEXUS Shock Tank retain their existing mission rules. Heavy vehicle and battlemech requisitions and additional Tier 2 enemies remain planned for Stage 5.3. The battlefield library and twenty-mission tour structure are unchanged.

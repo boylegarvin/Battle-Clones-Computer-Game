@@ -9,19 +9,20 @@ namespace BattleClones {
   public int SneakRange(Unit u){return u.Has("Stealth Master")?4:3;}
   public string Visibility(Unit u){
    if(!Field||u.enemy||u.Sentry||!u.Ready)return "";
+   if(u.cloaked)return "CLOAKED";if(u.shield)return "SHIELDED";
    if(u.Mounted)return u.station.ToUpperInvariant();
    if(u.Vehicle)return "HULL";
    return Pack.Any(e=>e.spotted.Contains(u.id))?"EXPOSED":u.exposed?"CONCEALED":"HIDDEN";
   }
   public static string Awareness(Unit e){return e.awareness==0?"Unaware":e.awareness==1?"Suspicious":"Alerted";}
-  public bool Silent(Unit u){return !u.enemy&&!u.Sentry&&(u.Gun.id=="carbine"||u.kit.silenced&&u.kit.slot==0);}
+  public bool Silent(Unit u){return !u.enemy&&!u.Sentry&&(u.Gun.id=="blaster"||u.Gun.id=="carbine"||u.kit.silenced&&u.kit.slot==0);}
   public int Radius(Unit u,string key){
    switch(key){
     case "Move":case "Break":case "Force":return u.kit.armour=="tortoise"?7:5;
     case "Pack up":case "Set up":return 5;
-    case "Reload":case "Load tube":case "Switch":case "Work":case "Plans":case "Salvage":case "Stimgel":case "Stabilize":case "Cut link":return 2;
-    case "Smoke":case "Throw":case "Knife":return 2;
-    case "Drive":case "Cannon":case "Salvo":case "Strike":case "LATW":return 50;
+    case "Reload":case "Load tube":case "Switch":case "Work":case "Plans":case "Salvage":case "Dispense":case "Stimgel":case "Stabilize":case "Cut link":return 2;
+    case "Smoke":case "Throw":case "Knife":case "Plasma":return 2;
+    case "Drive":case "Cannon":case "Salvo":case "Strike":case "Missile":case "LATW":return 50;
     case "Launch":return 16;
     case "Supply":return 12;
     case "Jet":return 12;
@@ -33,7 +34,7 @@ namespace BattleClones {
    }
    return 0;
   }
-  public bool Hostile(string key){return new[]{"Fire","Spread","Burst","Aim","Knife","Throw","Launch","Strike","LATW","Sabotage"}.Contains(key);}
+  public bool Hostile(string key){return new[]{"Fire","Spread","Burst","Aim","Knife","Throw","Launch","Missile","Plasma","Strike","LATW","Sabotage"}.Contains(key);}
   public bool Hears(int p,int q,int radius){return radius>=50||radius>0&&b.D(p,q)+(b.Physical(p,q)<0?5:0)<=radius;}
   public void Noise(int p,int radius){
    if(!Field||p<0||radius==0)return;
@@ -71,6 +72,7 @@ namespace BattleClones {
    return d>a;
   }
   void Spot(Unit e,Unit u){
+   if(u.cloaked)return;
    if(!e.spotted.Contains(u.id)){
     e.spotted.Add(u.id);u.exposed=true;
     if(!e.unseen||!Pack.Any(a=>a!=e&&a.unseen&&a.spotted.Contains(u.id)))Log(u.name+" spotted • "+(e.unseen?"unknown observer":e.name));
@@ -84,7 +86,7 @@ namespace BattleClones {
    if(!Field)return;
    var team=Ground.ToArray();
    foreach(var e in Pack){
-    e.spotted.RemoveAll(id=>!team.Any(u=>u.id==id&&Sighted(e,u.pos)));
+    e.spotted.RemoveAll(id=>!team.Any(u=>!u.cloaked&&u.id==id&&Sighted(e,u.pos)));
     bool near=team.Any(u=>Distance(e,u)<=1&&b.Sight(u.pos,e.pos)>=0);
     if(near&&e.buried==0)e.hidden=false;
     bool see=e.buried==0&&(!e.hidden||e.tracked>=Op.clock)&&team.Any(u=>b.Cells(u,u.pos).Any(q=>b.Cells(e,e.pos).Any(p=>b.D(q,p)<=30&&b.Sight(q,p)>=0)));
@@ -102,7 +104,7 @@ namespace BattleClones {
    if(walk&&o.path.Count==0)return;
    var cells=walk?o.path:new List<int>{u.pos};
    foreach(int p in cells)Noise(p,n);
-   if(!walk&&!hide&&n==0&&!Hostile(o.key))return;
+   if(u.cloaked||o.weapon=="blaster"||!walk&&!hide&&n==0&&!Hostile(o.key))return;
    foreach(var e in Pack){
     if(hide)e.spotted.Remove(u.id);
     if(e.spotted.Contains(u.id)){foreach(int q in cells)if(Sighted(e,q))e.interest=q;continue;}
@@ -119,7 +121,7 @@ namespace BattleClones {
    if(e.searched)return;
    e.searched=true;
    foreach(var u in Ground){
-    if(!Sighted(e,u.pos))continue;
+    if(u.cloaked||!Sighted(e,u.pos))continue;
     if(e.spotted.Contains(u.id)){e.interest=u.pos;continue;}
     if(u.Vehicle||Distance(e,u)<=1||u.Sentry&&!u.hold||(e.awareness>0||Distance(e,u)<=4)&&Beats(e,u,u.pos,false,0))Spot(e,u);
    }

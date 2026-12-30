@@ -57,9 +57,13 @@
  "pounce":{"name":"Pounce","range":1,"sides":3},
  "gore":{"name":"Gore Charge","range":1,"dice":2},
  "stomp":{"name":"Stomp","range":1},
+ "pulse":{"name":"Pulse rifle","range":20,"capacity":30,"burst":6},
+ "missile":{"name":"Micromissiles","range":18,"capacity":2,"blast":3,"dice":2},
+ "blaster":{"name":"Silenced blaster","range":16,"capacity":20},
+ "plasma":{"name":"Plasma blade","range":1,"sides":3,"pierce":true},
  "latw":{"name":"LATW","tier":2,"range":20,"blast":2,"sides":6,"extra":1},
  "bite":{"name":"Ferocious Bite","range":1,"sides":3,"tier":1},
  "swipe":{"name":"Claw Swipe","range":1,"sides":3,"tier":1}
  },
- "armour":{"apc":[2,2,2,2,2,99],"plate":[3,3,3,3,99,99],"wraith":[0,0,0,0,0,1],"shell":[0,0,0,0,0,1],"frame":[2,2,2,2,2,99],"standard":[0,0,0,1,1,99],"hide":[0,0,0,0,99,99],"tortoise":[0,0,0,0,99,99],"none":[]}
+ "armour":{"apc":[2,2,2,2,2,99],"plate":[3,3,3,3,99,99],"wraith":[0,0,0,0,0,1],"shell":[0,0,0,0,0,1],"frame":[2,2,2,2,2,99],"warsuit":[2,2,2,2,99,99],"lightframe":[1,1,1,1,1,99],"standard":[0,0,0,1,1,99],"hide":[0,0,0,0,99,99],"tortoise":[0,0,0,0,99,99],"none":[]}
 }
