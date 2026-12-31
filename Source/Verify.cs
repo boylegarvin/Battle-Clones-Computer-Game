@@ -150,6 +150,58 @@ namespace BattleClones {
    Select(1);m.hp-=5;m.ap=0;Choose("Inject");Capture(dir+"Injector");ClickAt(bw-65,H-141);
    Require(m.hp>m.max-5&&m.charges==1&&m.ap==0,"free injector after last action");
   }
+  void VerifyWatch(string dir){
+   // Staged end-of-tour data uses the actual deployment, settlement and checkpoint path.
+   New(13);BeginWatch("patrol");ConfirmNew();Capture(dir+"Watch");ClickAt(W-460,H-57);Proceed();
+   for(int n=1;n<=20;n++){
+    if(game.Incident>=0){
+     if(n==5){
+      Capture(dir+"Bay");ClickAt(W-122,104);Capture(dir+"Event");
+      ClickAt(W/2+60,H/2-15);Capture(dir+"Choice");ClickAt(W/2+285,H/2+210);
+      Capture(dir+"Resolution");Require(T.decisions.Last().number==n,"incident decision");
+      ClickAt(W/2+295,H/2+210);Restore();Require(game.Incident<0,"signed");
+     }else if(!game.Respond(1))game.Respond(0);
+    }
+    for(int i=0;i<6;i++){
+     var seat=T.seats[i];var l=seat.line;
+     if(seat.lost)game.Replace(i);
+     if(game.Eligible(seat))game.Promote(i,l.improved.Count,game.Options(l).First());
+    }
+    game.Recommend();
+    O.chosen=new[]{true,true,true,true,n%2==0,n%3==0};
+    O.screen="brief";Proceed();if(n==20)Capture(dir+"LastKit");
+    Proceed();Require(O.screen=="drop","tour drop "+n);
+    for(int leg=0;leg<2;leg++){
+     O.screen="";game.Deploy();S.phase="squad";S.packFirst=false;
+     var lead=game.Squad.First();
+     foreach(var foe in game.Pack.Take(3).ToArray()){foe.seen=true;foe.buried=0;game.Damage(foe,300,lead,true,true,2);}
+     if(n==6&&leg==0)game.Squad.Last().pos=game.J.starts[0];
+     if(n%4==0)game.Squad.ElementAt(1).line.stabilized++;
+     if(game.J.data>=0&&n%2==1){O.plan=T.research;O.courier=lead.id;}
+     game.J.kind="Defend";O.triggered=true;O.cache=n%3==0;game.Resolve(false);
+     if(O.screen=="report")break;
+    }
+    Require(O.screen=="report","tour settlement "+n);
+    if(n==10){Proceed();Capture(dir+"Milestone");}
+    if(n==20 && T.won==20)Capture(dir+"FinalDebrief");
+    DockShip();
+   }
+   Require(O.screen=="ending"&&T.ending=="Tour complete","ending");
+   Restore();Capture(dir+"Results");ClickAt(W-633,584);Require(O.screen=="muster","service");
+   Capture(dir+"Honours");ClickAt(171,231);Capture(dir+"MedicRecord");ClickAt(312,H-58);
+   Capture(dir+"Decisions");ClickAt(171,145);Capture(dir+"EarlierOrder");
+   ClickAt(W-154,H-53);Require(O.screen=="ending","log exit");Capture(dir+"WideResults",1920,1080);
+   ClickAt(W-210,585);Require(O.screen=="archive","wall");Capture(dir+"Wall");
+   ClickAt(485,H-54);Capture(dir+"Remember");Cancel();
+   New(32);BeginWatch("patrol");ConfirmNew();Capture(dir+"RecallRoster");ClickAt(W-460,H-57);Proceed();
+   for(int n=1;n<=7;n++){
+    game.Recommend();Require(game.Prepare(),"recall manifest");
+    O.screen="";game.Deploy();S.phase="squad";O.triggered=false;
+    game.Resolve(false);DockShip();
+   }
+   Require(T.ending=="Seven failures"&&O.screen=="ending","failed tour review");
+   Restore();Capture(dir+"Recall");
+  }
   public void Verify(string dir){
    dir=Path.GetFullPath(dir)+Path.DirectorySeparatorChar;testFolder=dir;
    using(var output=new StreamWriter(dir+"verification.txt")){
@@ -261,6 +313,8 @@ namespace BattleClones {
      output.WriteLine("PASS "+game.m.name+" / patrol "+patrolSeeds[i]+" / briefing, checkpoint, deployment and initiative");
     }
     SurveySheet(dir);
+    VerifyWatch(dir);
+    output.WriteLine("PASS Long Watch orders and archive, 20 staged assignments, restored results, commendations and ship log");
     output.WriteLine("PASS");
    }
   }

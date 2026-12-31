@@ -12,6 +12,7 @@ namespace BattleClones {
   public string[] prefix,suffix,mentors,voices,quirks,hello,win,retreat,wipe;
  }
  public class Operation {
+  public int kitCredit,defeated;
   public int[] frames=new int[6];
   public string[] special=new string[6];
   public string firstWaves="";
@@ -62,7 +63,9 @@ namespace BattleClones {
   }
   public int CostOf(int i){return (Field?(WeaponCost(i)+(Op.auto[i]||Op.grenadier[i]?1:0)+(Op.incendiary[i]?1:0)+(Op.shells[i]||Op.wraith[i]?1:0)+Rig.Cost[Op.frames[i]]):0)+AuxCost(i);}
   int AuxCost(int i){return Op.extra[i]==4?2:Op.extra[i]==3?(Field&&J.tank>=0?0:spec.rocketCost):Op.extra[i]==0?0:1;}
-  public int Price{get{return AssetCost+Fee+Enumerable.Range(0,6).Where(i=>Op.chosen[i]).Sum(i=>CostOf(i));}}
+  public int KitPrice{get{return Enumerable.Range(0,6).Where(i=>Op.chosen[i]).Sum(i=>CostOf(i));}}
+  public int Discount{get{return Math.Min(Op.kitCredit,KitPrice);}}
+  public int Price{get{return AssetCost+Fee+KitPrice-Discount;}}
   public bool Prepare(){
    if(Field&&T.seats.Any(a=>a.line.level==1&&!ValidStats(a.line.stats)))return false;
    if(T!=null&&Enumerable.Range(0,6).Any(i=>Op.chosen[i]&&(T.seats[i].lost||Eligible(T.seats[i])||Op.extra[i]==3&&!CanRocket)))return false;
@@ -88,6 +91,8 @@ namespace BattleClones {
   }
   public void LockIssue(){
    if(Op==null||Op.locked)return;
+   PassIncident();
+   if(Op.kitCredit>0)T.ledger.Add("Drop "+Op.number+" • applied "+Discount+" LP of "+Op.kitCredit+" LP kit credit");
    Op.locked=true;Op.spend=Price;Op.lp-=Price;Log("Loadout issued • "+Op.spend+" LP • "+Op.lp+" remaining");
   }
   public bool CanAdvance{get{return Op!=null&&!Field&&!ReturnDrop&&!Inside&&!Pack.Any()&&s.phase=="squad"&&Squad.All(z=>z.dead||z.Ready)&&Op.strike<0;}}
@@ -273,7 +278,7 @@ namespace BattleClones {
    else Op.story=first.name+" draws the tunnel in spilled salt. By the time the trays are cleared, everyone has added something. There are more seats around the table than there were names on the manifest.";
    if(Field){
     Op.assessment=FieldReport(dead??absent,first,win);
-    if(win&&dead==null&&absent==null &&saved==null)Op.story=Op.number==20?"Six cabin lights dwindle into the dark. The last transport sends a picture of a sleeping child. Mentor saves it beside the casualty list.":first.name+" writes "+m.name+" on a strip of tape and sticks it above the mess table. "+(J.visited>0?"There is already a strip there. Someone has drawn a little star beside it.":"By lights out every returning clone has signed it.");
+    if(win&&dead==null&&absent==null&&saved==null)Op.story=HomeStory(first);
    }
    if(ReturnDrop)SignalReport(win,wipe);
    Log(Op.result+" • "+Op.evac.Count+" extracted • "+Op.remaining+" active hostiles"+(Field&&!Carry?"":" • "+CargoName+(Op.returned?" returned":" missing")));

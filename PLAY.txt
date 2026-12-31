@@ -1,10 +1,16 @@
-BATTLE CLONES 2    /    FRONTIER PATROL    5.4
+BATTLE CLONES 2    /    FRONTIER PATROL    5.5
 
 Extract the Windows release ZIP, open the extracted folder and run Frontier Patrol.exe. Requires Windows x64 with .NET Framework 4.8. Keep Assets and Content beside the executable.
 
-NEW FRONTIERS    /    QUICK START
+THE LONG WATCH    /    QUICK START
 
 Choose NEW CAMPAIGN, then QUICK START for the default squad or USE MY SQUAD to make your own. Select BEGIN TOUR. All nine new sites including Pandora IV are in the normal rotation. Heavy Contact still starts at Kestrel.
+
+Watch for SHIP INCIDENT above the cruiser in Ship’s company. The first decision comes before drop two or three. Click a response to select it, then CONFIRM ORDER. LATER keeps the choice available until launch. The decision, any cost and its outcome are saved immediately. Costs and crew-wide recovery totals appear before confirmation. A red warning tells you when the crew need no recovery.
+
+SERVICE RECORDS shows deployments, awards and personal history for each clone line, including its replacement bodies. Select SHIP’S LOG for earlier orders. MEMORY WALL lets you inspect an individual body or choose AFTER ACTION to read the Mentor report and crew story from that drop.
+
+Each patrol draws six to eight incidents. Some can advance research or grant a kit discount on the current assignment. Discounts exclude crew and heavy support. You can decline an offer by launching without signing it.
 
 The first eighteen assignments each start on a different battlefield. A mission with a second drop can take you back to familiar territory sooner. Read the site report on the briefing. On deployment, compare the two squad formations and check the marked enemy approaches.
 
@@ -74,14 +80,14 @@ Clear all hostiles and extract. A three-unit patrol arrives in round five if you
 
 START
 New Campaign opens six personnel files. Select a clone, click a name to replace it and type. Tab switches fields. Roll Name randomizes the selected name. Roll All Names preserves roles. Pick a role for each soldier. Roles may repeat. Use minus to free a die, then plus to spend it. Assign exactly eight dice with 2–4 per stat. Choosing another role resets the preset. Use My Squad opens the review. Quick Start uses the original preset. Begin Tour commits the campaign.
-This build starts with a clean 5.4 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
+This build starts with a clean 5.5 profile. Resume Checkpoint restores this version's campaign. Colony Dust opens a two-map tutorial with its own checkpoint. Use Load on its briefing to resume the tutorial. Field Guide explains basic play.
 
 FIRE AND STEEL
 Choose an assigned clone in the manifest and click the primary weapon on the right. Every role can take a Combat Shotgun for free or a Flamer for 1 LP. After project 05, issue the Psycho incendiary auto shotgun for 2 LP per deployment.
 Spread and flamer Fire project a cone out to six squares. Pick a direction, check the whole orange area and confirm. Red rings warn of friendly fire. A short aim point still projects to full range. Spread pushes targets one square on failed Control. Flame ignores cover penalties, stops at walls and prevents Star Spider acid blood. Arachnopedes still burst.
 Burning causes 1d3 damage at the start of each turn. Spend 1 AP on Extinguish for a Control check. Fire suppresses regeneration. The X4 pilot can Jet up to 12 squares once for 1 AP and carries a ten-unit flamer in the sidearm slot.
 Read the cache value in the briefing. Amber salvage pays 3–10 LP on victory. Priority salvage is worth 8–10. Research data is separate.
-Newly identified hostiles appear in Contact Files on the crew screen after the mission. Each watch has its own records. Look for Ship Incident over the ship illustration during assignments 5, 10, 15 and 19.
+Newly identified hostiles appear in Contact Files on the crew screen after the mission. Each watch has its own records.
 
 PROGRESSION
 Each line earns 2 XP per three successful deployments returned alive, 2 XP per four career kills, and 1 XP per scored objective. The counters combine. The targets are 4, 8 and 12 total XP. One level per assignment, even on two maps. Additional XP stays banked until the next deployment. Levels 2 and 4 require a stat and feat choice in Crew. Level 3 is automatic. A replacement inherits service and training unless the line ends.
@@ -114,4 +120,4 @@ Ten full rounds per generated battlefield. Leave early if ready. At the deadline
 Win at least 14 of 20 including the last evacuation. Seven failures or insufficient bodies ends the patrol.
 
 SAVE
-F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.4. Prior versions keep their saves separately.
+F5 and F9 work at checkpoints. Closing during combat returns you to the latest map entry. Campaign and tutorial files live under %LOCALAPPDATA%\Eldritch Tides Games\Battle Clones 2\Frontier Patrol 5.5. Prior versions keep their saves separately.

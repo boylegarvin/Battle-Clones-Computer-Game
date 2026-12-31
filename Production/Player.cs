@@ -217,6 +217,28 @@ namespace BattleClones {
     int research=T.research;report.WriteLine("Research projects online "+research+" / gained "+O.discoveriesMade);
     Snap("Debrief");report.WriteLine(O.result+" / "+O.evac.Count+" extracted / "+O.remaining+" enemies left");
     Press(W-402,H-60);Require(O.screen=="bay","return to ship");Snap("Crew");
+    Press(W-336,106);Require(O.screen=="muster","service record access");Snap("Service");
+    Press(W-133,H-55);Require(O.screen=="bay","records exit");
+    if(game.Incident>=0){
+     var card=Game.Deck[game.Incident];
+     Press(W-132,100);Require(modal=="incident","incident open");Snap("Offer");
+     Press(W/2-80,H/2+209);Require(modal==""&&game.Incident>=0,"incident defer");
+     Press(W-132,100);
+     int pick=game.Refusal(card.choices[0])==""?0:1;
+     if(game.Recovery(card.choices[pick])=="No recovery needed"&&game.Refusal(card.choices[1-pick])=="")pick=1-pick;
+     Press(W/2+129,H/2-20+91*pick);Snap("Order");
+     Press(W/2+325,H/2+209);Require(T.decisions.Count==1&&game.Incident<0,"response");
+     Snap("Signed");Press(W/2+325,H/2+209);research=T.research;
+     string saved=Files.Json.Serialize(T.decisions);
+     Press(W-176,32);Press(W/2+161,H/2+77);
+     Require(saved==Files.Json.Serialize(T.decisions)&&game.Incident<0,"incident reload");
+     Press(W-132,100);Require(O.screen=="decisions","orders");
+     Snap("Logbook");Press(W-133,H-55);
+     report.WriteLine("Ship order / "+card.title+" / "+T.decisions[0].order+" / "+T.decisions[0].effects);
+    }
+    Press(109,H-62);Require(O.screen=="archive","memory wall");
+    Press(456,H-62);Require(modal=="recollection","past report");Snap("AfterAction");
+    Press(W/2+227,H/2+178);Press(W-131,H-61);Require(O.screen=="bay","crew after report");
     if(T.archive.Count>0){
      Press(552,H-65);Require(O.screen=="contacts","contact file");Snap("Intel");
      var seen=Game.Families.SelectMany(f=>f).Where(T.archive.ContainsKey).ToList();int n=seen.FindIndex(id=>game.kit.roles[id].tier==2);if(n>=0){Press(98+n/13*236,113+n%13*43);Require(contact==n,"tank dossier");Snap(seen[n]);}

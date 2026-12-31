@@ -58,9 +58,9 @@ partial class Functional {
   seat.lost=false;g.Op.lp=0;Check(!g.Treat(0)&&seat.hp==3,"Medbay cannot create debt");
   g=Lane();a=g.Selected;g.J.quiet=false;g.s.round=1;var patient=g.Squad.Skip(1).First();patient.hp=0;patient.burn=1;patient.cauterized=true;patient.igniter="fire";a.kit.gel=2;
   a.stats["Control"]=0;a.reroll=0;
-  Check(g.Act(g.Preview(a,"Stabilize",patient.pos))&&patient.burn==1&&patient.hp==0,"Failed stabilization leaves casualty burning");
+  Check(g.Act(g.Preview(a,"Stabilize",patient.pos))&&a.line.stabilized==0&&patient.burn==1&&patient.hp==0,"Failed stabilization leaves casualty burning");
   a.stats["Control"]=40;a.ap=2;
-  Check(g.Act(g.Preview(a,"Stabilize",patient.pos))&&patient.burn==0&&patient.hp==1&&patient.igniter==null&&!patient.cauterized,"Successful stabilization also clears fire and attribution");
+  Check(g.Act(g.Preview(a,"Stabilize",patient.pos))&&a.line.stabilized==1&&patient.burn==0&&patient.hp==1&&patient.igniter==null&&!patient.cauterized,"Successful stabilization also clears fire and attribution");
   g=Lane("Scheduled","Spider");a=g.Selected;z=g.Pack.Single();z.kit.armour="none";z.hp=100;g.J.quiet=false;g.s.round=1;
   a.reroll=0;a.focus=0;
   var preview=g.Preview(a,"Fire",z.pos);if(!preview.Valid)throw new Exception(preview.error);

@@ -35,6 +35,16 @@ namespace BattleClones {
   void Dialog(){
    if(modal=="armoury"){Armoury();return;}
    if(modal=="initiative"||modal=="audio"){PlaybackPanel();return;}
+   if(modal=="recollection"){
+    var e=T.journal[page];double l=W/2-378,t=H/2-223;
+    Box(0,0,W,H,"CA080E14");Box(l,t,756,446,panel,line);Box(l,t,756,4,mint);
+    Txt("DROP "+e.number.ToString("00")+"    /    "+e.title.ToUpperInvariant(),l+32,t+28,18,amber,"mono");
+    Txt(e.result,l+30,t+65,30,white,"title");
+    Txt(Mentor+"   /   “"+e.assessment+"”",l+32,t+123,19,mint,"normal",678,false,true);
+    Txt(e.story,l+32,t+211,18,white,"normal",680,false,true);
+    Txt(e.highlight??"",l+32,t+317,16,soft,"normal",680,false,true);
+    Button(l+520,t+380,201,43,"CLOSE",Cancel);return;
+   }
    if(modal=="incident"){IncidentView();return;}
    if(modal=="motor"){MotorPool();return;}
    if(modal=="equipment"){EquipmentChoices();return;}

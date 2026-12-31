@@ -23,7 +23,7 @@ namespace BattleClones {
  public class Line {
   public string id,first,last,role,donor,token,whisper,sprite;
   public int[] stats;
-  public int wins,drops,kills,objectives;
+  public int wins,drops,kills,objectives,stabilized,spiders,tierKills;
   [ScriptIgnore] public int XP{get{return (wins/3+kills/4)*2+objectives;}}
   // A line's deployment count advances at final settlement, never at a map transfer.
   public int promotedOn=-1;
@@ -80,6 +80,7 @@ namespace BattleClones {
   public Dictionary<string,int> stats=new Dictionary<string,int>();
   public int stressRoll;
   public bool breech;
+  public int lostAt=-1;
   public bool rescued,unstoppable; public string rescuer; public bool enemy,dead,prone,stun,panic,frozen,trauma,assisted,injury;
   public int dodge=-1,shock,broken;
   [ScriptIgnore] public Gun Gun {get{return kit.guns[kit.slot];}}
@@ -113,7 +114,7 @@ namespace BattleClones {
  }
  public static class Files {
   public static string Root=AppDomain.CurrentDomain.BaseDirectory;
-  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.4");
+  public static string Profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Eldritch Tides Games","Battle Clones 2","Frontier Patrol 5.5");
   public static JavaScriptSerializer Json=new JavaScriptSerializer(){MaxJsonLength=16777216};
   // CLR reflection can reorder fields between serializations. Compare keys and
   // values recursively while retaining the exact order of turns, units and rolls.

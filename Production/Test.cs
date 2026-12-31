@@ -283,7 +283,10 @@ partial class Functional {
   int[] follow=new int[18];
   int layouts=0;var late=new int[3];var mixes=new bool[8];
   for(int seed=1;seed<=100;seed++){
-   var watch=Create(seed);SurveyRoute(watch,follow);var route=watch.T.route;var offers=route.Where(j=>j.data>=0).ToArray();
+   var watch=Create(seed);
+   var cards=watch.T.calendar.Where(x=>x>=0).ToArray();
+   if(cards.Length<6||cards.Length>8||cards.Select(id=>Game.Deck[id].dept).Distinct().Count()!=cards.Length||watch.T.calendar[1]!=-1||watch.T.calendar[20]!=-1)throw new Exception("Incident schedule");
+   SurveyRoute(watch,follow);var route=watch.T.route;var offers=route.Where(j=>j.data>=0).ToArray();
    if(route.Count(j=>j.landing=="Covert")!=10||route.Count(j=>j.landing=="Contested")!=6||route.Count(j=>j.landing=="Hot")!=4)throw new Exception("Mission mix");
    foreach(var j in route.Take(19).SelectMany(j=>j.next==null?new[]{j}:new[]{j,j.next})){
     if(j.salvage<3||j.salvage>10||j.forecast==6&&j.salvage<8)throw new Exception("Supply schedule");
@@ -341,7 +344,7 @@ partial class Functional {
   Check(g.BossStage&&g.Op.grenades==2&&g.T.journal.Count==0,"No mid-operation billing or promotion");
   g.Op.screen="";g.Deploy();g.s.phase="squad";g.Op.grenades++;u.kills=4;Return(g);
   Check(g.Op.grenadeCost==1&&g.T.seats[0].line.XP==4&&g.Eligible(g.T.seats[0]),"Two maps combine grenade use, objective XP and kills");
-  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();Powered();HeavyMetal();NewFrontiers(follow);
+  Infiltration();ContactFixtures();UpdateChecks();Maintenance();Steel();Heavy();Applied();Powered();HeavyMetal();NewFrontiers(follow);LongWatch();
   Console.WriteLine("Functional checks complete");
  }
 }

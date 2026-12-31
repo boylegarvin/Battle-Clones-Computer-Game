@@ -21,16 +21,6 @@ namespace BattleClones {
    confirmation="";
    if(game.Install(bio,part)){Save("auto");Notify("Implant installed");}else Notify("Check installation requirements");
   }
-  static readonly string[] findings={
-   "The armoury can print the new sidearms. Mind what you put in the pistol rack.",
-   "That long rifle will punch through a hull. Check what’s on the other side.",
-   "Beam optics aligned. I’ve sent the cooling procedure to every Heavy on the roster.",
-   "One suit hides a heat signature. The other is for when that fails.",
-   "The foundry has a new incendiary mix. Leave yourselves a way back to the lift.",
-   "The surgical bay is online. Remember, the implant stays with this body.",
-   "Four frame patterns online. Pick two pilots and leave room for them on the lift.",
-   "Vehicle bay ready. Pick a driver who knows what to do in the mud.",
-   "The walkers are ready. One seat, two weapons. Choose your pilot carefully."};
   void Technology(){
    double x=W-605;int id=projectIndex;
    Txt("Applied Research",31,84,34,white,"title");
@@ -98,7 +88,7 @@ namespace BattleClones {
     Txt(Game.Projects[id],x+86,top+1,18,white,"bold",344);
     Txt(Game.Grants[id],x+86,top+25,14,amber,"normal",364);
    }
-   if(n==1)Txt(Mentor+"   /   “"+findings[O.plan]+"”",x+6,434,15,soft,"normal",437,false,true);
+   if(n==1)Txt(Mentor+"   /   “"+game.Voice("research")+"”",x+6,434,15,soft,"normal",437,false,true);
   }
  }
 }

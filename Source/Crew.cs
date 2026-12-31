@@ -27,7 +27,9 @@ namespace BattleClones {
    }
    Box(x,68,458,H-173,panel);
    Cover("mentorclasscruiser.jpg",x,68,458,185);Shade(x,121,458,132,"001A2229","FF1A2229",90);
-   if(game.Incident>=0)Button(x+236,86,193,44,"SHIP INCIDENT   ›",()=>ShowModal("incident"),true);
+   if(game.Campaign)Button(x+24,86,196,44,"SERVICE RECORDS",()=>{serviceIndex=bio;O.screen="muster";});
+   if(game.Incident>=0)Button(x+236,86,193,44,"SHIP INCIDENT   ›",()=>{signing=-1;ShowModal("incident");},true);
+   else if(game.Campaign)Button(x+236,86,193,44,"SHIP’S LOG",()=>{decisionIndex=T.decisions.Count-1;O.screen="decisions";});
    if(game.Field&&T.seats[bio].implants.Count>0)Txt(string.Join(" + ",T.seats[bio].implants),x+24,177,15,amber,"bold",400);
    Txt("MENTOR   /   "+Mentor.ToUpperInvariant(),x+24,213,16,white,"mono");
    x+=24;var seat=T.seats[bio];var p=seat.line;
@@ -115,6 +117,7 @@ namespace BattleClones {
    Txt(r.name,x+28,y+20,30,white,"title");Button(x+509,y+20,105,38,"CLOSE",Cancel);
    Txt("DROP "+entry.number+"   /   "+entry.title.ToUpperInvariant()+"   /   "+r.status.ToUpperInvariant(),x+30,y+78,17,amber,"mono");
    Txt("Level "+r.level+" "+r.role+"     "+r.hp+" HP     "+r.stress+" Stress     "+r.kills+" kills",x+30,y+121,18);
+   if(game.Campaign)Txt(r.objectives+" objectives   /   "+r.stabilized+" stabilized   /   "+game.maps[r.site].name,x+30,y+149,15,soft,"mono",580);
    Txt("DONOR",x+30,y+178,15,mint,"mono");Txt(r.donor,x+148,y+175,17,white,"normal",460);
    Txt("TOKEN",x+30,y+216,15,mint,"mono");Txt(r.token,x+148,y+213,17,white,"normal",460);
    Txt("FINAL WHISPER",x+30,y+270,15,mint,"mono");Txt("“"+r.whisper+"”",x+30,y+299,21);
@@ -122,7 +125,7 @@ namespace BattleClones {
    Txt("THIS BODY THROUGH DROP "+entry.number+"    /    "+log.Count+" DROPS    /    "+log.Sum(v=>v.kills)+" KILLS",x+30,y+368,16,soft,"mono");
   }
   void History(){
-   page=Math.Min(page,T.journal.Count-1);var entry=T.journal[page];double x=W-475;
+   page=Math.Max(0,Math.Min(page,T.journal.Count-1));var entry=T.journal[page];double x=W-475;
    Txt("Memory Wall",30,91,36,white,"title");Txt("Select a name for the body record",x-320,105,16,soft,"normal");
    Txt("#"+entry.number.ToString("00")+"    /    "+entry.title.ToUpperInvariant()+"    /    "+entry.result.ToUpperInvariant(),32,145,17,amber,"mono");
    for(int i=0;i<entry.crew.Count;i++){
@@ -139,6 +142,7 @@ namespace BattleClones {
    if((ledgerPage+1)*7<T.ledger.Count)Button(x+18,588,124,34,"OLDER",()=>ledgerPage++);
    if(ledgerPage>0)Button(x+155,588,124,34,"NEWER",()=>ledgerPage--);
    Line(30,H-105,W-30,H-105,line);
+   if(game.Campaign)Button(360,H-82,194,46,"AFTER ACTION   ›",()=>ShowModal("recollection"));
    if(page>0)Button(30,H-82,147,46,"‹   PREVIOUS",()=>page--);
    if(page<T.journal.Count-1)Button(192,H-82,147,46,"NEXT   ›",()=>page++);
    Button(W-330,H-85,298,51,T.ending==""?"RETURN TO CREW":"TOUR RESULTS",Proceed,true);

@@ -48,6 +48,7 @@ namespace BattleClones {
    string sc=O.screen;
    if(sc=="contacts"){Dossiers();return;}
    if(sc=="muster"){Muster();return;}
+   if(sc=="decisions"){Decisions();return;}
    if(sc=="builder"){Builder();return;}
    if(sc=="ship"){ 
     // New watches and the tutorial keep independent checkpoint folders.
@@ -56,7 +57,7 @@ namespace BattleClones {
     Image("title.png",55,48,340,30.8);Txt("2",405,42,35,amber,"title");
     Txt("UCMC    /    MENTOR-CLASS STRIKE SHIP     +     "+O.ship.ToUpperInvariant(),56,101,16,white,"mono");
     double baseY=H-435;
-    Box(58,baseY,50,4,red);Txt("5.4   NEW FRONTIERS    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
+    Box(58,baseY,50,4,red);Txt("5.5   THE LONG WATCH    /    WATCH  "+S.seed,58,baseY+22,18,amber,"mono");
     Txt("FRONTIER",51,baseY+53,91,white,"title");Txt("PATROL",51,baseY+139,91,white,"title");
     Txt("Twenty assignments. Six clone lines. One ride home.",60,baseY+242,19,white,"normal",570,false,true);
     Button(60,H-106,219,54,"NEW CAMPAIGN   ›",Proceed,true);
@@ -69,8 +70,9 @@ namespace BattleClones {
    Txt("#"+O.number.ToString("00")+"   /   "+game.Assignment.ToUpperInvariant()+"   /   "+O.ship.ToUpperInvariant(),330,23,17,white,"mono",W-678);
    if(CanRecord) {Button(W-336,16,95,36,"SAVE",()=>Save("manual"));
    Button(W-232,16,95,36,"LOAD",()=>RequestLoad("watch"));
-   Button(W-128,16,99,36,"MAIN MENU",()=>ShowModal("restart"));}else Txt("MAP IN PROGRESS",W-245,24,16,amber,"mono");
-   if(sc=="ending"||sc=="course"||game.Field&&(sc=="brief"||sc=="drop")){PatrolScene();return;}
+   Button(W-128,16,99,36,"MAIN MENU",()=>ShowModal("restart"));}else Txt(T!=null&&T.ending!=""?"END OF WATCH":"MAP IN PROGRESS",W-245,24,16,amber,"mono");
+   if(sc=="ending"){TourResults();return;}
+   if(sc=="course"||game.Field&&(sc=="brief"||sc=="drop")){PatrolScene();return;}
    if(sc=="technology"){Technology();return;}
    if(sc=="bay"){CrewBay();return;}
    if(sc=="archive"){History();return;}
@@ -85,8 +87,8 @@ namespace BattleClones {
    Txt(brief?"MENTOR    /    "+Mentor.ToUpperInvariant():drop?"VESPER-3    /    UCMC OUTPOST":vault?"REMADE RAPTOR    /    VAULT SECURITY FEED":breach?"REMADE BEHEMOTH    /    2 × 2 FOOTPRINT":"OFF DUTY    /    "+O.ship.ToUpperInvariant(),32,H-63,16,white,"mono");
    Box(x,68,596,H-68,panel);Box(x,68,4,H-68,amber);x+=38;
    double y=111;
-   Txt(brief?"TUTORIAL    /    MISSION BRIEF":drop?"02    /    ORBITAL INSERTION":vault?"03    /    VAULT BREACH":breach?"04    /    TUNNEL CONTACT":"06    /    PERSONAL RECORD",x,y,16,amber,"mono");
-   Txt(brief?"Colony Dust":drop?"The Pack":vault?"Raptors in the Ruins":breach?"The Rhino Charges":img=="memorywall1"?"Names of the Fallen":img=="ghostpatrol"?"Ghost Patrol":"The Last Bite",x,y+33,42,white,"title",535);
+   Txt(brief?"TUTORIAL    /    MISSION BRIEF":drop?"02    /    ORBITAL INSERTION":vault?"03    /    VAULT BREACH":breach?"04    /    TUNNEL CONTACT":game.Campaign?"WATCH "+O.number.ToString("00")+"    /    PERSONAL RECORD":"06    /    PERSONAL RECORD",x,y,16,amber,"mono");
+   Txt(brief?"Colony Dust":drop?"The Pack":vault?"Raptors in the Ruins":breach?"The Rhino Charges":img=="memorywall1"?"Names of the Fallen":img=="ghostpatrol"?"Ghost Patrol":game.Campaign?game.Assignment:"The Last Bite",x,y+33,42,white,"title",535);
    string body=brief?"The Vesper-3 mining outpost has stopped answering. Its last transmission carried a Vitarch signature. The Remade are hunting between the rigs.":drop?D.drop:vault?"A claw scratches the other side of the shutter. The vault screen is still asking for a password. Five silhouettes scatter as the lift opens.":breach?D.breakthrough:O.story;
    Txt(body,x,y+107,19,white,"normal",511,false,true);
    Line(x,y+230,x+513,y+230,line);
@@ -98,10 +100,14 @@ namespace BattleClones {
     Button(x,H-91,241,48,"SELECT SQUAD   ›",Proceed,true);
     Button(x+254,H-91,244,48,"QUICK DROP   /   FOUR",()=>{O.chosen=new[]{true,true,true,true,false,false};O.extra=new int[6];O.tortoise=O.turret=false;O.screen="kit";Proceed();});
    }else{
-    string info=drop?"Twelve Canines in three groups. Nearby packmates add an attack die. Watch both flanks and spread out to avoid Claw Swipe.":vault?"Move next to the cyan console. Download costs two actions per attempt. Complete two links by the end of round three to stop two more Raptors at the marked entrances.":breach?"Thick Hide negates hits on 5–6. Gore needs four clear squares and can push you two. Stomp hits every adjacent clone. Get the core carrier and survivors back to the southwest lift.":D.voices[O.voice]+"    /    "+D.quirks[O.voice]+".";
+    string info=drop?"Twelve Canines in three groups. Nearby packmates add an attack die. Watch both flanks and spread out to avoid Claw Swipe.":vault?"Move next to the cyan console. Download costs two actions per attempt. Complete two links by the end of round three to stop two more Raptors at the marked entrances.":breach?"Thick Hide negates hits on 5–6. Gore needs four clear squares and can push you two. Stomp hits every adjacent clone. Get the core carrier and survivors back to the southwest lift.":game.Campaign?"“"+O.assessment+"”":D.voices[O.voice]+"    /    "+D.quirks[O.voice]+".";
     Txt(drop?"INTEL   /   FIRST CONTACT":vault?"TERMINAL   /   TWO SUCCESSES":breach?"THREAT   /   GORE CHARGE":"MENTOR   /   "+Mentor.ToUpperInvariant(),x,y+256,15,amber,"mono");
     if(drop)Cover("mutatedcanine.jpg",x+383,y+288,120,121);
     Txt(info,x,y+293,18,soft,"normal",drop?366:511,false,true);
+    if(game.Campaign&&!drop&&!vault&&!breach){
+     string note=T.journal.Last().highlight;
+     if(!string.IsNullOrEmpty(note))Txt(note,x,y+399,16,amber,"normal",500,false,true);
+    }
     if(drop||vault||breach){
      Txt(drop?"Next checkpoint at vault entry. Pack your sentries.":vault?"Talons bypass armour. Pounce can stun.":"Core carrier   /   "+game.Squad.First(z=>z.id==O.carrier).name,x,y+441,17,mint);
     }
@@ -168,7 +174,7 @@ namespace BattleClones {
    }
    Line(30,H-105,W-30,H-105,line);
    Button(30,H-81,113,46,"BRIEFING",()=>O.screen="brief");Button(153,H-81,108,46,"CREW",()=>O.screen="bay");
-   Txt("CREW "+game.Fee+"  +  KIT "+(game.Price-game.Fee-game.AssetCost)+(game.AssetCost>0?"  +  HULL "+game.AssetCost:"")+" LP    /    "+(O.lp-game.Price)+" LEFT    /    "+count*3+" SP",283,H-70,17,mint,"mono");
+   Txt("CREW "+game.Fee+"  +  KIT "+game.KitPrice+(O.kitCredit>0?" − "+game.Discount+" CREDIT":"")+(game.AssetCost>0?"  +  HULL "+game.AssetCost:"")+" LP    /    "+(O.lp-game.Price)+" LEFT    /    "+count*3+" SP",283,H-70,O.kitCredit>0?14:17,mint,"mono");
    Button(W-330,H-85,293,51,"CONFIRM MANIFEST   ›",Proceed,count>=4);
   }
   void Debrief(){

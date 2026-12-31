@@ -3,22 +3,11 @@ using System.Linq;
 namespace BattleClones {
  public partial class Table {
   bool Support{get{return game.Outdoor&&(!game.Field||O.job.forecast!=1);}}
-  string LandingCall{get{
-   if(O.number==20)return "Six ships. Stay on that pad until the last one clears the tower.";
-   if(O.job.enemies.Contains("Vitarch"))return "A Vitarch. If you hear me ordering you into the open, check the channel.";
-   if(T.spare<4)return "The last tanks are running dry. Count heads before you lift.";
-   if(O.job.visited>0)return "The survey is ours. The tracks between the buildings are new.";
-   return game.front.voices[O.voice];
-  }}
+  string LandingCall{get{return game.BriefVoice();}}
   string PriorVisit(){
-   for(int i=O.number-2;i>=0;i--)if(T.route[i].site==O.job.site){
-    var e=T.journal[i];
-    var lost=e.crew.FirstOrDefault(v=>v.status=="Left behind"||v.status=="KIA");
-    var lead=e.crew.OrderByDescending(v=>v.kills).First();
-    string tempo="";
-    return "Drop "+e.number+" • "+(lost==null?lead.name+" logged "+lead.kills+" kills here.":lost.name+" was lost here.")+tempo;
-   }
-   return Intel;
+   if(O.job.heavy!=null||O.job.enemies.Contains("Vitarch"))return game.BriefVoice();
+   string note=game.IntelMemory();
+   return note==""?Intel:note;
   }
   string Alarm{get{
    if(O.number==20&&O.job!=null)return O.triggered? "Six transports clear. Get everyone aboard.":new[]{"Flight One at the gate. Hold the pad.","One clear. The medical flight is loading.","Two away. The school convoy has arrived.","Three clear. North gate is giving way.","Four away. Bring the ground crews in.","Last ship on the pad. Keep them back."}[Math.Min(5,O.job.progress)];
@@ -44,18 +33,18 @@ namespace BattleClones {
    }
   }
   void PatrolScene(){
-   bool end=O.screen=="ending",start=O.screen=="course",drop=O.screen=="drop";
+   bool start=O.screen=="course",drop=O.screen=="drop";
    double w=W-600;
-   Cover(end?(T.ending=="Tour complete"?"cloneseatingsupper.jpg":"memorywall2.jpg"):start?"mentorclasscruiser.jpg":game.m.floor,0,68,w,H-68);
+   Cover(start?"mentorclasscruiser.jpg":game.m.floor,0,68,w,H-68);
    Shade(0,H-300,w,300,"00071015","FF071015",90);
-   if(!start&&!end){
+   if(!start){
     Box(24,91,360,38,"F411171C");
     Txt("UCMC  /  SURVEY "+O.number.ToString("00"),38,101,16,mint,"mono",165);
     Box(209,99,1,22,line);
-    Txt(game.BossStage?"SECOND DROP":O.job.visited>0?"REVISIT":"FIRST LANDING",226,101,16,white,"mono",150);
+    Txt(game.BossStage?"SECOND DROP":game.Earlier(O.job.site)!=null?"REVISIT":"FIRST LANDING",226,101,16,white,"mono",150);
     if(O.number==20)Image("shuttle.png",w/2-82,H/2-120,164,180);
    }
-   if(!start&&!end&&O.number<20){
+   if(!start&&O.number<20){
     string report=O.job.trace??(game.m.detail!=null?game.m.transmission:null);
     if(!string.IsNullOrEmpty(report)){
      double top=H-271;
@@ -64,12 +53,12 @@ namespace BattleClones {
      Txt(report,44,top+35,16,white,"normal",w-90,false,true);
     }
    }
-   Txt(start?"FRONTIER PATROL":end?"END OF WATCH":game.m.name.ToUpperInvariant(),30,H-158,36,white,"title",w-40);
+   Txt(start?"FRONTIER PATROL":game.m.name.ToUpperInvariant(),30,H-158,36,white,"title",w-40);
    Txt(O.ship.ToUpperInvariant()+"     /     WATCH "+S.seed+"     /     "+T.won+" WON   "+T.failed+" LOST",32,H-106,16,mint,"mono");
    Track(33,H-65,w-70);
    Box(w,68,600,H-68,panel);Box(w,68,4,H-68,amber);double x=w+36;
    Txt("MENTOR   /   "+Mentor.ToUpperInvariant()+"    •    "+(start?D.voices[O.voice].ToUpperInvariant():game.ActName),x,102,15,amber,"mono",540);
-   Txt(start?"Commission crew":end?T.ending:O.number==20?"Last Flight Out":game.BossStage?"II   /   "+O.job.title:game.Transfer?"I   /   "+O.job.title:O.job.title,x,137,30,white,"title");
+   Txt(start?"Commission crew":O.number==20?"Last Flight Out":game.BossStage?"II   /   "+O.job.title:game.Transfer?"I   /   "+O.job.title:O.job.title,x,137,30,white,"title");
    if(start){
     Txt("Win at least 14 of 20 assignments including the final evacuation. Seven failures or fewer than four available bodies ends the tour.",x,205,18,white,"normal",520,false,true);
     Txt("18 SPARES     /     120 LP     /     "+(T.opener?"COLONY DUST FIRST":"GENERATED OPENING"),x,303,16,mint,"mono");
@@ -77,25 +66,9 @@ namespace BattleClones {
      var l=T.seats[i].line;double a=x+i%2*265,t=350+i/2*70;
      Portrait(new Unit{role=l.role,line=l},a,t,52,54);Txt(Game.Name(l),a+62,t+3,16,white,"bold",194);Txt(l.role,a+62,t+26,14,soft);
     }
-    Txt("“"+game.front.voices[O.voice]+"”",x,573,17,amber,"normal",510,false,true);
+    Txt("“"+game.Voice("open")+"”",x,573,17,amber,"normal",510,false,true);
     Button(x,H-86,270,47,"BEGIN TOUR   ›",Proceed,true);
     Button(x+288,H-86,210,47,"EDIT SQUAD",()=>{if(original==null)BuildCompany();else O.screen="builder";});return;
-   }
-   if(end){
-    int dead=T.journal.Sum(e=>e.crew.Count(r=>r.status=="KIA"||r.status=="Left behind"));
-    int originals=T.seats.Count(a=>!a.lost&&!a.line.id.StartsWith("new-"));
-    int bonus=T.journal.Count(e=>e.earned>0);
-    int rating=T.won*5+bonus*2+originals-dead;
-    Txt(T.ending=="Tour complete"?"The last transport clears Kestrel. Mentor reads the roll slowly, leaving time for the living to answer.":"The patrol ends here. Mentor sends the names home before sending the official report.",x,197,19,white,"normal",514,false,true);
-    Txt("SERVICE SCORE    /    "+rating,x,316,22,amber,"title");
-    string[] rows={"Successful drops     "+T.won+" × 5","Bonus objectives     "+bonus+" × 2","Original active lines     "+originals+" × 1","Bodies lost     −"+dead,"Spare bodies     "+T.spare+"     /     LP remaining     "+O.lp};
-    for(int i=0;i<rows.Length;i++)Txt(rows[i],x,370+i*41,17,soft,"mono");
-    int spent=T.labSpent+T.journal.Sum(e=>e.spent);
-    Txt("Total spent   "+spent+" LP     /     Bodies used   "+(Dossier.spares-T.spare),x,578,16,mint);
-    if(T.archive.Count>0)Button(x+232,607,206,38,"CONTACT FILES",()=>{contact=0;O.screen="contacts";});
-    Button(x,607,218,38,"INDIVIDUAL EPILOGUES",()=>O.screen="muster");
-    Button(x,H-86,218,46,"MEMORY WALL",()=>{page=T.journal.Count-1;O.screen="archive";});
-    Button(x+235,H-86,255,46,"NEW WATCH",Proceed,true);return;
    }
    var j=O.job;
    HeavyBrief(j);

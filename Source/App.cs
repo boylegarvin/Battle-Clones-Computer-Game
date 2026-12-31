@@ -188,6 +188,7 @@ namespace BattleClones {
   void Cancel(){
    if(modal=="saveError"||modal=="initiative")return;
    if(modal!="")modal="";
+   else if(O.screen=="muster"||O.screen=="decisions")O.screen=T.ending==""?"bay":"ending";
    else if(pending!=null)pending=null;
    else Select(S.selected);
    InvalidateVisual();

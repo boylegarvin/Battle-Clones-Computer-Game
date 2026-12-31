@@ -104,9 +104,18 @@ namespace BattleClones {
   }
   void Kill(Unit u,Unit source){
    if(Field&&u.caller)StopSignal();
+   if(Field&&u.line!=null)u.lostAt=J.site;
    u.dead=true;u.ap=u.hp=0;s.corpses.Add(u.pos);b.Index(s);
+   if(Field&&u.enemy)Op.defeated++;
    if(u.enemy&&source!=null){
     source.kills++;
+    if(Field){
+     var soldier=source.Sentry?Squad.FirstOrDefault(v=>v.id==source.owner):source;
+     if(soldier!=null&&soldier.line!=null){
+      if(J.faction=="Star Spiders")soldier.line.spiders++;
+      if(u.tier==2)soldier.line.tierKills++;
+     }
+    }
     if(Field&&!source.enemy)J.lastKill=source.Sentry?source.owner:source.id;
    }
    Log(u.name+(u.enemy?" eliminated":" • KIA"));
@@ -256,6 +265,7 @@ namespace BattleClones {
     case "Stabilize":
      k.gel--;if(Test(u,o.pool,"Control "+u.stats["Control"]+" +"+Role(u).aid+" aid"+(u.rig==Rig.Medic?" +1 scanner":""))>0){
       if(v.burn>0)Log(v.name+" • fire out");ClearFire(v);
+      u.line.stabilized++;
       v.rescued=true;v.rescuer=u.name;v.hp=1;v.stun=v.prone=true;Log(v.name+" stable • 1 HP, prone and stunned");
      }else Log("Rescue failed • still bleeding");break;
     case "Missile":case "LATW":case "Throw":case "Launch":Explode(o);break;

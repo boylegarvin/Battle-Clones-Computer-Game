@@ -1,5 +1,43 @@
 # Battle Clones 2 · Frontier Patrol rules
 
+## The Long Watch · Stage 5.5
+
+Six Mentors react to landing conditions, losses, promotions, decants, familiar sites and threats, research, fatigue and the last lift. Their personalities draw on the Complete Edition’s Mentor tables and quirks on pp. 107–109. Individual donors, mementos, Final Whispers and the Memory Wall inform the service stories. The incident outcomes and thresholds below are digital campaign rules.
+
+### Ship orders
+
+A tour schedules 6–8 decisions before assignments 2 or 3, 5, 7 or 8, 10, 15 and 19, with possible additional calls before 12 or 13 and 17. The 36 cards cover nine departments. Each department can appear once per watch. Routes, combat rolls and shipboard events use separate random sequences. The research outcome is fixed for that watch and offer.
+
+Select an order and confirm. Resources change immediately at the checkpoint. Orders cannot put LP below zero, consume a missing spare or take the last body needed to field four clones. Recovery totals exclude the dead and respect maximum HP and zero Stress. A research success advances one project in sequence. The ordinary 15% double discovery applies only to field recoveries. A kit credit reduces the current manifest’s personal equipment bill, including suits. Unused credit expires after the assignment. Crew fees and hulls are excluded. Launching without confirmation closes the file without a mechanical effect.
+
+### Company rating
+
+The final score adds 5 per win, 2 per recovered cache or delivered data case and 1 per original line still active, then subtracts 1 per body killed or left behind. A replacement can keep an original line active. Decants, incident trades and the remaining spare count are tracked separately. Expenses include issued gear, deployment fees, support, grenades, surgery, medical treatment and paid incidents. Kills by faction count hostile deaths on both maps. Personal awards require credit to the clone.
+
+| Points | Rating |
+| --- | --- |
+| 120+ | Distinguished |
+| 100–119 | Exemplary |
+| 80–99 | Meritorious |
+| 60–79 | Satisfactory |
+| Below 60 | Under review |
+
+The rating never changes the outcome. You must win at least 14 assignments including the Kestrel finale. Seven failed assignments or too few bodies to field four before the finale end the patrol.
+
+### Commendations
+
+These distinctions have no combat bonuses. Service accumulates across bodies of the same line. A completely new line starts a separate record. A two-map assignment counts as one deployment.
+
+| Ribbon | Requirement |
+| --- | --- |
+| Iron Cross | 25 credited kills |
+| Guardian Angel | Three successful stabilizations |
+| Original Equipment | Deploy at least once and finish a successful patrol alive in your original commissioned body |
+| Frequent Flyer | Deploy in five distinct bodies of the same line |
+| Exterminator | 15 kills against the Star Spider faction |
+| Tin Opener | Two Tier 2 kills |
+| The Long Watch | Deploy on all 20 assignments |
+
 ## New Frontiers · Stage 5.4
 
 Each of the first eighteen assignments begins at a distinct site. Assignment 19 returns to a previous battlefield with a new objective. Last Flight Out closes the watch at Kestrel. The four boss stages draw separately, avoiding the preceding landing and the next assignment. They can revisit a location earlier.
@@ -200,7 +238,7 @@ One implant per body, two at level 3, no duplicates. The adrenal booster require
 
 Each tour stores its route when commissioned. A generated tour draws from eighteen sites and seven objectives. Colony Dust runs separately as a tutorial with its own checkpoint.
 
-Seventeen full-board paintings join the Vesper yard in the mission pool. The vault remains part of Colony Dust. Six frames of the transport indicator correspond to the six launches. Earlier results can shift the scheduled wave within rounds 4 to 6. Optional incidents on the ship let the crew recover 2 HP and one Stress per active body, or salvage 4 LP.
+Seventeen full-board paintings join the Vesper yard in the mission pool. The vault remains part of Colony Dust. Six frames of the transport indicator correspond to the six launches. Earlier results can shift the scheduled wave within rounds 4 to 6.
 
 A successful tour needs 14 wins including Last Flight Out. Seven failures, a failed finale or insufficient bodies to field four ends the watch. Kestrel launches one transport per qualifying defense round. Hold for six and extract. There is no fabrication after tour end.
 

@@ -1,4 +1,10 @@
-# New Frontiers verification
+# The Long Watch verification
+
+The test executable checks the incident schedule across 100 patrols and all 72 possible orders. WatchTest.cs stages controlled campaign outcomes, including the 24-map victory route and failed tours. It reloads at every dock. The desktop verifier also stages completed and recalled patrols to exercise the screens, ledger and checkpoint paths. The results and commendations screenshots are fixtures.
+
+The player scripts below use the actual interface. After the first extraction they open Service Records and the Memory Wall. When the next assignment has a ship incident, they defer it, reopen it, select a legal response, confirm, reload, and review the log. The Recovery script on watch 2 delivers two projects first, then signs a ship order that advances research again.
+
+## New Frontiers verification
 
 Run the commands below in fresh test directories. The first nine PlayerCheck commands start ordinary campaigns on all nine new sites. The packaged checks also run Recovery, Shadow and Manticore. The other commands are available for regression testing. The WPF verifier opens each new briefing, restores the deployment checkpoint, checks initiative and writes Survey9–17, Site9–17 and New-Frontiers.png.
 

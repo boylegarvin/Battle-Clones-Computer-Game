@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.5 · The Long Watch](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.5)
+
+- Six Mentor voices respond to service milestones, combat results, returning to previous sites and life aboard ship. The Memory Wall now replays the after-action narrative.
+- Each patrol draws six to eight shipboard incidents from 36 cards. Select an order, review its effects and sign it. The ship’s log keeps the decision and outcome.
+- Service records preserve ended lines and distinguish original bodies from replacements. Seven ceremonial ribbons recognize achievements.
+- Tour results show enemy losses by faction, expenses, decants, reserves, recoveries, score details, a service grade and personal epilogues. Campaign victory conditions are unchanged.
+- Start a fresh 5.5 campaign. Earlier versions retain their separate checkpoints.
+
 ## [5.4 · New Frontiers](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.4)
 
 - Nine new illustrations and terrain layouts double the patrol library. Each is 36 × 27 with two squad formations, three reinforcement approaches, an evacuation zone and its own site reports.

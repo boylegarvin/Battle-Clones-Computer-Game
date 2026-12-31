@@ -1,4 +1,4 @@
-BATTLE CLONES 2   /   STAGE 5.4
+BATTLE CLONES 2   /   STAGE 5.5
 Fight. Die. Repeat.
 
 Battle Clones by David Boyle. Written in 2026.
@@ -38,3 +38,5 @@ Powered Infantry adapts David Boyle’s four example battleframes from the Compl
 Heavy Metal includes three new standee sheets created with OpenAI image generation for the digital edition. The vehicles, walker systems and opposition draw on David Boyle’s Battle Clones universe. The compact footprints, variants and campaign encounter profiles are digital adaptations.
 
 New Frontiers includes nine original battlefield illustrations created with OpenAI image generation for this edition. Locations, tactical layouts and site reports draw on David Boyle's Battle Clones universe.
+
+The Long Watch draws on the Complete Edition's Mentor personalities and quirks, clone culture, Memory Wall, donor histories, mementos and Final Whispers. Additional dialogue, shipboard incidents, commendations, service rating and epilogues were written for this digital adaptation. Shipboard scenes reuse artwork supplied for Battle Clones.

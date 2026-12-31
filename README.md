@@ -4,15 +4,21 @@
 
 Command six clone lines on a twenty-mission patrol of human space. Choose who drops, what they carry and when to call the lift. A veteran can earn another body. A squad caught outside the evacuation zone when the clock runs out stays behind.
 
-**[Download New Frontiers for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.4/Battle-Clones-5.4-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.4) · [Player guide](PLAY.txt)
+**[Download The Long Watch for Windows x64](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/download/v5.5/Battle-Clones-5.5-Windows-x64.zip)** · [Release notes](https://github.com/boylegarvin/Battle-Clones-Computer-Game/releases/tag/v5.5) · [Player guide](PLAY.txt)
 
-![The nine new patrol sites, from Pandora IV to the Warrens.](Documentation/New-Frontiers.png)
+![Shipboard research decision in The Long Watch](Documentation/Long-Watch.png)
 
-## Play Stage 5.4
+## Play Stage 5.5
 
 Extract the entire Windows ZIP and run **Frontier Patrol.exe**. Keep `Assets` and `Content` beside it. The game runs offline on 64-bit Windows with .NET Framework 4.8.
 
-**New Campaign → Quick Start → Begin Tour** drops the default squad into the expanded patrol. Choose **Use My Squad** to configure your own clones. Start a fresh watch for 5.4.
+**New Campaign → Quick Start → Begin Tour** drops the default squad into the expanded patrol. Choose **Use My Squad** to configure your own clones. Start a fresh watch for 5.5.
+
+Watch for **Ship Incident** over the cruiser on the crew screen before assignment two or three. Each tour draws six to eight orders from a library of 36. Check the prices and likely consequences, select a response and confirm it. **Later** leaves the decision open until launch.
+
+Open **Service Records** to follow a clone through successive bodies. The **Ship’s Log** keeps each incident and its outcome. Open **Memory Wall → After Action** to revisit a particular drop. At the end of the watch, Mentor delivers a closing address alongside company results, a service rating and individual epilogues.
+
+![The nine additional patrol sites from New Frontiers](Documentation/New-Frontiers.png)
 
 The first eighteen assignments take you to eighteen different primary sites. The four two-stage operations can bring you back to familiar ground earlier. Look for the site report on the briefing. On Pandora IV, the gate opens onto a wide road between fortified buildings. At the Drowned City, the canals stop movement but leave a clear shot across the water. The Nursery and the Warrens take the fight indoors.
 

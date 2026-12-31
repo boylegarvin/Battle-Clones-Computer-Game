@@ -140,7 +140,7 @@ namespace BattleClones {
     if(job.starts.Length!=job.enemies.Length||job.points.Length!=(kind=="Defend"||kind=="Eliminate"?0:kind=="Rescue"||kind=="Recover"?1:2)||maps[k].entries.Any(x=>route.cost[board.P(x[0],x[1])]==int.MaxValue)||formations.Any(row=>Enumerable.Range(0,6).Any(i=>!board.zone[board.P(row[2*i],row[2*i+1])]||route.cost[board.P(row[2*i],row[2*i+1])]==int.MaxValue)))throw new InvalidDataException("Disconnected route at "+maps[k].name);
     T.route.Add(job);
    }
-   Operations(rnd);RollSupplies();PlanDrops();PlanStealth();PlanArmour(heavy);
+   Operations(rnd);RollSupplies();PlanDrops();PlanStealth();PlanArmour(heavy);PlanWatch();
    if(!dust)Assign();
    Op.screen="course";
   }

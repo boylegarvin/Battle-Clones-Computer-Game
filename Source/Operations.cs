@@ -47,7 +47,7 @@ namespace BattleClones {
    Op.firstReward=Op.cache?J.salvage:0;
    Op.firstWaves=WaveReport(J);
    foreach(var v in Squad){
-    if(!v.dead&&!Aboard(v)){v.left=true;v.dead=true;v.hp=0;Log(v.name+" • missed transfer");}
+    if(!v.dead&&!Aboard(v)){v.lostAt=J.site;v.left=true;v.dead=true;v.hp=0;Log(v.name+" • missed transfer");}
     if(!v.dead&&!v.Ready){v.hp=1;v.prone=true;v.stun=true;Log(v.name+" • medevac stabilization");}
     v.ap=0;v.dodge=-1;
    }

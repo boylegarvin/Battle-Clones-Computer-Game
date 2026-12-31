@@ -16,13 +16,15 @@ namespace BattleClones {
   public string note="Cleared for duty";
  }
  public class Record {
-  public string body,name,role,status,token,whisper,donor;
+  public string body,name,role,status,token,whisper,donor,lineId;
+  public int site=-1,stabilized;
   public int kills,hp,stress,level,xp,objectives;
  }
  public class Entry {
   public int number,spent,earned,balance,hostiles,grenades,grenadeCost;
-  public string title,result,story,assessment;
-  public bool recovered;
+  public string title,result,story,assessment,highlight,faction;
+  public int firstSite=-1,finalSite=-1,kills,caches;
+  public bool recovered,data;
   public List<Record> crew=new List<Record>();
   public List<string> log=new List<string>();
  }
@@ -34,7 +36,10 @@ namespace BattleClones {
   public List<Job> route=new List<Job>();
   public Dictionary<string,string> firstContact=new Dictionary<string,string>();
   public Dictionary<string,int[]> archive=new Dictionary<string,int[]>();
-  public int lastIncident;
+  public int[] calendar=Enumerable.Repeat(-1,21).ToArray();
+  public List<DecisionLog> decisions=new List<DecisionLog>();
+  public List<Seat> retired=new List<Seat>();
+  public int decants;
   public string dispatch="";
   public int spare,won,failed,newLines;
   public Seat[] seats=new Seat[6];
@@ -119,6 +124,11 @@ namespace BattleClones {
    }
    var entry=new Entry{number=Op.number,grenades=Op.grenades,grenadeCost=Op.grenadeCost,title=Assignment,result=Op.result,earned=Op.earned,spent=Op.spend,balance=Op.lp,
     story=Op.story,assessment=Op.assessment,recovered=Op.returned,hostiles=Op.remaining};
+   if(Field){
+    entry.data=Op.delivered;entry.faction=J.faction;entry.firstSite=BossStage?T.route[Op.number-1].site:J.site;
+    entry.finalSite=J.site;entry.kills=Op.defeated;
+    entry.caches=(Op.cache?1:0)+(win&&Op.firstReward>0?1:0);
+   }
    if(win)T.won++;else T.failed++;
    if(!Field&&!ReturnDrop&&Op.earned>0)T.winch=true;
    foreach(var seat in T.seats){
@@ -139,6 +149,7 @@ namespace BattleClones {
      if(u.stressRoll>=4)u.line.stress--;
      Log(u.name+" • Stress recovery ["+u.stressRoll+"] "+(u.stressRoll>=4?"−1 Stress":"no change")+" • "+u.line.stress+" remaining");
     }
+    int rescues=u.line.stabilized-l.stabilized;
     seat.line=l=Copy(u.line);
     seat.lost=!back;seat.hp=back?Math.Max(1,Math.Min(Maximum(l),u.hp)):0;
     if(!back){seat.losses++;seat.implants.Clear();}
@@ -146,14 +157,17 @@ namespace BattleClones {
     l.drops++;l.kills+=u.kills;l.objectives+=u.objectives;
     if(win&&back)l.wins++;
     u.xpEarned=l.XP-before;
-    entry.crew.Add(new Record{body=u.id,name=u.name,role=u.role,kills=u.kills,xp=u.xpEarned,objectives=u.objectives,hp=u.hp,status=StatusOf(u),stress=l.stress,level=l.level,donor=l.donor,token=l.token,whisper=l.whisper});
+    entry.crew.Add(new Record{site=u.lostAt>=0?u.lostAt:entry.finalSite,stabilized=rescues,lineId=l.id,body=u.id,name=u.name,role=u.role,kills=u.kills,xp=u.xpEarned,objectives=u.objectives,hp=u.hp,status=StatusOf(u),stress=l.stress,level=l.level,donor=l.donor,token=l.token,whisper=l.whisper});
     if(Campaign)Log(u.name+" • +"+u.xpEarned+" XP • "+l.XP+" total • "+u.objectives+" objectives");
     seat.trauma=u.trauma;seat.panic=u.panic;seat.shock=u.shock;seat.broken=u.broken;seat.frozen=u.frozen;
     seat.note=StatusOf(u)+" • "+Assignment+" • "+u.kills+" kills"+(Campaign?" • +"+u.xpEarned+" XP":"");
     if(u.stressRoll>=4)seat.note="−1 Stress • "+seat.note;
     if(l.level==2&&Milestone(l)){l.level++;l.promotedOn=l.drops;if(back)seat.hp+=2;seat.note+=" • Level 3";}
    }
-   if(Campaign)T.ending=Outcome(Op.number,T.won,T.failed,win,Stranded);
+   if(Campaign){
+    T.ending=Outcome(Op.number,T.won,T.failed,win,Stranded);
+    entry.highlight=MilestoneNote(entry);if(entry.highlight!="")Log(entry.highlight);
+   }
    entry.log=new List<string>(s.events);T.journal.Add(entry);
    T.ledger.Add("#"+Op.number+"  "+Assignment+"  −"+Op.spend+" LP  +"+Op.earned+" LP • balance "+Op.lp);
   }
@@ -165,7 +179,7 @@ namespace BattleClones {
    s.rng=state.rng;s.version=4;s.tour=tour;
    s.op=new Operation{ship=old.ship,voice=old.voice,lp=old.lp,number=old.number+1,screen="bay"};
    if(!Stranded){Op.lp+=rules.production;T.ledger.Add("Fabrication  +"+rules.production+" LP • balance "+Op.lp);}
-   if(Campaign){Assign();T.dispatch="";}Recommend();return true;
+   if(Campaign){Assign();T.dispatch=T.journal.Last().highlight;}Recommend();return true;
   }
   // Stable per body. Reopening an earlier snapshot or changing decant order
   // cannot change the result for a particular line and designator.
@@ -178,8 +192,9 @@ namespace BattleClones {
   public bool Replace(int i){
    var a=T.seats[i];
    if(!a.lost||T.spare==0||Op.locked||Op.paid||Op.screen!="bay")return false;
-   var l=a.line;T.spare--;
+   var l=a.line;T.spare--;T.decants++;
    if(a.ended){
+    T.retired.Add(a);
     int k=(T.newLines++ + 12)%rules.newFirst.Length;
     var fresh=Copy(spec.roster.First(q=>q.role==l.role));fresh.id="new-"+T.newLines;
     fresh.first=rules.newFirst[k];fresh.last=rules.newLast[k];fresh.donor=rules.donors[k%6];

@@ -8,6 +8,12 @@ Run `Heavy Trials.cmd` or pass `--metal-trials` to Frontier Patrol.exe for an is
 
 Run `Suit Trials.cmd` or pass `--suit-trials` to Frontier Patrol.exe for a repeatable Web Line equipment trial in an isolated profile. Its manifest starts with projects online. The normal launch still starts a fresh watch with research at zero.
 
+## The Long Watch
+
+Keep Content/mentor.txt and Content/watch-events.txt with the data files. The first row in each file describes its pipe-delimited columns. The six dialogue columns follow the Mentor order in dust.json. LongWatch.cs handles the deck, separate random streams and immediate ship orders. WatchLog.cs and Service.cs select contextual dialogue and compute the end-of-watch record. WatchView.cs draws the new screens and ceremonial ribbons. Continuity.cs settles service data once per assignment and preserves ended lines.
+
+Production/WatchTest.cs covers the campaign logic. Source/Verify.cs exercises WPF screens with staged outcomes. Production/Player.cs follows the regular interface through combat, ship orders where offered, and checkpoint restore.
+
 ## Patrol geography
 
 Content/frontier.json indexes the 18 maps, interior and night flags, clearances and follow-on pools. Content/site9.json through site17.json pair the new paintings in Assets with their 36 × 27 layouts. Site 6 uses pack.json. The Colony Dust vault uses vault.json. Maps use zero-based coordinates internally. The displayed coordinates start at 01.
